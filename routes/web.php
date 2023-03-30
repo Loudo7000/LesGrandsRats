@@ -1,6 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UsersController;
+use App\Http\Controllers\CommandesController;
+use App\Http\Controllers\CampagnesController;
+use App\Http\Controllers\ItemCommandesController;
+use App\Http\Controllers\ProduitsController;
+use App\Http\Controllers\CouleursController;
+use Illuminate\Support\Facades\Auth;
+
 
 /*
 |--------------------------------------------------------------------------
