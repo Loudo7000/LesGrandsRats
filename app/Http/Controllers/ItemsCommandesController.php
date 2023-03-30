@@ -3,11 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Session;
 
-class ItemCommandesController extends Controller
+class ItemsCommandesController extends Controller
 {
     /**
      * Display a listing of the resource.
