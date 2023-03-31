@@ -4,6 +4,10 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/*
+    Couleur : nom_couleur, rgb
+*/
+
 return new class extends Migration
 {
     /**
@@ -15,6 +19,8 @@ return new class extends Migration
     {
         Schema::create('couleurs', function (Blueprint $table) {
             $table->id();
+            $table->string('nom_couleur', 50);
+            $table->string('rgb', 20);
             $table->timestamps();
         });
     }

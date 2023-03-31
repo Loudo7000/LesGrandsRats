@@ -4,6 +4,10 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/*
+    Produits : id_produit, nom_produit
+*/
+
 return new class extends Migration
 {
     /**
@@ -15,6 +19,7 @@ return new class extends Migration
     {
         Schema::create('produits', function (Blueprint $table) {
             $table->id();
+            $table->string('nom_produit', 200);
             $table->timestamps();
         });
     }

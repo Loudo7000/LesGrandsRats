@@ -4,6 +4,10 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+/*
+    Item_commandes : id_item, grandeur, quantite, #id_produit, #nom_couleur
+*/
+
 return new class extends Migration
 {
     /**
@@ -15,6 +19,10 @@ return new class extends Migration
     {
         Schema::create('itemscommandes', function (Blueprint $table) {
             $table->id();
+            $table->string('grandeur', 20);
+            $table->string('quantite', 5);
+            $table->foreignId('produit_id')->constrained();
+            $table->foreignId('couleur_id')->constrained();
             $table->timestamps();
         });
     }
