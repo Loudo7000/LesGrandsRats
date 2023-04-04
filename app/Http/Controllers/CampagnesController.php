@@ -16,7 +16,8 @@ class CampagnesController extends Controller
      */
     public function index()
     {
-        //
+        return View('campagnes.index');
+
     }
 
     /**

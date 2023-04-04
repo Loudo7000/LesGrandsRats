@@ -16,7 +16,8 @@ class ProduitsController extends Controller
      */
     public function index()
     {
-        //
+        return View('produits.index');
+
     }
 
     /**
