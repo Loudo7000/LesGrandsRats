@@ -1,8 +1,10 @@
-html,body {
-   margin:0; 
-   height:100%;
-  }
-
+body,html {
+    height:100%;
+    margin:0;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
 
 .BB {
   background-color: blue;
@@ -11,6 +13,7 @@ html,body {
 .BO {
   background-color: orange;
 }
+
 
 /* The sidebar menu */
 .sidenav {
