@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="{{asset('css\style.css')}}">
   <link rel="icon" type="image/png" href="{{asset('img/RatRouge.png')}}" />
   <script src="main.js"></script>
-</head>
-<body>
+</head class="g-0">
+<body class="g-0">
 
 <!-- Side navigation -->
 <div class="sidenav">
@@ -22,7 +22,7 @@
 </div>
 
 <!-- Page content -->
-<div class="main">
+<div class="main ps-0 h-100">
 @yield('contenu')
 </div>
   

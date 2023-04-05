@@ -6,6 +6,15 @@ body,html {
     background-size: cover;
 }
 
+.BB {
+  background-color: blue;
+}
+
+.BO {
+  background-color: orange;
+}
+
+
 /* The sidebar menu */
 .sidenav {
     height: 100%; /* Full-height: remove this if you want "auto" height */
