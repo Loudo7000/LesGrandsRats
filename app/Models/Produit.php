@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Produit extends Model
 {
     use HasFactory;
+
+    public function produits()
+    {
+        return $this->belongsToMany('App\Models\Produits');
+    }
+
 }

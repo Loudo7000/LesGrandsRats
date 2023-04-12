@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use App\Models\Produit;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
@@ -16,7 +17,9 @@ class ProduitsController extends Controller
      */
     public function index()
     {
-        return View('produits.index');
+        $produits = Produit::all();
+
+        return View('produits.index', compact('produits'));
 
     }
 
@@ -85,6 +88,16 @@ class ProduitsController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try{
+            $produit = Produit::findOrFail($id);
+
+            $produit->delete();
+            return redirect()->route('produits.index')->with('message', "Suppression du produit " . $produit->nom_produit  . " réussi!");
+            }
+            catch(\Throwable $e){
+                Log::debug($e);
+                return redirect()->route('produits.index')->withErrors(['La suppression n\'a pas fonctionné']); 
+            }
+                return redirect()->route('produits.index');
     }
 }
