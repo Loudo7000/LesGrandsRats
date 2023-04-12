@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+use App\Models\Couleur;
+
 
 class CouleursController extends Controller
 {
@@ -16,7 +18,8 @@ class CouleursController extends Controller
      */
     public function index()
     {
-        //
+        $couleurs = Couleur::All();
+        return View('couleurs.index', compact('couleurs'));
     }
 
     /**
@@ -26,7 +29,7 @@ class CouleursController extends Controller
      */
     public function create()
     {
-        //
+        return View('couleurs.create');
     }
 
     /**

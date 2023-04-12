@@ -120,4 +120,32 @@ Route::get('/', function () {
         Route::delete('/campagnes/{id}', 
         [campagnesController::class, 'destroy'])->name('campagnes.destroy');
                 
+
+//couleurs
+
+        //afficher
+        Route::get('/couleurs/index',
+        [couleursController::class, 'index'])->name('couleurs.index');
+        
+                //ajouter
+        Route::get('/couleurs/creation',
+        [couleursController::class, 'create'])->name('couleurs.create');
+        
+        Route::post('/couleurs', 
+        [couleursController::class, 'store'])->name('couleurs.store');
+        
+                //zoom
+        Route::get('/couleurs/{film}', 
+        [couleursController::class, 'show'])->name('couleurs.show');
+        
+                //modifier
+        Route::get('/couleurs/{id}/modifier/', 
+        [couleursController::class, 'edit'])->name('couleurs.edit');
+        
+        Route::patch('/couleurs/{id}/modifier/', 
+        [couleursController::class, 'update'])->name('couleurs.update');
+        
+                //suprimer
+        Route::delete('/couleurs/{id}', 
+        [couleursController::class, 'destroy'])->name('couleurs.destroy');
                 
