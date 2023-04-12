@@ -30,7 +30,8 @@ class ProduitsController extends Controller
      */
     public function create()
     {
-        //
+        return View('produits.create');
+
     }
 
     /**
@@ -63,7 +64,8 @@ class ProduitsController extends Controller
      */
     public function edit($id)
     {
-        //
+        return View('produits.edit');
+
     }
 
     /**

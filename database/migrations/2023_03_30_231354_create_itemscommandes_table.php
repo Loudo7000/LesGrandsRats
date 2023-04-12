@@ -20,9 +20,11 @@ return new class extends Migration
         Schema::create('itemscommandes', function (Blueprint $table) {
             $table->id();
             $table->string('grandeur', 20);
-            $table->string('quantite', 5);
+            $table->integer('quantite');
             $table->foreignId('produit_id')->constrained();
             $table->foreignId('couleur_id')->constrained();
+            $table->foreignId('campagne_id')->constrained();
+            $table->foreignId('user_id')->constrained();
             $table->timestamps();
         });
     }

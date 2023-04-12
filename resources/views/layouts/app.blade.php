@@ -7,26 +7,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
   <script defer src="https://use.fontawesome.com/releases/v5.1.0/js/all.js" integrity="sha384-3LK/3kTpDE/Pkp8gTNp2gR/2gOiwQ6QaO7Td0zV76UFJVhqLl4Vl3KL1We6q6wR9" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="{{asset('css\style.css')}}">
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script><link rel="stylesheet" href="{{asset('css\style.css')}}">
+  <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
   <link rel="icon" type="image/png" href="{{asset('img/RatRouge.png')}}" />
   <script src="main.js"></script>
-</head>
-<body>
-
-<!-- Side navigation -->
-<div class="sidenav">
-  <a href="http://127.0.0.1:8000/produits/index">Produits</a>
-  <a href="http://127.0.0.1:8000/campagnes/index">Campagnes</a>
-  <a href="http://127.0.0.1:8000/users/admin">Admin</a>
-
-</div>
-
-<!-- Page content -->
-<div class="main">
-@yield('contenu')
-</div>
-  
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa" crossorigin="anonymous"></script>
-
-</body>
+  <head><link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet"></head>
+  <body>
+    <div class="container-fluid h-100">
+      <div class="row h-100">
+        <div id="wrapper" class="g-0 h-100">
+            <!-- Sidebar -->
+            <div id="sidebar-wrapper">
+                <ul class="sidebar-nav" style="margin-left:0;">
+                    <li class="sidebar-brand">
+                            <a href="#menu-toggle"  id="menu-toggle" style="margin-top:20px;float:right;" > <i class="fa fa-bars " style="font-size:20px !Important;" aria-hidden="true" aria-hidden="true"></i> 
+                    </li>
+                    <li>
+                        <a href="http://127.0.0.1:8000/produits/index"><span style="margin-left:10px;">Produits</span></a>
+                    </li>
+                    <li>
+                        <a href="http://127.0.0.1:8000/campagnes/index"><span style="margin-left:10px;">Campagnes</span></a>
+                    </li>
+                    <li>
+                        <a href="http://127.0.0.1:8000/users/admin"><span style="margin-left:10px;">Admin</span></a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /#sidebar-wrapper -->
+            <!-- Page Content -->
+            <div id="page-content-wrapper" class="g-0 h-100">
+              @yield('contenu')
+            </div>
+            <!-- /#page-content-wrapper -->
+        <!-- /#wrapper -->
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa" crossorigin="anonymous"></script>
+    <script src="{{asset('js/sideBarScript.js')}}"></script>
+  </body>
 </html>

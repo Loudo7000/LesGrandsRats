@@ -4,10 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-    Commandes : id_commande, #id_User, #id_item,
-*/
-
 return new class extends Migration
 {
     /**
@@ -17,10 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('commandes', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained();
-            $table->foreignId('item_id')->constrained('itemscommandes');
+        Schema::create('campagne_produit', function (Blueprint $table) {
+            $table->integer('nb_max');
+            $table->foreignId('couleur_id')->constrained();
+            $table->foreignId('produit_id')->constrained();
+            $table->foreignId('campagne_id')->constrained();
             $table->timestamps();
         });
     }
@@ -32,6 +29,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('commandes');
+        Schema::dropIfExists('campagne_produit');
     }
 };

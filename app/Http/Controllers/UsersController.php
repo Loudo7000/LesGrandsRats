@@ -25,6 +25,12 @@ class UsersController extends Controller
 
     }
 
+    public function showLoginForm()
+    {
+        return View('users.showloginform');
+
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -32,7 +38,7 @@ class UsersController extends Controller
      */
     public function create()
     {
-        //
+        return View('users.create');
     }
 
     /**
