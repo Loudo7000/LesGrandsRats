@@ -72,10 +72,10 @@ Route::get('/', function () {
         
                 //ajouter
         Route::get('/produits/creation',
-        [produitsController::class, 'create'])->name('produits.create')->middleware('auth');
+        [produitsController::class, 'create'])->name('produits.create');
         
         Route::post('/produits', 
-        [produitsController::class, 'store'])->name('produits.store')->middleware('auth');
+        [produitsController::class, 'store'])->name('produits.store');
         
                 //zoom
         Route::get('/produits/{film}', 
@@ -83,14 +83,14 @@ Route::get('/', function () {
         
                 //modifier
         Route::get('/produits/{id}/modifier/', 
-        [produitsController::class, 'edit'])->name('produits.edit')->middleware('auth');
+        [produitsController::class, 'edit'])->name('produits.edit');
         
         Route::patch('/produits/{id}/modifier/', 
-        [produitsController::class, 'update'])->name('produits.update')->middleware('auth');
+        [produitsController::class, 'update'])->name('produits.update');
         
                 //suprimer
         Route::delete('/produits/{id}', 
-        [produitsController::class, 'destroy'])->name('produits.destroy')->middleware('auth');
+        [produitsController::class, 'destroy'])->name('produits.destroy');
 
 //campagnes
 
@@ -100,10 +100,10 @@ Route::get('/', function () {
         
                 //ajouter
         Route::get('/campagnes/creation',
-        [campagnesController::class, 'create'])->name('campagnes.create')->middleware('auth');
+        [campagnesController::class, 'create'])->name('campagnes.create');
         
         Route::post('/campagnes', 
-        [campagnesController::class, 'store'])->name('campagnes.store')->middleware('auth');
+        [campagnesController::class, 'store'])->name('campagnes.store');
         
                 //zoom
         Route::get('/campagnes/{film}', 
@@ -111,13 +111,13 @@ Route::get('/', function () {
         
                 //modifier
         Route::get('/campagnes/{id}/modifier/', 
-        [campagnesController::class, 'edit'])->name('campagnes.edit')->middleware('auth');
+        [campagnesController::class, 'edit'])->name('campagnes.edit');
         
         Route::patch('/campagnes/{id}/modifier/', 
-        [campagnesController::class, 'update'])->name('campagnes.update')->middleware('auth');
+        [campagnesController::class, 'update'])->name('campagnes.update');
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
-        [campagnesController::class, 'destroy'])->name('campagnes.destroy')->middleware('auth');
+        [campagnesController::class, 'destroy'])->name('campagnes.destroy');
                 
                 
