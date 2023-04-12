@@ -17,36 +17,52 @@ class CouleursTableSeeder extends Seeder
     {
         DB::table('couleurs')->insert([
             [
-                'nom_couleur' => 'Black',
-                'rgb' => '0, 0, 0',
+                'nom_couleur' => 'Dark chocolate',
+                'hex' => '#490206',
             ],
             [
                 'nom_couleur' => 'Antiq cherry red',
-                'rgb' => '151, 27, 47',
+                'hex' => '#971B2F',
             ],
             [
-                'nom_couleur' => 'Navy ',
-                'rgb' => '0,0,128',
-            ],
-            [
-                'nom_couleur' => 'Purple',
-                'rgb' => '160,32,240',
-            ],
-            [
-                'nom_couleur' => 'Royal',
-                'rgb' => '65,105,225',
+                'nom_couleur' => 'Red',
+                'hex' => '#FF0000',
             ],
             [
                 'nom_couleur' => 'Military green',
-                'rgb' => '75,83,32',
+                'hex' => '#4B5320',
             ],
             [
                 'nom_couleur' => 'Forest green',
-                'rgb' => '34,139,34',
+                'hex' => '#228B22',
+            ],
+            [
+                'nom_couleur' => 'Jade Dome',
+                'hex' => '#006269',
+            ],
+            [
+                'nom_couleur' => 'Navy ',
+                'hex' => '#000080',
+            ],
+            [
+                'nom_couleur' => 'Royal',
+                'hex' => '#4169E1',
+            ],
+            [
+                'nom_couleur' => 'Antique saphir',
+                'hex' => '#56A3BF',
+            ],
+            [
+                'nom_couleur' => 'Purple',
+                'hex' => '#56A3BF',
+            ],
+            [
+                'nom_couleur' => 'Black',
+                'hex' => '#000000',
             ],
             [
                 'nom_couleur' => 'Dark heather',
-                'rgb' => '63, 68, 67',
+                'hex' => '#3F4443',
             ],
         ]);
     }

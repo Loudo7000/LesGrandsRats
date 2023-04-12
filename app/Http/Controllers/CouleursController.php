@@ -40,7 +40,17 @@ class CouleursController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+            $couleur = new Couleur($request->all());
+            $couleur->save();
+            
+            return redirect()->route('couleurs.index')->with('message', "Ajout de " . $couleur->nom_couleur . " réussi!");
+        }
+        catch (\Throwable $e) {
+        //Gérer l'erreur
+            Log::debug($e);
+            return redirect()->route('couleurs.index')->withErrors(["l'ajout n\'a pas fonctionné"]);
+        }
     }
 
     /**

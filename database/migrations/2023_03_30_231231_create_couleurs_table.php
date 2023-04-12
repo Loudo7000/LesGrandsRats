@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /*
-    Couleur : nom_couleur, rgb
+    Couleur : nom_couleur, hex
 */
 
 return new class extends Migration
@@ -20,7 +20,7 @@ return new class extends Migration
         Schema::create('couleurs', function (Blueprint $table) {
             $table->id();
             $table->string('nom_couleur', 50);
-            $table->string('rgb', 20);
+            $table->string('hex', 20)->default("#000000");
             $table->timestamps();
         });
     }
