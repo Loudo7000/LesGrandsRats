@@ -54,7 +54,7 @@ class CouleursTableSeeder extends Seeder
             ],
             [
                 'nom_couleur' => 'Purple',
-                'hex' => '#56A3BF',
+                'hex' => '#A020F0',
             ],
             [
                 'nom_couleur' => 'Black',

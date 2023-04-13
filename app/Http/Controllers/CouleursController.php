@@ -95,6 +95,15 @@ class CouleursController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try {
+            $couleur = Couleur::findOrFail($id);
+
+            $couleur->delete();
+            return redirect()->route('couleurs.index')->with('message', "Suppression de " . $couleur->nom_couleur . " réussi!");
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+            return redirect()->route('couleurs.index')->withErrors(['la suppression n\'a pas fonctionné']);
+        }
     }
 }
