@@ -12,7 +12,7 @@
   <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
   <script src="//code.jquery.com/jquery-1.11.1.min.js"></script><link rel="stylesheet" href="{{asset('css\style.css')}}">
   <link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-  <link rel="icon" type="image/png" href="{{asset('img/RatRouge.png')}}" />
+  <link rel="icon" type="image/png" href="{{asset('img/favicon.png')}}" />
   <script src="main.js"></script>
   <head><link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet"></head>
   <body>
