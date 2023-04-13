@@ -8,4 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     use HasFactory;
+
+    protected $fillable= [
+        'nom_user',
+        'email',
+        'password',
+        'droit'
+    ];
+    protected $hidden= [
+        'password',
+        'remember_token',
+    ];
 }
