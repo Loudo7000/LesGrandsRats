@@ -22,7 +22,7 @@
                         <input type="password" class="form-control" id="pswInput">
                     </div>
                     <a href="http://127.0.0.1:8000/users/creation" style="">Se créer un compte</a>
-                    <a href="" style="float: right;">J'ai oublié mon mot de passe</a>
+                    <a href="http://127.0.0.1:8000/mdp/oublie" style="float: right;">J'ai oublié mon mot de passe</a>
                     <br>
                     <br>
                     <div class="mt-2">
