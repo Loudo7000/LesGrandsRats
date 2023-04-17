@@ -6,14 +6,19 @@ body,html {
   background-size: cover;
 }
 
+body {
+  overflow-x: hidden;
+}
 
 .BO {
   background-color: orange;
 }
 
-
-body {
-  overflow-x: hidden;
+.list{
+  border-width: 3px;
+  border-color: #000000;
+  border-style: solid;
+  border-radius: 25px;
 }
 
 /* Toggle Styles */

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Campagne;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
@@ -16,7 +17,10 @@ class CampagnesController extends Controller
      */
     public function index()
     {
-        return View('campagnes.index');
+
+        $campagnes = Campagne::all();
+
+        return View('campagnes.index', compact('campagnes'));
 
     }
 
