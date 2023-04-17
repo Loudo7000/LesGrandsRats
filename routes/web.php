@@ -25,7 +25,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-//Users ->middleware('auth')
+//Users ->middleware('auth');
 
         //Connexion
         Route::get('/login',
@@ -33,6 +33,17 @@ Route::get('/', function () {
         
         Route::post('/login',
         [UsersController::class, 'login'])->name('users.login');
+
+                //oublier Mot de passe 
+        Route::get('/mdp/oublie',
+        [UsersController::class, 'mdpoubli'])->name('users.mdpoubli');
+                
+                //changement mot de passe 
+        Route::post('/mdp/modification',
+        [UsersController::class, 'mdpchange'])->name('users.mdpchange');
+
+        Route::patch('/mdp/{id}/modification', 
+        [UsersController::class, 'mdpUpdate'])->name('users.mdpUpdate');
         
                 //Déconnexion
         Route::post('/logout',
@@ -43,7 +54,7 @@ Route::get('/', function () {
         [UsersController::class, 'index'])->name('users.index');
 
         Route::get('/users/admin',
-        [UsersController::class, 'admin'])->name('users.admin');
+        [UsersController::class, 'admin'])->name('users.admin')->middleware('auth');
         
                 //ajouter
         Route::get('/users/creation',

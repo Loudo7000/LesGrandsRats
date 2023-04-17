@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+use App\Models\User;
+
 
 class UsersController extends Controller
 {
@@ -28,6 +30,59 @@ class UsersController extends Controller
     public function showLoginForm()
     {
         return View('users.showloginform');
+
+    }
+
+    public function login(Request $request)
+    {
+        $user = User::where('nom', $request->nom)->first();
+        if(isset($usager)){
+            Session::put('nom', $usager->nom);
+            Session::put('id', $usager->id);
+        }
+
+
+
+
+        $reussi = Auth::attempt(['nom' => $request->nom, 'password' => $request->password]);
+            if($reussi){
+            return redirect()->route('films.ratflix')->with('message', "Connexion réussie");
+         }
+        else{
+            return redirect()->route('login')->withErrors(['Informations invalides']); 
+        }
+        
+    }
+
+    public function mdpoubli()
+    {
+        return View('users.MDPOublie');
+
+    }
+
+    public function mdpchange(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+        if(isset($user)){
+        return View('users.editMDP', compact('user'));
+        }
+        return View('users.MDPOublie');
+    }
+
+    public function mdpUpdate(Request $request, $id)
+    {
+        try {
+            $user = User::findOrFail($id);
+
+            $user->password = $request->password;
+
+            $user->save();
+            return redirect()->route('users.login');
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+            return redirect()->route('users.login');
+        }
 
     }
 

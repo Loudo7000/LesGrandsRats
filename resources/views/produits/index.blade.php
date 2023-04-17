@@ -18,7 +18,6 @@
                 </div>
                 
                 <div>
-                    <button type="submit" class="btn btn-info">Modifier</button>
                     <form method="POST" action="{{route('produits.destroy', [$produit->id]) }}">
                         @csrf
                         @method('DELETE')
