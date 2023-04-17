@@ -107,29 +107,29 @@ Route::get('/', function () {
 
         //afficher
         Route::get('/campagnes/index',
-        [campagnesController::class, 'index'])->name('campagnes.index');
+        [CampagnesController::class, 'index'])->name('campagnes.index');
         
                 //ajouter
         Route::get('/campagnes/creation',
-        [campagnesController::class, 'create'])->name('campagnes.create');
+        [CampagnesController::class, 'create'])->name('campagnes.create');
         
         Route::post('/campagnes', 
-        [campagnesController::class, 'store'])->name('campagnes.store');
+        [CampagnesController::class, 'store'])->name('campagnes.store');
         
                 //zoom
         Route::get('/campagnes/{film}', 
-        [campagnesController::class, 'show'])->name('campagnes.show');
+        [CampagnesController::class, 'show'])->name('campagnes.show');
         
                 //modifier
         Route::get('/campagnes/{id}/modifier/', 
-        [campagnesController::class, 'edit'])->name('campagnes.edit');
+        [CampagnesController::class, 'edit'])->name('campagnes.edit');
         
         Route::patch('/campagnes/{id}/modifier/', 
-        [campagnesController::class, 'update'])->name('campagnes.update');
+        [CampagnesController::class, 'update'])->name('campagnes.update');
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
-        [campagnesController::class, 'destroy'])->name('campagnes.destroy');
+        [CampagnesController::class, 'destroy'])->name('campagnes.destroy');
                 
 
 //couleurs
