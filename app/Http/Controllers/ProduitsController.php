@@ -42,7 +42,22 @@ class ProduitsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+                $produit = new Produit($request->all());
+                $produit->save();
+                if($request->has('taille_produit')){
+                    //Checkbox checked
+                }else{
+                    //Checkbox not checked
+                }
+            }
+                
+            catch (\Throwable $e) {
+                //Gérer l'erreur
+                Log::debug($e);
+            }
+            return redirect()->route('produits.index');
+            
     }
 
     /**
