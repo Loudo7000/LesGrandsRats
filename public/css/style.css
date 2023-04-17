@@ -21,6 +21,12 @@ body {
   border-radius: 25px;
 }
 
+.bor{
+  border-width: 3px;
+  border-color: #000000;
+  border-style: solid;
+}
+
 /* Toggle Styles */
 
 #wrapper {
