@@ -150,6 +150,10 @@ body {
 float:right;
 } 
 
+#wrapper.toggled   .dis {
+    pointer-events: none;
+    } 
+
   #page-content-wrapper {
       position: relative;
       margin-left: 0px;
