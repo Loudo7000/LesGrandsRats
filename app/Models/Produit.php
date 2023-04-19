@@ -9,11 +9,9 @@ class Produit extends Model
 {
     use HasFactory;
     protected $fillable = ['nom_produit', 'taille_dispo'];
-    
 
-    public function produits()
+    public function itemscommandes() : HasMany
     {
-        return $this->belongsToMany('App\Models\Produits');
+        return $this->hasMany('App\Model\Itemscommande');
     }
-
 }

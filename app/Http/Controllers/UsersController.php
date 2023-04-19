@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use App\Models\User;
+use App\Models\Itemscommande;
+use App\Models\Couleur;
+use App\Models\Produit;
 
 
 class UsersController extends Controller
@@ -24,13 +27,17 @@ class UsersController extends Controller
     public function admin()
     {
         return View('users.admin');
-
     }
 
     public function showLoginForm()
     {
         return View('users.showloginform');
+    }
 
+    public function profil()
+    {
+        $itemscommandes = Itemscommande::all();
+        return View('users.profil', compact('itemscommandes'));
     }
 
     public function login(Request $request)
@@ -40,9 +47,6 @@ class UsersController extends Controller
             Session::put('nom', $usager->nom);
             Session::put('id', $usager->id);
         }
-
-
-
 
         $reussi = Auth::attempt(['nom' => $request->nom, 'password' => $request->password]);
             if($reussi){

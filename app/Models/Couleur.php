@@ -9,4 +9,9 @@ class Couleur extends Model
 {
     use HasFactory;
     protected $fillable = ['nom_couleur', 'hex'];
+
+    public function itemscommandes() : HasMany
+    {
+        return $this->hasMany('App\Model\Itemscommande');
+    }
 }
