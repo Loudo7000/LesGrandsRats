@@ -45,7 +45,7 @@ class UsersTableSeeder extends Seeder
             [
                 'nom_user' => 'Ludovic Vendette',
                 'email' => 'ludovic.vendette.01@edu.cegeptr.qc.ca',
-                'password' =>'Deaurat',
+                'password' =>Hash::make('Deaurat'),
                 'droit' => 'client',
             ],
             [
