@@ -31,21 +31,24 @@
                 @if (count($itemscommandes)) 
                     @foreach($itemscommandes as $itemscommande) 
                     <div class="row panierList m-2 align-items-center" style="background-color:white;">
+
                         <div class="col-md-3">
-                            @foreach($itemscommande->produits as $itemcommandeProduit)
-                                <p style="font-size: 1.3vw;">{{$itemcommandeProduit->nom_produit}}</p>
+                            @foreach($itemscommande->produits as $itemsommandeProduit)
+                                <p style="font-size: 1.3vw;">{{$itemscommandeProduit->nom_produit}}</p>
                             @endforeach
                         </div>
+
                         <div class="col-md-3">
                             @foreach($item->couleurs as $itemCouleur)
                                 <p style="font-size: 1.3vw;">{{$itemCouleur->nom_couleur}}</p>
                             @endforeach
                         </div>
+
                         <div class="col-md-3">
-                            <p style="font-size: 1.3vw;">{{$item->grandeur}}</p>
+                            <p style="font-size: 1.3vw;">{{$itemscommande->grandeur}}</p>
                         </div>
                         <div class="col-md-3">
-                            <p style="font-size: 1.3vw; float:right;">Nombre : {{$item->quantite}}</p>
+                            <p style="font-size: 1.3vw; float:right;">Nombre : {{$itemscommande->quantite}}</p>
                         </div>
                     </div>
                     @endforeach

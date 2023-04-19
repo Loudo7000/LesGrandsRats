@@ -37,7 +37,8 @@ class UsersController extends Controller
 
     public function profil()
     {
-        $itemscommandes = Itemscommande::all();
+
+        $itemscommandes = Itemscommande::where('user_id', '7')->get();
         return View('users.profil', compact('itemscommandes'));
     }
 
