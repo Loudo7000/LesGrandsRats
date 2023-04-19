@@ -44,6 +44,10 @@ Route::get('/', function () {
 
         Route::patch('/mdp/{id}/modification', 
         [UsersController::class, 'mdpUpdate'])->name('users.mdpUpdate');
+
+                //Page Profil
+        Route::get('/profil', 
+        [UsersController::class, 'profil'])->name('users.profil');
         
                 //Déconnexion
         Route::post('/logout',

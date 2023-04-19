@@ -42,7 +42,17 @@ class ProduitsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+                $produit = new Produit($request->all());
+                $produit->save();
+            }
+                
+            catch (\Throwable $e) {
+                //Gérer l'erreur
+                Log::debug($e);
+            }
+            return redirect()->route('produits.index');
+            
     }
 
     /**

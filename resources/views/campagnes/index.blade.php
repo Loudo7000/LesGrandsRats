@@ -8,7 +8,11 @@
 <div class="container-fluid">
 
     <div class="row text-center">
-    <h1  class="my-5">Liste de Campagnes</h1>
+    <h1  class="my-5">Liste des Campagnes</h1>
+    </div>
+
+    <div class="d-flex justify-content-end mx-5">
+        <a href="{{ route('campagnes.create') }}" class="btn btn-primary">Ajouter une campagne</a>
     </div>
 
     <div class="container-fluid ">
@@ -26,7 +30,7 @@
                     @endif
 
                 @endforeach @else
-                <p>Pas de campagne</p>
+                <p>Pas de campagnes en cours</p>
             @endif
         </div>
 
@@ -45,7 +49,7 @@
                             </div>
                         @endif
                     @endforeach @else
-                    <p>Pas de campagne</p>
+                    <p>Pas de campagnes terminé</p>
                 @endif
             </div>
         </div>

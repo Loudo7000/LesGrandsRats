@@ -39,6 +39,9 @@
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/users/admin"><span style="margin-left:10px;">Admin</span></a>
                     </li>
+                    <li>
+                        <a class="dis" href="http://127.0.0.1:8000/profil"><span style="margin-left:10px;">Profil</span></a>
+                    </li>
                 </ul>
             </div>
             <!-- /#sidebar-wrapper -->
