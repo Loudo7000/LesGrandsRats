@@ -28,12 +28,12 @@
             <div class="col-md-6" style="background-color: lightgray;">
                 <h3 class="m-2" style="font-size: 2vw;">Mon panier</h3>
                 <hr>
-                @if (count($itemscommandes)) 
-                    @foreach($itemscommandes as $itemscommande) 
+                @if (count($paniers)) 
+                    @foreach($paniers as $panier) 
                     <div class="row panierList m-2 align-items-center" style="background-color:white;">
                         <div class="col-md-3">
-                            @foreach($itemscommande->produits as $itemcommandeProduit)
-                                <p style="font-size: 1.3vw;">{{$itemcommandeProduit->nom_produit}}</p>
+                            @foreach($panier->produits as $panierProduit)
+                                <p style="font-size: 1.3vw;">{{$panierProduit->nom_produit}}</p>
                             @endforeach
                         </div>
                         <div class="col-md-3">

@@ -4,9 +4,9 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use DB;
+use BD;
 
-class ItemsCommandesTableSeeder extends Seeder
+class PaniersTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -18,7 +18,7 @@ class ItemsCommandesTableSeeder extends Seeder
         DB::table('itemscommandes')->insert([
             [
                 'grandeur' => 'X-large',
-                'quantite' => '2',
+                'quantite' => '1',
                 'produit_id' => '1',
                 'couleur_id' => '1',
                 'campagne_id' => '3',
@@ -31,6 +31,20 @@ class ItemsCommandesTableSeeder extends Seeder
                 'couleur_id' => '1',
                 'campagne_id' => '3',
                 'user_id' => '7',
+            ],            [
+                'grandeur' => 'X-large',
+                'quantite' => '2',
+                'produit_id' => '1',
+                'couleur_id' => '1',
+                'campagne_id' => '3',
+                'user_id' => '7',
+            ],            [
+                'grandeur' => 'X-large',
+                'quantite' => '3',
+                'produit_id' => '1',
+                'couleur_id' => '1',
+                'campagne_id' => '3',
+                'user_id' => '6',
             ],
         ]);
     }

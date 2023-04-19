@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use App\Models\User;
 use App\Models\Campagne;
-use App\Models\Itemscommande;
+use App\Models\Panier;
 use App\Models\Couleur;
 use App\Models\Produit;
 
@@ -37,8 +37,8 @@ class UsersController extends Controller
 
     public function profil()
     {
-        $itemscommandes = Itemscommande::all();
-        return View('users.profil', compact('itemscommandes'));
+        $paniers = Panier::where('user_id', '7')->get();
+        return View('users.profil', compact('paniers'));
     }
 
     public function login(Request $request)
