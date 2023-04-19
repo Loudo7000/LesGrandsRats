@@ -18,13 +18,16 @@ class ProduitsTableSeeder extends Seeder
     {
         DB::table('produits')->insert([
             [
-                'nom_produit' => 'Kangourou'
+                'nom_produit' => 'Kangourou',
+                'taille_dispo' => '1',
             ],
             [
-                'nom_produit' => 'Casquette'
+                'nom_produit' => 'Casquette',
+                'taille_dispo' => '0',
             ],
             [
-                'nom_produit' => 'T-shirt'
+                'nom_produit' => 'T-shirt',
+                'taille_dispo' => '1',
             ],
         ]);
     }

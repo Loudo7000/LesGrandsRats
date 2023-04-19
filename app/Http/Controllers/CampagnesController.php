@@ -31,7 +31,7 @@ class CampagnesController extends Controller
      */
     public function create()
     {
-        //
+        return View('campagnes.create');    
     }
 
     /**
@@ -42,7 +42,16 @@ class CampagnesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+            $campagne = new Campagne($request->all());
+            $campagne->save();
+        }
+            
+        catch (\Throwable $e) {
+            //Gérer l'erreur
+            Log::debug($e);
+        }
+        return redirect()->route('produits.index');
     }
 
     /**
