@@ -6,6 +6,15 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+<<<<<<< Updated upstream
+=======
+use App\Models\User;
+use App\Models\Itemscommande;
+use App\Models\Couleur;
+use App\Models\Produit;
+use Illuminate\Support\Facades\Auth;
+
+>>>>>>> Stashed changes
 
 class UsersController extends Controller
 {
@@ -28,6 +37,65 @@ class UsersController extends Controller
     public function showLoginForm()
     {
         return View('users.showloginform');
+<<<<<<< Updated upstream
+=======
+    }
+
+    public function profil()
+    {
+        $itemscommandes = Itemscommande::all();
+        return View('users.profil', compact('itemscommandes'));
+    }
+
+    public function login(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+        if(isset($user)){
+            Session::put('email', $user->email);
+            Session::put('id', $user->id);
+        }
+
+        $reussi = Auth::attempt(['email' => $request->email, 'password' => $request->password]);
+        
+        if($reussi){
+            return redirect()->route('campagnes.index')->with('message', "Connexion réussie");
+         }
+        else{
+            return redirect()->route('login')->withErrors(['Informations invalides']); 
+        }
+        
+    }
+
+    public function mdpoubli()
+    {
+        return View('users.MDPOublie');
+
+    }
+
+    public function mdpchange(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+        if(isset($user)){
+        return View('users.editMDP', compact('user'));
+        }
+        return View('users.MDPOublie');
+    }
+
+    public function mdpUpdate(Request $request, $id)
+    {
+        try {
+            $user = User::findOrFail($id);
+
+            $user->password = $request->password;
+
+            $user->save();
+            return redirect()->route('users.login');
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+            return redirect()->route('users.login');
+        }
+>>>>>>> Stashed changes
 
     }
 

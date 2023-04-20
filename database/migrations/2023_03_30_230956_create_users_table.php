@@ -20,9 +20,10 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('nom_user', 200);
-            $table->string('email', 200);
+            $table->string('email', 200)->unique();
             $table->string('password', 200);
             $table->string('droit', 10);
+            $table->rememberToken()->nullable();
             $table->timestamps();
         });
     }
