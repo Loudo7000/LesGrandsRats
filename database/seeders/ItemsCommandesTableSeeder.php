@@ -15,7 +15,7 @@ class ItemsCommandesTableSeeder extends Seeder
      */
     public function run()
     {
-        DB::table('itemscommandes')->insert([
+        DB::table('paniers')->insert([
             [
                 'grandeur' => 'X-large',
                 'quantite' => '1',
@@ -31,6 +31,7 @@ class ItemsCommandesTableSeeder extends Seeder
                 'couleur_id' => '1',
                 'campagne_id' => '3',
                 'user_id' => '7',
+<<<<<<<< Updated upstream:database/seeders/ItemsCommandesTableSeeder.php
             ],            [
                 'grandeur' => 'X-large',
                 'quantite' => '3',
@@ -39,13 +40,26 @@ class ItemsCommandesTableSeeder extends Seeder
                 'campagne_id' => '3',
                 'user_id' => '7',
             ],            [
+========
+            ],
+            [
+>>>>>>>> Stashed changes:database/seeders/PaniersTableSeeder.php
                 'grandeur' => 'X-large',
                 'quantite' => '3',
                 'produit_id' => '1',
                 'couleur_id' => '1',
                 'campagne_id' => '3',
+                'user_id' => '7',
+            ],
+            [
+                'grandeur' => 'X-large',
+                'quantite' => '1',
+                'produit_id' => '1',
+                'couleur_id' => '1',
+                'campagne_id' => '3',
                 'user_id' => '6',
             ],
+            
         ]);
     }
 }
