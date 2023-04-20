@@ -133,8 +133,6 @@ Route::get('/', function () {
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
-        [CampagnesController::class, 'destroy'])->name('campagnes.destroy');
-                
         [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth');
         
                 //ajouter
