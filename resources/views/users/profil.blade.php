@@ -33,9 +33,7 @@
                     <div class="row panierList m-2 align-items-center" style="background-color:white;">
 
                         <div class="col-md-3">
-                            @foreach($itemscommande->produits as $itemsommandeProduit)
-                                <p style="font-size: 1.3vw;">{{$itemscommandeProduit->nom_produit}}</p>
-                            @endforeach
+                                <p style="font-size: 1.3vw;">{{$itemscommande->produit->nom_produit}}</p>
                         </div>
 
                         <div class="col-md-3">

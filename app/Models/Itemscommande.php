@@ -11,13 +11,15 @@ class Itemscommande extends Model
 
     protected $fillable = ['grandeur', 'quantite', 'produit_id', 'couleur_id', 'campagne_id', 'user_id'];
 
-    public function couleur()
-    {
-        return $this->belongTo('App\Model\Couleur');
-    }
-
     public function produit()
     {
-        return $this->belongTo('App\Model\Produit');
+        return $this->belongTo('App\Models\Produit');
     }
+    
+    public function couleur()
+    {
+        return $this->belongTo('App\Models\Couleur');
+    }
+
+
 }
