@@ -20,7 +20,7 @@ return new class extends Migration
         Schema::create('campagnes', function (Blueprint $table) {
             $table->id();
             $table->string('nom_campagne', 200);
-            $table->date('date_creation');
+            $table->date('date_publication');
             $table->date('date_sondage');
             $table->date('date_fin');
             $table->string('etat', 20);

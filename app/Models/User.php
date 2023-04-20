@@ -10,9 +10,6 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-<<<<<<< Updated upstream
-    use HasFactory;
-=======
     use HasApiTokens, HasFactory, Notifiable;
 
     protected $fillable= [
@@ -25,5 +22,4 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
->>>>>>> Stashed changes
 }

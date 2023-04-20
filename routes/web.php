@@ -25,7 +25,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-//Users ->middleware('auth')
+//Users ->middleware('auth');
 
         //Connexion
         Route::get('/login',
@@ -33,8 +33,6 @@ Route::get('/', function () {
         
         Route::post('/login',
         [UsersController::class, 'login'])->name('users.login');
-<<<<<<< Updated upstream
-=======
 
                 //oublier Mot de passe 
         Route::get('/mdp/oublie',
@@ -50,7 +48,6 @@ Route::get('/', function () {
                 //Page Profil
         Route::get('/profil', 
         [UsersController::class, 'profil'])->name('users.profil')->middleware('auth');
->>>>>>> Stashed changes
         
                 //Déconnexion
         Route::post('/logout',
@@ -61,7 +58,7 @@ Route::get('/', function () {
         [UsersController::class, 'index'])->name('users.index')->middleware('auth');
 
         Route::get('/users/admin',
-        [UsersController::class, 'admin'])->name('users.admin');
+        [UsersController::class, 'admin'])->name('users.admin')->middleware('auth');
         
                 //ajouter
         Route::get('/users/creation',
@@ -90,10 +87,10 @@ Route::get('/', function () {
         
                 //ajouter
         Route::get('/produits/creation',
-        [produitsController::class, 'create'])->name('produits.create')->middleware('auth');
+        [produitsController::class, 'create'])->name('produits.create');
         
         Route::post('/produits', 
-        [produitsController::class, 'store'])->name('produits.store')->middleware('auth');
+        [produitsController::class, 'store'])->name('produits.store');
         
                 //zoom
         Route::get('/produits/{film}', 
@@ -101,45 +98,43 @@ Route::get('/', function () {
         
                 //modifier
         Route::get('/produits/{id}/modifier/', 
-        [produitsController::class, 'edit'])->name('produits.edit')->middleware('auth');
+        [produitsController::class, 'edit'])->name('produits.edit');
         
         Route::patch('/produits/{id}/modifier/', 
-        [produitsController::class, 'update'])->name('produits.update')->middleware('auth');
+        [produitsController::class, 'update'])->name('produits.update');
         
                 //suprimer
         Route::delete('/produits/{id}', 
-        [produitsController::class, 'destroy'])->name('produits.destroy')->middleware('auth');
+        [produitsController::class, 'destroy'])->name('produits.destroy');
 
 //campagnes
 
         //afficher
         Route::get('/campagnes/index',
-<<<<<<< Updated upstream
-        [campagnesController::class, 'index'])->name('campagnes.index');
+        [CampagnesController::class, 'index'])->name('campagnes.index');
         
                 //ajouter
         Route::get('/campagnes/creation',
-        [campagnesController::class, 'create'])->name('campagnes.create')->middleware('auth');
+        [CampagnesController::class, 'create'])->name('campagnes.create');
         
         Route::post('/campagnes', 
-        [campagnesController::class, 'store'])->name('campagnes.store')->middleware('auth');
+        [CampagnesController::class, 'store'])->name('campagnes.store');
         
                 //zoom
         Route::get('/campagnes/{film}', 
-        [campagnesController::class, 'show'])->name('campagnes.show');
+        [CampagnesController::class, 'show'])->name('campagnes.show');
         
                 //modifier
         Route::get('/campagnes/{id}/modifier/', 
-        [campagnesController::class, 'edit'])->name('campagnes.edit')->middleware('auth');
+        [CampagnesController::class, 'edit'])->name('campagnes.edit');
         
         Route::patch('/campagnes/{id}/modifier/', 
-        [campagnesController::class, 'update'])->name('campagnes.update')->middleware('auth');
+        [CampagnesController::class, 'update'])->name('campagnes.update');
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
-        [campagnesController::class, 'destroy'])->name('campagnes.destroy')->middleware('auth');
+        [CampagnesController::class, 'destroy'])->name('campagnes.destroy');
                 
-=======
         [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth');
         
                 //ajouter
@@ -163,7 +158,6 @@ Route::get('/', function () {
                 //suprimer
         Route::delete('/campagnes/{id}', 
         [CampagnesController::class, 'destroy'])->name('campagnes.destroy')->middleware('auth');
-                
 
 //couleurs
 
@@ -192,5 +186,26 @@ Route::get('/', function () {
                 //suprimer
         Route::delete('/couleurs/{id}', 
         [couleursController::class, 'destroy'])->name('couleurs.destroy')->middleware('auth');
->>>>>>> Stashed changes
+        
+                //ajouter
+        Route::get('/couleurs/creation',
+        [couleursController::class, 'create'])->name('couleurs.create');
+        
+        Route::post('/couleurs', 
+        [couleursController::class, 'store'])->name('couleurs.store');
+        
+                //zoom
+        Route::get('/couleurs/{film}', 
+        [couleursController::class, 'show'])->name('couleurs.show');
+        
+                //modifier
+        Route::get('/couleurs/{id}/modifier/', 
+        [couleursController::class, 'edit'])->name('couleurs.edit');
+        
+        Route::patch('/couleurs/{id}/modifier/', 
+        [couleursController::class, 'update'])->name('couleurs.update');
+        
+                //suprimer
+        Route::delete('/couleurs/{id}', 
+        [couleursController::class, 'destroy'])->name('couleurs.destroy');
                 

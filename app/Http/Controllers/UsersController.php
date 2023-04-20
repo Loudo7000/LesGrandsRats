@@ -6,15 +6,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
-<<<<<<< Updated upstream
-=======
 use App\Models\User;
 use App\Models\Itemscommande;
 use App\Models\Couleur;
 use App\Models\Produit;
 use Illuminate\Support\Facades\Auth;
-
->>>>>>> Stashed changes
 
 class UsersController extends Controller
 {
@@ -31,19 +27,16 @@ class UsersController extends Controller
     public function admin()
     {
         return View('users.admin');
-
     }
 
     public function showLoginForm()
     {
         return View('users.showloginform');
-<<<<<<< Updated upstream
-=======
     }
 
     public function profil()
     {
-        $itemscommandes = Itemscommande::all();
+        $itemscommandes = Itemscommande::where('user_id', '7')->get();
         return View('users.profil', compact('itemscommandes'));
     }
 
@@ -63,6 +56,7 @@ class UsersController extends Controller
         else{
             return redirect()->route('login')->withErrors(['Informations invalides']); 
         }
+
         
     }
 
@@ -95,7 +89,6 @@ class UsersController extends Controller
             Log::debug($e);
             return redirect()->route('users.login');
         }
->>>>>>> Stashed changes
 
     }
 

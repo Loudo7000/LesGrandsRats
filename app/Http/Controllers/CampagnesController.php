@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Campagne;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
@@ -16,7 +17,10 @@ class CampagnesController extends Controller
      */
     public function index()
     {
-        return View('campagnes.index');
+
+        $campagnes = Campagne::all();
+
+        return View('campagnes.index', compact('campagnes'));
 
     }
 
@@ -27,7 +31,7 @@ class CampagnesController extends Controller
      */
     public function create()
     {
-        //
+        return View('campagnes.create');    
     }
 
     /**
@@ -38,7 +42,16 @@ class CampagnesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+            $campagne = new Campagne($request->all());
+            $campagne->save();
+        }
+            
+        catch (\Throwable $e) {
+            //Gérer l'erreur
+            Log::debug($e);
+        }
+        return redirect()->route('produits.index');
     }
 
     /**

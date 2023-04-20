@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+use App\Models\Couleur;
+
 
 class CouleursController extends Controller
 {
@@ -16,7 +18,8 @@ class CouleursController extends Controller
      */
     public function index()
     {
-        //
+        $couleurs = Couleur::All();
+        return View('couleurs.index', compact('couleurs'));
     }
 
     /**
@@ -26,7 +29,7 @@ class CouleursController extends Controller
      */
     public function create()
     {
-        //
+        return View('couleurs.create');
     }
 
     /**
@@ -37,7 +40,17 @@ class CouleursController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try {
+            $couleur = new Couleur($request->all());
+            $couleur->save();
+            
+            return redirect()->route('couleurs.index')->with('message', "Ajout de " . $couleur->nom_couleur . " réussi!");
+        }
+        catch (\Throwable $e) {
+        //Gérer l'erreur
+            Log::debug($e);
+            return redirect()->route('couleurs.index')->withErrors(["l'ajout n\'a pas fonctionné"]);
+        }
     }
 
     /**
@@ -82,6 +95,15 @@ class CouleursController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try {
+            $couleur = Couleur::findOrFail($id);
+
+            $couleur->delete();
+            return redirect()->route('couleurs.index')->with('message', "Suppression de " . $couleur->nom_couleur . " réussi!");
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+            return redirect()->route('couleurs.index')->withErrors(['la suppression n\'a pas fonctionné']);
+        }
     }
 }
