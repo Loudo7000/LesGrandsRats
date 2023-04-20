@@ -7,11 +7,10 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use App\Models\User;
-use App\Models\Campagne;
 use App\Models\Itemscommande;
 use App\Models\Couleur;
 use App\Models\Produit;
-
+use Illuminate\Support\Facades\Auth;
 
 class UsersController extends Controller
 {
@@ -43,31 +42,21 @@ class UsersController extends Controller
 
     public function login(Request $request)
     {
-        $user = User::where('nom', $request->email)->first();
-        if(isset($user))
-        {
-            Session::put('nom', $usager->nom);
-            Session::put('id', $usager->id);
-            Session::put('etat', $usager->droit);
-
-            if($usager->droit=="admin" || $usager->droit=="su")
-            {
-                $reussi = Auth::attempt(['nom' => $request->nom, 'password' => $request->password]);
-                if($reussi){
-                    return redirect()->route('users.profil')->with('message', "Connexion réussie");
-                }
-            }
-
-            $campagne = Campagne::where('etat', 'Périodes de sondage')->first();
-            if(isset($campagne))
-            {
-            return redirect()->route('users.profil')->with('message', "Connexion réussie");
-                
-            }
-
+        $user = User::where('email', $request->email)->first();
+        if(isset($user)){
+            Session::put('email', $user->email);
+            Session::put('id', $user->id);
         }
 
+        $reussi = Auth::attempt(['email' => $request->email, 'password' => $request->password]);
+        
+        if($reussi){
+            return redirect()->route('campagnes.index')->with('message', "Connexion réussie");
+         }
+        else{
             return redirect()->route('login')->withErrors(['Informations invalides']); 
+        }
+
         
     }
 
