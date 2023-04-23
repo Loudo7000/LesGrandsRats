@@ -25,7 +25,8 @@ class CampagnesTableSeeder extends Seeder
     {
         DB::table('campagnes')->insert([
             [
-                'nom_campagne' => 'Chandails/Kangourous A2022',
+                'nom' => 'Chandails/Kangourous A2022',
+                'nb_max' => 2,
                 'date_publication' => '2022-10-01',
                 'date_sondage' => '2022-10-15',
                 'date_fin' => '2022-04-15',
@@ -33,6 +34,7 @@ class CampagnesTableSeeder extends Seeder
             ],
             [
                 'nom_campagne' => 'Kangourous A2021',
+                'nb_max' => 2,
                 'date_publication' => '2022-10-01',
                 'date_sondage' => '2021-10-15',
                 'date_fin' => '2021-04-15',
@@ -40,6 +42,7 @@ class CampagnesTableSeeder extends Seeder
             ],
             [
                 'nom_campagne' => 'Rat',
+                'nb_max' => 2,
                 'date_publication' => '2077-07-07',
                 'date_sondage' => '2077-07-021',
                 'date_fin' => '2077-08-07',

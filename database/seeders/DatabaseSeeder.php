@@ -18,8 +18,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(CampagnesTableSeeder::class);
         $this->call(UsersTableSeeder::class);
-        $this->call(ProduitsTableSeeder::class);
         $this->call(CouleursTableSeeder::class);
+        $this->call(ProduitsTableSeeder::class);
         $this->call(ItemsCommandesTableSeeder::class);
         $this->call(CampagnesProduitsTableSeeder::class);
     }

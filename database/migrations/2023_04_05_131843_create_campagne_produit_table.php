@@ -15,7 +15,6 @@ return new class extends Migration
     {
         Schema::create('campagne_produit', function (Blueprint $table) {
             $table->integer('nb_max');
-            $table->foreignId('couleur_id')->constrained();
             $table->foreignId('produit_id')->constrained();
             $table->foreignId('campagne_id')->constrained();
             $table->timestamps();

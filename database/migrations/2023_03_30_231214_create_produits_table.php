@@ -19,8 +19,9 @@ return new class extends Migration
     {
         Schema::create('produits', function (Blueprint $table) {
             $table->id();
-            $table->string('nom_produit', 200);
+            $table->string('nom', 200);
             $table->boolean('taille_dispo')->default(false);
+            $table->foreignId('couleur_id')->constrained();
             $table->timestamps();
         });
     }

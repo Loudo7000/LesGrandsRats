@@ -18,16 +18,64 @@ class ProduitsTableSeeder extends Seeder
     {
         DB::table('produits')->insert([
             [
-                'nom_produit' => 'Kangourou',
+                'nom' => 'Kangourou',
                 'taille_dispo' => '1',
+                'couleur_id' => '1',
             ],
             [
-                'nom_produit' => 'Casquette',
-                'taille_dispo' => '0',
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '2',
             ],
             [
-                'nom_produit' => 'T-shirt',
+                'nom' => 'Kangourou',
                 'taille_dispo' => '1',
+                'couleur_id' => '3',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '4',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '5',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '6',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '7',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '8',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '9',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '10',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '11',
+            ],
+            [
+                'nom' => 'Kangourou',
+                'taille_dispo' => '1',
+                'couleur_id' => '12',
             ],
         ]);
     }

@@ -17,51 +17,51 @@ class CouleursTableSeeder extends Seeder
     {
         DB::table('couleurs')->insert([
             [
-                'nom_couleur' => 'Dark chocolate',
+                'nom' => 'Dark chocolate',
                 'hex' => '#490206',
             ],
             [
-                'nom_couleur' => 'Antiq cherry red',
+                'nom' => 'Antiq cherry red',
                 'hex' => '#971B2F',
             ],
             [
-                'nom_couleur' => 'Red',
+                'nom' => 'Red',
                 'hex' => '#FF0000',
             ],
             [
-                'nom_couleur' => 'Military green',
+                'nom' => 'Military green',
                 'hex' => '#4B5320',
             ],
             [
-                'nom_couleur' => 'Forest green',
+                'nom' => 'Forest green',
                 'hex' => '#228B22',
             ],
             [
-                'nom_couleur' => 'Jade Dome',
+                'nom' => 'Jade Dome',
                 'hex' => '#006269',
             ],
             [
-                'nom_couleur' => 'Navy ',
+                'nom' => 'Navy ',
                 'hex' => '#000080',
             ],
             [
-                'nom_couleur' => 'Royal',
+                'nom' => 'Royal',
                 'hex' => '#4169E1',
             ],
             [
-                'nom_couleur' => 'Antique saphir',
+                'nom' => 'Antique saphir',
                 'hex' => '#56A3BF',
             ],
             [
-                'nom_couleur' => 'Purple',
+                'nom' => 'Purple',
                 'hex' => '#A020F0',
             ],
             [
-                'nom_couleur' => 'Black',
+                'nom' => 'Black',
                 'hex' => '#000000',
             ],
             [
-                'nom_couleur' => 'Dark heather',
+                'nom' => 'Dark heather',
                 'hex' => '#3F4443',
             ],
         ]);
