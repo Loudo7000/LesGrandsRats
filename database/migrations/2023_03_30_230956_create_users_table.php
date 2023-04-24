@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('nom_user', 200);
             $table->string('email', 200)->unique();
             $table->string('password', 200);
-            $table->string('droit', 10);
+            $table->string('droit', 10)->default('client');
             $table->rememberToken()->nullable();
             $table->timestamps();
         });
