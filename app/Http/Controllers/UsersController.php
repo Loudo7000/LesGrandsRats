@@ -11,6 +11,7 @@ use App\Models\Itemscommande;
 use App\Models\Couleur;
 use App\Models\Produit;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
 {
@@ -110,7 +111,16 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try{
+            $user = new User($request->all());
+            $user->password = Hash::make($request->password);
+            $user->save();
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+        }
+
+        return redirect()->route('users.login'); 
     }
 
     /**
