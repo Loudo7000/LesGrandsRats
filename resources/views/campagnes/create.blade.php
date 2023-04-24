@@ -43,15 +43,15 @@
                                 <div class="col-xl-4">
                                     <label>Nom item</label>
                                 </div>
-                                <div class="offset-4 col-xl-4">
-                                    <input type="text" class="form-control">
+                                <div class="offset-4 col-xl-4 input-group-large">
+                                    <input type="number" class="form-control" min="0" max="5" value="0">
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-xl-5 m-5">
-                            <div class="listItem p-4">
-                                <label>Nom item</label>
+                        <div class="col-xl-12 mt-5">
+                            <div class="ligne p-4">
+                                <a href="{{ route('campagnes.store') }}" class="btn btn-primary mb-3"> Ajouter</a>
                             </div>
                         </div>
                     </div>
