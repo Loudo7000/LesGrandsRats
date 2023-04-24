@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Couleur extends Model
 {
     use HasFactory;
-    protected $fillable = ['nom_couleur', 'hex'];
+    protected $fillable = ['nom', 'hex'];
 
     public function itemscommandes()
     {

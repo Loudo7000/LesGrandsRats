@@ -33,6 +33,12 @@ body {
   border-style: solid;
 }
 
+.ligne{
+  border-top-width: 3px;
+  border-top-color: #000000;
+  border-top-style: solid;
+}
+
 /* Toggle Styles */
 
 #wrapper {

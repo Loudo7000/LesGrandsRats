@@ -8,10 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Produit extends Model
 {
     use HasFactory;
-    protected $fillable = ['nom_produit', 'taille_dispo'];
+    protected $fillable = ['nom', 'taille_dispo'];
 
-    public function itemscommandes()
-    {
-        return $this->HasMany('App\Models\Itemscommande');
-    }
+    public function campagne
 }
