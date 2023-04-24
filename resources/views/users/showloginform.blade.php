@@ -10,8 +10,8 @@
 </head>
 <body>
     <div class="container-fluid h-100" style="background-color:lightblue">
-        <div class="row h-100 ">
-            <div class="col-md-4  d-flex align-items-center offset-4" style="background-color:lightblue">
+        <div class="row h-100  d-flex align-items-center">
+            <div class=" col-md-4 offset-4" style="background-color:lightblue">
                 <form method="POST" action="{{ route('users.login') }}">​
                 @csrf
                     <div class="container-fluid" style="background-color:lightgray; box-shadow: 5px 5px;">
@@ -31,6 +31,7 @@
                             <button type="submit" class="btn btn-dark btn-lg mb-3">Connecter</button>
                         </div>
                     </div>
+                </form>
             </div>
         </div>
     </div>

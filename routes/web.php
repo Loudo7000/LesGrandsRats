@@ -21,9 +21,9 @@ use Illuminate\Support\Facades\Auth;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+        //Connexion
+        Route::get('/',
+        [UsersController::class, 'showloginform'])->name('login');
 
 //Users ->middleware('auth');
 

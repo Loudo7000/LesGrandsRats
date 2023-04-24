@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\Itemscommande;
 use App\Models\Couleur;
@@ -80,7 +81,7 @@ class UsersController extends Controller
         try {
             $user = User::findOrFail($id);
 
-            $user->password = $request->password;
+            $user->password = Hash::make($request->password);
 
             $user->save();
             return redirect()->route('users.login');
