@@ -12,7 +12,7 @@
         <form method="post" action="{{ route('produits.store') }}" class="form-control input-lg d-flex justify-content-between align-items-center">
         @csrf
         <div class="form-group m-3">
-            <input type="text" class="form-control" placeholder="Nom du produit" name="nom_produit">
+            <input type="text" class="form-control" placeholder="Nom du produit" name="nom">
         </div>
 
         <div class="mt-2 d-flex">
@@ -34,7 +34,7 @@
             <div class="form-control input-lg d-flex justify-content-between align-items-center mb-5">
             
                 <div>
-                    <label for="produits" class="mt-2">{{$produit->nom_produit}}</label>
+                    <label for="produits" class="mt-2">{{$produit->nom}}/{{$produit->couleur->nom}}</label>
                 </div>
 
                 @if($produit->taille_dispo == 1)

@@ -6,11 +6,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\Itemscommande;
 use App\Models\Couleur;
 use App\Models\Produit;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
 {
@@ -80,7 +82,7 @@ class UsersController extends Controller
         try {
             $user = User::findOrFail($id);
 
-            $user->password = $request->password;
+            $user->password = Hash::make($request->password);
 
             $user->save();
             return redirect()->route('users.login');
@@ -110,7 +112,16 @@ class UsersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        try{
+            $user = new User($request->all());
+            $user->password = Hash::make($request->password);
+            $user->save();
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+        }
+
+        return redirect()->route('users.login'); 
     }
 
     /**

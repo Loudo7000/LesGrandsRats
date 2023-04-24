@@ -9,6 +9,4 @@ class Produit extends Model
 {
     use HasFactory;
     protected $fillable = ['nom', 'taille_dispo'];
-
-    public function campagne
 }

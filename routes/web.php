@@ -21,9 +21,9 @@ use Illuminate\Support\Facades\Auth;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+        //Connexion
+        Route::get('/',
+        [UsersController::class, 'showloginform'])->name('login');
 
 //Users ->middleware('auth');
 
@@ -62,10 +62,10 @@ Route::get('/', function () {
         
                 //ajouter
         Route::get('/users/creation',
-        [UsersController::class, 'create'])->name('users.create')->middleware('auth');
+        [UsersController::class, 'create'])->name('users.create');
                 
         Route::post('/users', 
-        [UsersController::class, 'store'])->name('users.store')->middleware('auth');
+        [UsersController::class, 'store'])->name('users.store');
         
                 //modifier
         Route::get('/users/{id}/modifier/', 

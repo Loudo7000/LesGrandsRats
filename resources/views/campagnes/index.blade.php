@@ -22,7 +22,7 @@
 
                     @if ($campagne->etat != "Terminées")
                         <div class="col-xl-6 ">
-                            <h1  class="ms-5">{{ $campagne->nom_campagne}}</h1>
+                            <h1  class="ms-5">{{ $campagne->nom}}</h1>
                         </div>
                         <div class="col-xl-6 text-end">
                             <h1 class="me-5">{{ $campagne->etat}}</h1>
@@ -41,7 +41,7 @@
                         @if ($campagne->etat == "Terminées")
                             <div class="row list py-4 m-3">
                                 <div class="col-xl-6 ">
-                                    <h4 class="ms-5">{{ $campagne->nom_campagne}}</h4>
+                                    <h4 class="ms-5">{{ $campagne->nom}}</h4>
                                 </div>
                                 <div class="col-xl-6 text-end">
                                     <h4 class="me-5">{{ $campagne->etat}}</h4>
