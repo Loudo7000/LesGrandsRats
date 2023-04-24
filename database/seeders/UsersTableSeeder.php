@@ -19,43 +19,43 @@ class UsersTableSeeder extends Seeder
     {
         DB::table('users')->insert([
             [
-                'nom_user' => 'Super Admin',
+                'nom' => 'Super Admin',
                 'email' => 'NULL',
                 'password' => Hash::make('superat'),
                 'droit' => 'su',
             ],
             [
-                'nom_user' => 'Fabrice Déhoulé',
+                'nom' => 'Fabrice Déhoulé',
                 'email' => 'fabrice.dehoule@cegeptr.qc.ca',
                 'password' => Hash::make('rat1'),
                 'droit' => 'admin',
             ],
             [
-                'nom_user' => 'François Jacob',
+                'nom' => 'François Jacob',
                 'email' => 'françois.jacob@cegeptr.qc.ca',
                 'password' => Hash::make('rat2'),
                 'droit' => 'admin',
             ],
             [
-                'nom_user' => 'Shany-Jonathan Carle',
+                'nom' => 'Shany-Jonathan Carle',
                 'email' => 'shany-jonathan.carle@cegeptr.qc.ca',
                 'password' => Hash::make('rat3'),
                 'droit' => 'admin',
             ],
             [
-                'nom_user' => 'Ludovic Vendette',
+                'nom' => 'Ludovic Vendette',
                 'email' => 'ludovic.vendette.01@edu.cegeptr.qc.ca',
                 'password' =>Hash::make('Deaurat'),
                 'droit' => 'client',
             ],
             [
-                'nom_user' => 'Maxime Lebrun',
+                'nom' => 'Maxime Lebrun',
                 'email' => 'maxime.lebrun.01@edu.cegeptr.qc.ca',
                 'password' => Hash::make('aykaramba'),
                 'droit' => 'client',
             ],
             [
-                'nom_user' => 'Alexandre Carle',
+                'nom' => 'Alexandre Carle',
                 'email' => 'alexandre.carle.01@edu.cegeptr.qc.ca',
                 'password' => Hash::make('ratrat'),
                 'droit' => 'client',
@@ -63,6 +63,3 @@ class UsersTableSeeder extends Seeder
         ]);
     }
 }
-/*
-    User : id_user, nom_user, email, password, droit
-*/

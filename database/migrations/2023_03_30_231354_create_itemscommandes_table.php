@@ -4,9 +4,6 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-    Item_commandes : id_item, grandeur, quantite, #id_produit, #nom_couleur
-*/
 
 return new class extends Migration
 {
