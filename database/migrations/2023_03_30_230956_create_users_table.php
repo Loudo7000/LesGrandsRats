@@ -4,9 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/*
-    User : id_user, nom_user, email, password, droit
-*/
+
 
 return new class extends Migration
 {
@@ -19,7 +17,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('nom_user', 200);
+            $table->string('nom', 200);
             $table->string('email', 200)->unique();
             $table->string('password', 200);
             $table->string('droit', 10)->default('client');
