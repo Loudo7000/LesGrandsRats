@@ -12,7 +12,6 @@ use App\Models\Itemscommande;
 use App\Models\Couleur;
 use App\Models\Produit;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class UsersController extends Controller
 {
