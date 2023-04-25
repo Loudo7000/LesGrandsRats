@@ -11,7 +11,7 @@
                     <div class="container-fluid" style="background-color:lightgray; box-shadow: 5px 5px;">
                         <div class="my-3 ">
                             <label for="emailInput" class="form-label" style="color:orange; font-weight: bold;">Nom complet</label>
-                            <input class="form-control" type="text" name="nom_user" value="{{ old('nom_user') }}">
+                            <input class="form-control" type="text" name="nom" value="{{ old('nom') }}">
                         </div>
                         <div class="my-3 ">
                             <label for="emailInput" class="form-label" style="color:orange; font-weight: bold;">Adresse Email</label>

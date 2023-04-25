@@ -17,9 +17,10 @@ class ProduitsController extends Controller
      */
     public function index()
     {
-        $produits = Produit::all();
+        $produits = Produit::orderBy('nom', 'asc')->get();
+        $produitDists = Produit::select('nom')->distinct()->orderBy('nom', 'asc')->get();
 
-        return View('produits.index', compact('produits'));
+        return View('produits.index', compact('produits','produitDists'));
 
     }
 

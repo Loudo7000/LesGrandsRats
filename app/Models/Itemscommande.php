@@ -9,17 +9,6 @@ class Itemscommande extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['taille', 'quantite', 'produit_id', 'couleur_id', 'campagne_id', 'user_id'];
-
-    public function produit()
-    {
-        return $this->belongTo('App\Models\Produit');
-    }
-    
-    public function couleur()
-    {
-        return $this->belongTo('App\Models\Couleur');
-    }
-
+    protected $fillable = ['produit','quantite','taille','produit','couleur','user_id','campagne_id', ];
 
 }

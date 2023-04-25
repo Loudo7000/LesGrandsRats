@@ -8,5 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class Produit extends Model
 {
     use HasFactory;
-    protected $fillable = ['nom', 'taille_dispo'];
+    protected $fillable = ['nom', 'tailleDispo','couleur_id',];
+
+    public function couleur()
+    {
+        return $this->belongsTo('App\Models\Couleur');
+    }
 }
