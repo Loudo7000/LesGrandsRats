@@ -48,7 +48,7 @@
                                         <input type="number" class="form-control" min="0" max="5" value="{{ old('nbmax', $campagne->nbmax) }}">
                                     </div>
                                     <div class="col-xl-12">
-                                            <a href="{{ route('campagnes.store') }}" class="btn btn-primary mb-3"> Ajouter</a>
+                                        <a class="btn btn-primary" href="{{ route('produits.editCampagneProduit', [$produitDist->nom, $campagne->id]) }}">Éditer les couleurs</a>
                                     </div>
                                 </div>
                                 @endforeach

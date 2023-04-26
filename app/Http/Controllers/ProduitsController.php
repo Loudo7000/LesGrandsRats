@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\Produit;
 use App\Models\Couleur;
+use App\Models\Campagne;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
@@ -80,6 +81,49 @@ class ProduitsController extends Controller
         $produits = Produit::where('nom', '=', $id)->get();
         $produitDist = Produit::select('nom')->distinct()->where('nom', '=', $id)->first();
         return View('produits.edit', compact('produits','produitDist'));
+
+    }
+
+    public function editCampagneProduit($nom ,$id)
+    {
+
+        $produits = Produit::where('nom', '=', $nom)->get();
+        $produitDist = Produit::select('nom')->distinct()->where('nom', '=', $nom)->first();
+        $campagne = Campagne::findOrFail($id);
+        return View('produits.editCampagneProduit', compact('produits','produitDist','campagne'));
+
+    }
+
+    public function updateCampagneProduit($nom ,$idC, $idP)
+    {
+        $produits = Produit::where('nom', '=', $nom)->get();
+        $produitDist = $nom;
+        $campagnes = Campagne::findOrFail($idC);
+
+        try{
+            $campagne = Campagne::findOrFail($idC);
+            $produit = Produit::findOrFail($idP);
+            
+        /*Verifier sur la relation existe*/ 
+            if($campagne->produits->contains($produit)){
+                    // return redirect()->route('produits.editCampagneProduit')->withErrors(['Relation existe!']);
+                    
+                }
+                else{
+                    $campagne->produits()->attach($produit);
+                }
+                $campagne->save();
+
+
+        }
+        catch(\Throwable $e){
+            Log::debug($e);
+            // return redirect()->route('produits.editCampagneProduit')->withErrors(['Relation invalide']); 
+        }
+
+
+        
+        // return redirect()->route('produits.editCampagneProduit')->with(compact('produits','produitDist','campagne'))->with('message',"Relation créé: " . $campagne->nom . " -> " . $produit->nom);
 
     }
 
