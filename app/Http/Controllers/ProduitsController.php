@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use App\Models\Produit;
+use App\Models\Couleur;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
@@ -75,7 +76,10 @@ class ProduitsController extends Controller
      */
     public function edit($id)
     {
-        return View('produits.edit');
+
+        $produits = Produit::where('nom', '=', $id)->get();
+        $produitDist = Produit::select('nom')->distinct()->where('nom', '=', $id)->first();
+        return View('produits.edit', compact('produits','produitDist'));
 
     }
 
