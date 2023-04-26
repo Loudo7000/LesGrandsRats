@@ -20,22 +20,7 @@ class ProduitsTableSeeder extends Seeder
             [
                 'nom' => 'Kangourou',
                 'tailleDispo' => '1',
-                'couleur_id' => '1',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
-                'couleur_id' => '2',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
                 'couleur_id' => '3',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
-                'couleur_id' => '4',
             ],
             [
                 'nom' => 'Kangourou',
@@ -45,37 +30,7 @@ class ProduitsTableSeeder extends Seeder
             [
                 'nom' => 'Kangourou',
                 'tailleDispo' => '1',
-                'couleur_id' => '6',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
                 'couleur_id' => '7',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
-                'couleur_id' => '8',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
-                'couleur_id' => '9',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
-                'couleur_id' => '10',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
-                'couleur_id' => '11',
-            ],
-            [
-                'nom' => 'Kangourou',
-                'tailleDispo' => '1',
-                'couleur_id' => '12',
             ],
             [
                 'nom' => 'Chandail',

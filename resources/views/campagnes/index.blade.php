@@ -28,7 +28,15 @@
                         <div class="col-xl-6 ">
                             <h1  class="ms-5">{{ $campagne->nom}}</h1>
                         </div>
-                        <div class="col-xl-6 text-end">
+                        @if ($campagne->etat == "Privé")
+                            <div class="col-xl-4 text-end align-self-center">
+                                <a class="btn btn-danger" href="{{ route('campagnes.edit', [$campagne->id]) }}"> Modifer</a>
+                                <a class="btn btn-danger" href=""> Publier</a>
+                            </div>
+                            <div class="col-xl-2 text-end">
+                        @else 
+                            <div class="col-xl-2 offset-xl-4 text-center">
+                        @endif
                             <h1 class="me-5">{{ $campagne->etat}}</h1>
                         </div>
                     @endif

@@ -22,7 +22,7 @@ return new class extends Migration
             $table->date('datePublication')->nullable();
             $table->date('dateSondage')->nullable();
             $table->date('dateFin')->nullable();
-            $table->string('etat', 20)->default('prive');
+            $table->string('etat', 20)->default('Privé');
             $table->timestamps();
         });
     }

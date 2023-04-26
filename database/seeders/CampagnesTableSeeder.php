@@ -17,6 +17,7 @@ class CampagnesTableSeeder extends Seeder
      */
 
     //  États :
+    //      Privé
     //      Périodes de sondage
     //      En cours
     //      Terminées
@@ -46,7 +47,7 @@ class CampagnesTableSeeder extends Seeder
                 'datePublication' => '2077-07-07',
                 'dateSondage' => '2077-07-021',
                 'dateFin' => '2077-08-07',
-                'etat' => 'Périodes de sondage',
+                'etat' => 'Privé',
             ],
         ]);
     }

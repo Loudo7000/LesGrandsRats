@@ -16,7 +16,22 @@ class CampagnesProduitsTableSeeder extends Seeder
     public function run()
     {
         DB::table('campagne_produit')->insert([
-
+            [
+                'campagne_id' => '3',
+                'produit_id' => '1',
+            ],
+            [
+                'campagne_id' => '3',
+                'produit_id' => '2',
+            ],
+            [
+                'campagne_id' => '3',
+                'produit_id' => '5',
+            ],
+            [
+                'campagne_id' => '3',
+                'produit_id' => '6',
+            ],
         ]);
     }
 }
