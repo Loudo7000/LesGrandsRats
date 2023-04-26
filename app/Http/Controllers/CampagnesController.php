@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Campagne;
+use App\Models\Produit;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
@@ -22,6 +23,31 @@ class CampagnesController extends Controller
 
         return View('campagnes.index', compact('campagnes'));
 
+    }
+
+    public function campagneEnCours()
+    {
+
+        $campagneEnCours = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+        $produits = Produit::all();
+        $produitDists = Produit::select('nom')->distinct()->get();
+
+        return View('campagnes.userCampagne', compact('campagneEnCours', 'produits', 'produitDists'));
+
+    }
+
+    public function commande(Request $request)
+    {
+        try {
+            $commande = new Itemcommande($request->all());
+            $commande->save();
+        }
+            
+        catch (\Throwable $e) {
+            //Gérer l'erreur
+            Log::debug($e);
+        }
+        return redirect()->route('users.profil'); 
     }
 
     /**

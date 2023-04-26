@@ -109,9 +109,17 @@ use Illuminate\Support\Facades\Auth;
 
 //campagnes
 
-        //afficher
+                //afficher
         Route::get('/campagnes/index',
         [CampagnesController::class, 'index'])->name('campagnes.index');
+
+                //afficher campagne en cours pour users
+        Route::get('/campagnes/enCours',
+        [CampagnesController::class, 'campagneEnCours'])->name('campagnes.userCampagne');
+
+                //commander
+        Route::post('/campagnes/enCours', 
+        [CampagnesController::class, 'commande'])->name('campagnes.commande');
         
                 //ajouter
         Route::get('/campagnes/creation',
