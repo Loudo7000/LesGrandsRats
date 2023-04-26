@@ -77,7 +77,7 @@ class CampagnesController extends Controller
             //Gérer l'erreur
             Log::debug($e);
         }
-        return redirect()->route('produits.index');
+        return redirect()->route('campagnes.edit',[$campagne]);
     }
 
     /**
@@ -99,7 +99,9 @@ class CampagnesController extends Controller
      */
     public function edit($id)
     {
-        //
+        $produitDists = Produit::select('nom')->distinct()->orderBy('nom', 'asc')->get();
+        $campagne = Campagne::findOrFail($id);
+        return View('campagnes.edit', compact('campagne','produitDists'));
     }
 
     /**
