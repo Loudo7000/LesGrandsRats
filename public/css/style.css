@@ -33,10 +33,35 @@ body {
   border-style: solid;
 }
 
+.borT{
+  border-width: 3px;
+  border-color: #000000;
+  border-top: solid;
+  
+}
+
+.borB{
+  border-width: 3px;
+  border-color: #000000;
+  border-bottom: solid;
+  
+}
+
+.borL{
+  border-width: 3px;
+  border-color: #000000;
+  border-left: solid;
+  
+}
+
 .ligne{
   border-top-width: 3px;
   border-top-color: #000000;
   border-top-style: solid;
+}
+
+.box {
+  height: 100%;
 }
 
 /* Toggle Styles */
