@@ -28,20 +28,27 @@
                             <a href="#menu-toggle"  id="menu-toggle" style="margin-top:20px;float:right;" > <i class="fa fa-bars " style="font-size:20px !Important;" aria-hidden="true" aria-hidden="true"></i> 
                     </li>
                     <li>
-                        <a class="dis" href="http://127.0.0.1:8000/produits/index"><span style="margin-left:10px;">Produits</span></a>
+                        <a class="dis" href="http://127.0.0.1:8000/profil"><span style="margin-left:10px;">Profil</span></a>
                     </li>
+                    <hr>
                     <li>
-                        <a class="dis" href="http://127.0.0.1:8000/campagnes/index"><span style="margin-left:10px;">Campagnes</span></a>
+                        <a class="dis" href="http://127.0.0.1:8000/produits/index"><span style="margin-left:10px;">Produits</span></a>
                     </li>
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/couleurs/index"><span style="margin-left:10px;">Couleurs</span></a>
                     </li>
+                    <hr>
+                    <li>
+                        <a class="dis" href="http://127.0.0.1:8000/campagnes/enCours"><span style="margin-left:10px;">En cours</span></a>
+                    </li>
+                    <hr>
+                    <li>
+                        <a class="dis" href="http://127.0.0.1:8000/campagnes/index"><span style="margin-left:10px;">Campagnes</span></a>
+                    </li>
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/users/admin"><span style="margin-left:10px;">Admin</span></a>
                     </li>
-                    <li>
-                        <a class="dis" href="http://127.0.0.1:8000/profil"><span style="margin-left:10px;">Profil</span></a>
-                    </li>
+
                 </ul>
             </div>
             <!-- /#sidebar-wrapper -->

@@ -33,12 +33,12 @@
                     <div class="row panierList m-2 align-items-center" style="background-color:white;">
 
                         <div class="col-md-3">
-                                <p style="font-size: 1.3vw;">{{$itemscommande->produit->nom_produit}}</p>
+                                <p style="font-size: 1.3vw;">{{$itemscommande->produit->nom}}</p>
                         </div>
 
                         <div class="col-md-3">
                             @foreach($item->couleurs as $itemCouleur)
-                                <p style="font-size: 1.3vw;">{{$itemCouleur->nom_couleur}}</p>
+                                <p style="font-size: 1.3vw;">{{$itemCouleur->nom}}</p>
                             @endforeach
                         </div>
 

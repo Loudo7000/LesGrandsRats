@@ -25,6 +25,31 @@ class CampagnesController extends Controller
 
     }
 
+    public function campagneEnCours()
+    {
+
+        $campagneEnCours = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+        $produits = Produit::all();
+        $produitDists = Produit::select('nom')->distinct()->get();
+
+        return View('campagnes.userCampagne', compact('campagneEnCours', 'produits', 'produitDists'));
+
+    }
+
+    public function commande(Request $request)
+    {
+        try {
+            $commande = new Itemcommande($request->all());
+            $commande->save();
+        }
+            
+        catch (\Throwable $e) {
+            //Gérer l'erreur
+            Log::debug($e);
+        }
+        return redirect()->route('users.profil'); 
+    }
+
     /**
      * Show the form for creating a new resource.
      *
