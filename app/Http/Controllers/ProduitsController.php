@@ -94,19 +94,15 @@ class ProduitsController extends Controller
 
     }
 
-    public function updateCampagneProduit($nom ,$idC, $idP)
+    public function storeCampagneProduit($idC, $idP)
     {
-        $produits = Produit::where('nom', '=', $nom)->get();
-        $produitDist = $nom;
-        $campagnes = Campagne::findOrFail($idC);
-
         try{
             $campagne = Campagne::findOrFail($idC);
             $produit = Produit::findOrFail($idP);
             
         /*Verifier sur la relation existe*/ 
             if($campagne->produits->contains($produit)){
-                    // return redirect()->route('produits.editCampagneProduit')->withErrors(['Relation existe!']);
+            return redirect()->route('produits.index');
                     
                 }
                 else{
@@ -114,17 +110,14 @@ class ProduitsController extends Controller
                 }
                 $campagne->save();
 
-
         }
         catch(\Throwable $e){
             Log::debug($e);
-            // return redirect()->route('produits.editCampagneProduit')->withErrors(['Relation invalide']); 
+            return redirect()->route('produits.index');
+
         }
 
-
-        
-        // return redirect()->route('produits.editCampagneProduit')->with(compact('produits','produitDist','campagne'))->with('message',"Relation créé: " . $campagne->nom . " -> " . $produit->nom);
-
+        return redirect()->route('produits.index');
     }
 
     /**

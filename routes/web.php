@@ -107,8 +107,8 @@ use Illuminate\Support\Facades\Auth;
         Route::get('/produits/{nom}/{id}/editer/', 
         [produitsController::class, 'editCampagneProduit'])->name('produits.editCampagneProduit')->middleware('auth');
 
-        Route::get('/produits/{nom}/{idC}/{idP}/update/', 
-        [produitsController::class, 'updateCampagneProduit'])->name('produits.updateCampagneProduit')->middleware('auth');
+        Route::get('/produits/{idC}/{idP}/store/', 
+        [produitsController::class, 'storeCampagneProduit'])->name('produits.storeCampagneProduit')->middleware('auth');
         
                 //suprimer
         Route::delete('/produits/{id}', 

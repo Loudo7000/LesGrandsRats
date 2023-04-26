@@ -22,7 +22,7 @@
                             <div class="col-xl-8">
                                 <h3 class="">{{$produit->couleur->nom}}</h3>
                             </div>
-                            <a class="btn btn-primary" href="{{ route('produits.updateCampagneProduit', [$produitDist->nom, $campagne->id , $produit->id]) }}">Ajouter</a>
+                            <a class="btn btn-primary" href="{{ route('produits.storeCampagneProduit', [$campagne->id , $produit->id]) }}">Ajouter</a>
                         </div>
                     </div>
                 @endif
