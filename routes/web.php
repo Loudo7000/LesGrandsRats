@@ -102,6 +102,13 @@ use Illuminate\Support\Facades\Auth;
         
         Route::patch('/produits/{id}/modifier/', 
         [produitsController::class, 'update'])->name('produits.update');
+
+                //Ajout Campagnes_produit
+        Route::get('/produits/{nom}/{id}/editer/', 
+        [produitsController::class, 'editCampagneProduit'])->name('produits.editCampagneProduit')->middleware('auth');
+
+        Route::get('/produits/{nom}/{idC}/{idP}/update/', 
+        [produitsController::class, 'updateCampagneProduit'])->name('produits.updateCampagneProduit')->middleware('auth');
         
                 //suprimer
         Route::delete('/produits/{id}', 
@@ -160,6 +167,8 @@ use Illuminate\Support\Facades\Auth;
         
         Route::patch('/campagnes/{id}/modifier/', 
         [CampagnesController::class, 'update'])->name('campagnes.update')->middleware('auth');
+
+
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
