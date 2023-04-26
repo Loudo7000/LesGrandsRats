@@ -12,7 +12,11 @@
     </div>
 
     <div class="d-flex justify-content-end mx-5">
-        <a href="{{ route('campagnes.create') }}" class="btn btn-primary">Ajouter une campagne</a>
+        <form method="post" action="{{ route('campagnes.store') }}">
+        @csrf
+            <button type="submit" class="btn btn-primary">Ajouter une campagne</button>
+        </form>
+
     </div>
 
     <div class="container-fluid ">

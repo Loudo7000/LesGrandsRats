@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Campagne extends Model
 {
     use HasFactory;
+
+    public function produit()
+    {
+        return $this->belongsToMany('App\Models\Produit');
+    }
+
     protected $fillable = ['nom','nbmax', 'datePublication', 'dateSondage', 'dateFin', 'etat'];
 
 }
