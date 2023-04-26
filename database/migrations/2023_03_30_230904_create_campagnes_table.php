@@ -17,12 +17,12 @@ return new class extends Migration
     {
         Schema::create('campagnes', function (Blueprint $table) {
             $table->id();
-            $table->string('nom', 200);
-            $table->integer('nbmax');
-            $table->date('datePublication');
-            $table->date('dateSondage');
-            $table->date('dateFin');
-            $table->string('etat', 20);
+            $table->string('nom', 200)->default('');
+            $table->integer('nbmax')->default(1);
+            $table->date('datePublication')->nullable();
+            $table->date('dateSondage')->nullable();
+            $table->date('dateFin')->nullable();
+            $table->string('etat', 20)->default('prive');
             $table->timestamps();
         });
     }
