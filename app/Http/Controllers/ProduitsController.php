@@ -151,4 +151,18 @@ class ProduitsController extends Controller
             }
                 return redirect()->route('produits.index');
     }
+
+    public function detachCampagneProduit($nom, $idC)
+    {
+        try {
+            $campagne = Campagne::findOrFail($idC);
+            $produit = Produit::where('nom', '=', $nom)->get();
+            $campagne->produits()->detach($produit);
+        }
+        catch(\Throwable $e){
+            Log::debug($e);
+            return redirect()->route('campagnes.edit',[$idC])->withErrors(['La suppression n\'a pas fonctionné']); 
+        }
+            return redirect()->route('campagnes.edit',[$idC])->with('message',"La suppression a fonctionné");
+    }
 }

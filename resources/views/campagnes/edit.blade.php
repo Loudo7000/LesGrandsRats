@@ -60,33 +60,40 @@
 
 <div class="container-fluid">
         <div class="row">
-            <div class="text-center mb-5">
+            <div class="text-center mb-5 mt-4">
                 <h1>Items disponibles</h1>
             </div>
         </div>
 
         <div class="row borT">
-                @foreach($produitDists as $produitDist)
-                    <div class="col-xl-2 borB text-center">
-                        <h3>{{$produitDist->nom}}</h3>
-                    </div>
-                    <div class="col-xl-10 borB borL py-2">
-                        <div class="container-fluid">
-                            <div class="row">
-                                @foreach($campagne->produits as $campagneProduit)  
-                                    @if ($produitDist->nom == $campagneProduit->nom)
-                                        <div class="col-xl-1 my-1" style="background-color:{{ $campagneProduit->couleur->hex}};">
-                                            <div class="box "></div>
-                                        </div>
-                                        <div class="col-xl-1">
-                                            <p class="">{{$campagneProduit->couleur->nom}}</p>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            </div>
+            @if(count($campagne->produits))
+            @foreach($campagne->produits->unique('nom') as $campagneProduitDist)
+                <div class="col-xl-2 borB text-center">
+                    <h3>{{$campagneProduitDist->nom}}</h3>
+                    <a href="{{ route('produits.detachCampagneProduit', [$campagneProduitDist->nom, $campagne->id]) }}" class="btn btn-danger mb-2">Supprimer</a>
+                </div>
+                <div class="col-xl-10 borB borL py-2">
+                    <div class="container-fluid">
+                        <div class="row">
+                            @foreach($campagne->produits as $campagneProduit)  
+                                @if ($campagneProduitDist->nom == $campagneProduit->nom)
+                                    <div class="col-xl-1 my-1" style="background-color:{{ $campagneProduit->couleur->hex}};">
+                                        <div class="box "></div>
+                                    </div>
+                                    <div class="col-xl-1">
+                                        <p class="">{{$campagneProduit->couleur->nom}}</p>
+                                    </div>
+                                @endif
+                            @endforeach
+                            
                         </div>
                     </div>
-                @endforeach
+                </div>
+            @endforeach
+
+            @else
+            <h2 class="text-center mt-5">Aucun produits disponibles.</h2>
+            @endif
         </div>
     </div>
 

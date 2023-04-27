@@ -114,6 +114,10 @@ use Illuminate\Support\Facades\Auth;
         Route::delete('/produits/{id}', 
         [produitsController::class, 'destroy'])->name('produits.destroy');
 
+        
+        Route::get('/detachProduits/{nom}/{idC}', 
+        [produitsController::class, 'detachCampagneProduit'])->name('produits.detachCampagneProduit');
+
 //campagnes
 
                 //afficher
@@ -128,27 +132,9 @@ use Illuminate\Support\Facades\Auth;
         Route::post('/campagnes/enCours', 
         [CampagnesController::class, 'commande'])->name('campagnes.commande');
         
-                //ajouter
-        Route::get('/campagnes/creation',
-        [CampagnesController::class, 'create'])->name('campagnes.create');
-        
-        Route::post('/campagnes', 
-        [CampagnesController::class, 'store'])->name('campagnes.store');
-        
                 //zoom
         Route::get('/campagnes/{film}', 
         [CampagnesController::class, 'show'])->name('campagnes.show');
-        
-                //modifier
-        Route::get('/campagnes/{id}/modifier/', 
-        [CampagnesController::class, 'edit'])->name('campagnes.edit');
-        
-        Route::patch('/campagnes/{id}/modifier/', 
-        [CampagnesController::class, 'update'])->name('campagnes.update');
-        
-                //suprimer
-        Route::delete('/campagnes/{id}', 
-        [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth');
         
                 //ajouter
         Route::get('/campagnes/creation',
@@ -167,8 +153,6 @@ use Illuminate\Support\Facades\Auth;
         
         Route::patch('/campagnes/{id}/modifier/', 
         [CampagnesController::class, 'update'])->name('campagnes.update')->middleware('auth');
-
-
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
