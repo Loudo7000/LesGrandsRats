@@ -22,7 +22,26 @@
                             <div class="col-xl-8">
                                 <h3 class="">{{$produit->couleur->nom}}</h3>
                             </div>
-                            <a class="btn btn-primary" href="{{ route('produits.storeCampagneProduit', [$campagne->id , $produit->id]) }}">Ajouter</a>
+                            
+                            @php 
+                                $contain = false;
+                            @endphp
+                            
+                            @foreach($campagne->produits->where('nom', $produitDist->nom) as $campageProduit)
+
+                                @if( $produit->couleur->nom == $campageProduit->couleur->nom)
+                                    @php 
+                                        $contain = true;
+                                    @endphp
+                                @endif
+
+                            @endforeach
+
+                            @if($contain)
+                                <a class="btn btn-danger" href="{{ route('produits.storeCampagneProduit', [$campagne->id , $produit->id]) }}">Supprimer</a>
+                            @else
+                                <a class="btn btn-primary" href="{{ route('produits.storeCampagneProduit', [$campagne->id , $produit->id]) }}">Ajouter</a>
+                            @endif
                         </div>
                     </div>
                 @endif
