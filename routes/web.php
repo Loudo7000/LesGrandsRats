@@ -97,7 +97,7 @@ use Illuminate\Support\Facades\Auth;
         [produitsController::class, 'show'])->name('produits.show')->middleware('auth');
         
                 //modifier
-        Route::get('/produits/{id}/modifier/', 
+        Route::get('/produits/{nom}/modifier/', 
         [produitsController::class, 'edit'])->name('produits.edit');
         
         Route::patch('/produits/{id}/modifier/', 

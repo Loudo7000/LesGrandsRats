@@ -75,12 +75,13 @@ class ProduitsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($nom)
     {
 
-        $produits = Produit::where('nom', '=', $id)->get();
-        $produitDist = Produit::select('nom')->distinct()->where('nom', '=', $id)->first();
-        return View('produits.edit', compact('produits','produitDist'));
+        $produits = Produit::where('nom', '=', $nom)->get();
+        $couleurs = Couleur::all();
+        $produitDist = $nom;
+        return View('produits.edit', compact('produits','produitDist','couleurs'));
 
     }
 

@@ -17,7 +17,7 @@
             @foreach($produitDists as $produitDist)
                 <div class="col-xl-2 borB text-center">
                     <h3>{{$produitDist->nom}}</h3>
-                        <a class="btn btn-danger" href="{{ route('produits.edit', [$produitDist->nom]) }}">Modifer</a>
+                        <a class="btn btn-danger mb-3" href="{{ route('produits.edit', [$produitDist->nom]) }}">Modifer</a>
                 </div>
                 <div class="col-xl-10 borB borL py-2">
                     <div class="container-fluid">

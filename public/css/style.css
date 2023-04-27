@@ -187,7 +187,13 @@ body {
 float:right;
 } 
 
-#wrapper.toggled   .dis {
+#wrapper.toggled   hr {
+  visibility: hidden !important;
+  opacity: 0;
+  transition: visibility 0.1s, opacity 0.5s linear;
+} 
+
+  #wrapper.toggled   .dis {
     pointer-events: none;
     } 
 
