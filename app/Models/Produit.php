@@ -10,7 +10,7 @@ class Produit extends Model
     use HasFactory;
     protected $fillable = ['nom', 'tailleDispo','couleur_id',];
 
-    public function campagne()
+    public function campagnes()
     {
         return $this->belongsToMany('App\Models\Campagne');
     }

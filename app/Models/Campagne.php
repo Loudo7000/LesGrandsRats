@@ -9,7 +9,7 @@ class Campagne extends Model
 {
     use HasFactory;
 
-    public function produit()
+    public function produits()
     {
         return $this->belongsToMany('App\Models\Produit');
     }
