@@ -4,11 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Session;
 use App\Models\Produit;
 use App\Models\Couleur;
 use App\Models\Campagne;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Session;
 
 class ProduitsController extends Controller
 {
@@ -94,36 +94,27 @@ class ProduitsController extends Controller
 
     }
 
-    public function updateCampagneProduit($nom ,$idC, $idP)
+    public function storeCampagneProduit($idC, $idP)
     {
-        $produits = Produit::where('nom', '=', $nom)->get();
-        $produitDist = $nom;
-        $campagnes = Campagne::findOrFail($idC);
-
         try{
             $campagne = Campagne::findOrFail($idC);
             $produit = Produit::findOrFail($idP);
             
         /*Verifier sur la relation existe*/ 
-            if($campagne->produits->contains($produit)){
-                    // return redirect()->route('produits.editCampagneProduit')->withErrors(['Relation existe!']);
-                    
+            if($campagne->produits->contains($produit)){                
+                return redirect()->route('produits.editCampagneProduit',[$produit->nom, $campagne->id])->withErrors(['Relation existe!']);
+
                 }
                 else{
                     $campagne->produits()->attach($produit);
                 }
                 $campagne->save();
-
-
         }
         catch(\Throwable $e){
-            Log::debug($e);
-            // return redirect()->route('produits.editCampagneProduit')->withErrors(['Relation invalide']); 
+            Log::debug($e);            
+            return redirect()->route('produits.editCampagneProduit',[$produit->nom, $campagne->id])->withErrors(['Relation invalide']); 
         }
-
-
-        
-        // return redirect()->route('produits.editCampagneProduit')->with(compact('produits','produitDist','campagne'))->with('message',"Relation créé: " . $campagne->nom . " -> " . $produit->nom);
+        return redirect()->route('produits.editCampagneProduit',[$produit->nom, $campagne->id])->with('message',"Relation créé: " . $campagne->nom . " -> " . $produit->nom);
 
     }
 
