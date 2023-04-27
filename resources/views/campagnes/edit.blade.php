@@ -25,13 +25,6 @@
                             <label>Nom de la campagne</label>
                             <input type="text" class="form-control" value="{{ old('nom', $campagne->nom) }}" name="nom">
                         </div>
-
-                        <div class="col-xl-5 mb-5">
-                            <label>Items disponibles</label>
-                            <div class="listItem p-4">
-                                test
-                            </div>
-                        </div>
                     </div>
 
                     <div class="col-xl-6">
@@ -40,14 +33,11 @@
 
                             <div class="col-xl-5 m-5">
                                 @foreach($produitDists as $produitDist)
-                                <div class="listItem p-4 d-flex row mt-3">
+                                <div class="listItem p-4 row mt-3 align-self-center">
                                     <div class="col-xl-4">
-                                        <label>{{$produitDist->nom}}</label>
+                                        <h5><b>{{$produitDist->nom}}</b></h5>
                                     </div>
-                                    <div class="offset-4 col-xl-4 input-group-large">
-                                        <input type="number" class="form-control" min="0" max="5" value="{{ old('nbmax', $campagne->nbmax) }}">
-                                    </div>
-                                    <div class="col-xl-12">
+                                    <div class="col-xl-4">
                                         <a class="btn btn-primary" href="{{ route('produits.editCampagneProduit', [$produitDist->nom, $campagne->id]) }}">Éditer les couleurs</a>
                                     </div>
                                 </div>
@@ -55,7 +45,7 @@
                                 
                             </div>
 
-                           
+                        
                         </div>
                     </div>
                         <div class="d-flex justify-content-start m-3">
@@ -66,7 +56,38 @@
             @endif
         </div>
     </div>
-
 </div>
+
+<div class="container-fluid">
+        <div class="row">
+            <div class="text-center mb-5">
+                <h1>Items disponibles</h1>
+            </div>
+        </div>
+
+        <div class="row borT">
+                @foreach($produitDists as $produitDist)
+                    <div class="col-xl-2 borB text-center">
+                        <h3>{{$produitDist->nom}}</h3>
+                    </div>
+                    <div class="col-xl-10 borB borL py-2">
+                        <div class="container-fluid">
+                            <div class="row">
+                                @foreach($campagne->produits as $campagneProduit)  
+                                    @if ($produitDist->nom == $campagneProduit->nom)
+                                        <div class="col-xl-1 my-1" style="background-color:{{ $campagneProduit->couleur->hex}};">
+                                            <div class="box "></div>
+                                        </div>
+                                        <div class="col-xl-1">
+                                            <p class="">{{$campagneProduit->couleur->nom}}</p>
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+        </div>
+    </div>
 
 @endsection
