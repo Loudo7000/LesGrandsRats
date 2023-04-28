@@ -19,8 +19,9 @@ class ProduitsController extends Controller
      */
     public function index()
     {
-        $produits = Produit::orderBy('nom', 'asc')->get();
-        $produitDists = Produit::select('nom')->distinct()->orderBy('nom', 'asc')->get();
+
+        $produits = Produit::where('etat', '=', 'produit')->get();
+        $produitDists = Produit::select('nom')->where('etat', '=', 'template')->get();
 
         return View('produits.index', compact('produits','produitDists'));
 
@@ -58,41 +59,9 @@ class ProduitsController extends Controller
             
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+    public function storeCouleurProduit($produit, $id)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($nom)
-    {
-
-        $produits = Produit::where('nom', '=', $nom)->get();
-        $couleurs = Couleur::all();
-        $produitDist = $nom;
-        return View('produits.edit', compact('produits','produitDist','couleurs'));
-
-    }
-
-    public function editCampagneProduit($nom ,$id)
-    {
-
-        $produits = Produit::where('nom', '=', $nom)->get();
-        $produitDist = Produit::select('nom')->distinct()->where('nom', '=', $nom)->first();
-        $campagne = Campagne::findOrFail($id);
-        return View('produits.editCampagneProduit', compact('produits','produitDist','campagne'));
-
+        return redirect()->route('produits.index');
     }
 
     public function storeCampagneProduit($idC, $idP)
@@ -118,6 +87,40 @@ class ProduitsController extends Controller
         return redirect()->route('produits.editCampagneProduit',[$produit->nom, $campagne->id])->with('message',"Relation créé: " . $campagne->nom . " -> " . $produit->nom);
 
     }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($nom)
+    {
+        $produits = Produit::where('nom', '=', $nom)->where('etat', '=', 'produit')->get();
+        $couleurs = Couleur::where('etat', '=', 'couleur')->get();
+        $produitDist = Produit::select('nom')->where('nom', '=', $nom)->where('etat', '=', 'template')->first();
+        return View('produits.edit', compact('produits','produitDist','couleurs'));
+    }
+
+    public function editCampagneProduit($nom ,$id)
+    {
+        $produits = Produit::where('nom', '=', $nom)->where('etat', '=', 'produit')->get();
+        $produitDist = Produit::select('nom')->distinct()->where('nom', '=', $nom)->where('etat', '=', 'template')->first();
+        $campagne = Campagne::findOrFail($id);
+        return View('produits.editCampagneProduit', compact('produits','produitDist','campagne'));
+    }
+
 
     /**
      * Update the specified resource in storage.
@@ -156,7 +159,7 @@ class ProduitsController extends Controller
     {
         try {
             $campagne = Campagne::findOrFail($idC);
-            $produit = Produit::where('nom', '=', $nom)->get();
+            $produit = Produit::where('nom', '=', $nom)->where('etat', '=', 'produit')->get();
             $campagne->produits()->detach($produit);
         }
         catch(\Throwable $e){

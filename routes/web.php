@@ -92,23 +92,20 @@ use Illuminate\Support\Facades\Auth;
         Route::post('/produits', 
         [produitsController::class, 'store'])->name('produits.store');
         
-                //zoom
-        Route::get('/produits/{film}', 
-        [produitsController::class, 'show'])->name('produits.show')->middleware('auth');
-        
                 //modifier
         Route::get('/produits/{nom}/modifier/', 
         [produitsController::class, 'edit'])->name('produits.edit');
-        
-        Route::patch('/produits/{id}/modifier/', 
-        [produitsController::class, 'update'])->name('produits.update');
 
                 //Ajout Campagnes_produit
         Route::get('/produits/{nom}/{id}/editer/', 
         [produitsController::class, 'editCampagneProduit'])->name('produits.editCampagneProduit')->middleware('auth');
 
-        Route::get('/produits/{idC}/{idP}/store/', 
+        Route::get('/produits/{idC}/{idP}/storeCampagneProduit/', 
         [produitsController::class, 'storeCampagneProduit'])->name('produits.storeCampagneProduit')->middleware('auth');
+
+                //Ajout Couleur_produit
+        Route::get('/produits/{produit}/{id}/storeCouleurProduit/', 
+        [produitsController::class, 'storeCouleurProduit'])->name('produits.storeCouleurProduit')->middleware('auth');
         
                 //suprimer
         Route::delete('/produits/{id}', 

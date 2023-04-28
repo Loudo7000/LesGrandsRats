@@ -36,7 +36,7 @@
                         @endforeach
 
                         @if($contain)
-                            <a class="btn btn-danger" href="{{ route('produits.storeCampagneProduit', [$campagne->id , $produit->id]) }}">Supprimer</a>
+                            <a class="btn btn-danger" href="">Supprimer</a>
                         @else
                             <a class="btn btn-primary" href="{{ route('produits.storeCampagneProduit', [$campagne->id , $produit->id]) }}">Ajouter</a>
                         @endif

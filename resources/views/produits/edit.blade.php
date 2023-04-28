@@ -7,7 +7,7 @@
 <div class="container-fluid">
     <div class="row">
         <div class="text-center mb-5">
-            <h1>Modification de {{$produitDist}}</h1>
+            <h1>Modification de {{$produitDist->nom}}</h1>
         </div>
     </div>
 
@@ -34,8 +34,8 @@
 
                     @if($contain)
                         <a class="btn btn-danger"  href="">Supprimer</a>
-                    @else
-                        <a class="btn btn-primary"  href="">Ajouter  </a>
+                    @else                            
+                        <a class="btn btn-primary" href="{{ route('produits.storeCouleurProduit', [$produitDist->nom, $couleur->id]) }}">Ajouter</a>
                     @endif
                 </div>
             </div>

@@ -18,7 +18,8 @@ return new class extends Migration
         Schema::create('couleurs', function (Blueprint $table) {
             $table->id();
             $table->string('nom', 50);
-            $table->string('hex', 20)->default("#FFFFFF");
+            $table->string('etat', 10)->default("couleur");
+            $table->string('hex', 20)->default("#000000");
             $table->timestamps();
         });
     }

@@ -99,7 +99,7 @@ class CampagnesController extends Controller
      */
     public function edit($id)
     {
-        $produitDists = Produit::select('nom')->distinct()->orderBy('nom', 'asc')->get();
+        $produitDists = Produit::select('nom')->where('etat', '=', 'template')->get();
         $campagne = Campagne::findOrFail($id);
         return View('campagnes.edit', compact('campagne','produitDists'));
     }

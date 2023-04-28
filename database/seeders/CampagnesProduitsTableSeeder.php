@@ -18,19 +18,19 @@ class CampagnesProduitsTableSeeder extends Seeder
         DB::table('campagne_produit')->insert([
             [
                 'campagne_id' => '3',
-                'produit_id' => '1',
+                'produit_id' => '3',
             ],
             [
                 'campagne_id' => '3',
-                'produit_id' => '2',
+                'produit_id' => '4',
             ],
             [
                 'campagne_id' => '3',
-                'produit_id' => '5',
+                'produit_id' => '7',
             ],
             [
                 'campagne_id' => '3',
-                'produit_id' => '6',
+                'produit_id' => '8',
             ],
         ]);
     }
