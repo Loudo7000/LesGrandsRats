@@ -33,7 +33,14 @@
                     @endforeach
 
                     @if($contain)
-                        <a class="btn btn-danger"  href="">Supprimer</a>
+                        <form class="mx-4" method="POST" action="{{ route('produits.destroy', [$produitDist->nom, $couleur->id]) }}">
+                            @csrf
+                            @method('DELETE')
+                            <div class="row">
+                                
+                                <button type="submit" class="btn btn-danger">Supprimer</button>
+                            </div>
+                        </form>
                     @else                            
                         <a class="btn btn-primary" href="{{ route('produits.storeCouleurProduit', [$produitDist->nom, $couleur->id]) }}">Ajouter</a>
                     @endif
