@@ -61,7 +61,21 @@ class ProduitsController extends Controller
 
     public function storeCouleurProduit($produit, $id)
     {
-        return redirect()->route('produits.index');
+        $templateProduit = Produit::where('etat', '=', 'template')->where('nom', '=', $produit)->first();
+
+        $data = [
+            'nom' => $produit,
+            'tailleDispo' => $templateProduit->tailleDispo,
+            'couleur_id' => $id,
+            ];
+            Produit::create($data);
+        
+
+
+            $produits = Produit::where('nom', '=', $produit)->where('etat', '=', 'produit')->get();
+            $couleurs = Couleur::where('etat', '=', 'couleur')->get();
+            $produitDist = Produit::select('nom')->where('nom', '=', $produit)->where('etat', '=', 'template')->first();
+            return View('produits.edit', compact('produits','produitDist','couleurs'));
     }
 
     public function storeCampagneProduit($idC, $idP)
@@ -140,19 +154,18 @@ class ProduitsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy($nom, $id)
     {
         try{
-            $produit = Produit::findOrFail($id);
+            $produit = Produit::where('couleur_id', '=', $id)->where('nom', '=', $nom)->first();
 
             $produit->delete();
-            return redirect()->route('produits.index')->with('message', "Suppression du produit " . $produit->nom_produit  . " réussi!");
+            return redirect()->route('produits.edit' ,[$produit->nom]);
             }
             catch(\Throwable $e){
                 Log::debug($e);
                 return redirect()->route('produits.index')->withErrors(['La suppression n\'a pas fonctionné']); 
             }
-                return redirect()->route('produits.index');
     }
 
     public function detachCampagneProduit($nom, $idC)

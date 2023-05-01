@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Produit extends Model
 {
     use HasFactory;
-    protected $fillable = ['nom', 'tailleDispo','couleur_id',];
+    protected $fillable = ['nom','etat', 'tailleDispo','couleur_id',];
 
     public function campagnes()
     {

@@ -108,7 +108,7 @@ use Illuminate\Support\Facades\Auth;
         [produitsController::class, 'storeCouleurProduit'])->name('produits.storeCouleurProduit')->middleware('auth');
         
                 //suprimer
-        Route::delete('/produits/{id}', 
+        Route::delete('/produits/{nom}/{id}/', 
         [produitsController::class, 'destroy'])->name('produits.destroy');
 
         

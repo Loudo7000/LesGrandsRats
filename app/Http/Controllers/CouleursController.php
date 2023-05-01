@@ -18,7 +18,7 @@ class CouleursController extends Controller
      */
     public function index()
     {
-        $couleurs = Couleur::All();
+        $couleurs = Couleur::where('etat', '=', 'couleur')->get();
         return View('couleurs.index', compact('couleurs'));
     }
 
