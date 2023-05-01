@@ -11,6 +11,31 @@
         </div>
     </div>
 
+    
+    <form class="form-group" method="POST" action="{{ route('produits.update') }}" enctype="multipart/form-data">
+            @csrf
+            
+                <div class="row">
+                    <div class="col-xl-3 offset-xl-2">
+                            <input class="my-3 form-control" placeholder="Nom du Produit" type="text" name="nom" value="{{ old('nom', $produitDist->nom) }}">
+                    </div>
+                    <div class="col-xl-1">
+                        <div class="form-check form-check-inline">
+                            @if($produitDist->tailleDispo)
+                                <input class="form-check-input  align-self-center mt-4" type="checkbox" name="tailleDispo" id="inlineCheckbox1" value=0 >
+                                <label class="form-check-label" for="inlineCheckbox1">Enlever les tailles ?</label>
+                            @else
+                                <input class="form-check-input  align-self-center mt-4" type="checkbox" name="tailleDispo" id="inlineCheckbox1" value=1 >
+                                <label class="form-check-label" for="inlineCheckbox1">Ajouter les tailles ?</label>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-xl-1">
+                        <button type="submit" class="btn btn-danger mt-3 ">Modifier</button>
+                    </div>
+                </div>
+            </form>
+
     <div class="row borT">
         @foreach($couleurs as $couleur)
             <div class="col-xl-2 mt-4">

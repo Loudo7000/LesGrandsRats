@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('nom', 200);
             $table->string('etat', 10)->default("produit");
             $table->boolean('tailleDispo')->default(false);
-            $table->foreignId('couleur_id')->constrained();
+            $table->foreignId('couleur_id')->default(1)->constrained();
             $table->timestamps();
         });
     }

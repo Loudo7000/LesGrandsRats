@@ -48,7 +48,13 @@ class ProduitsController extends Controller
     {
         try {
                 $produit = new Produit($request->all());
-                $produit->save();
+
+                $produitUnique = Produit::where('etat', '=', 'template')->where('nom', '=', $produit->nom)->first();
+                if(!(isset($produitUnique)))
+                {
+                    $produit->etat = 'template';
+                    $produit->save();
+                }
             }
                 
             catch (\Throwable $e) {
@@ -123,7 +129,7 @@ class ProduitsController extends Controller
     {
         $produits = Produit::where('nom', '=', $nom)->where('etat', '=', 'produit')->get();
         $couleurs = Couleur::where('etat', '=', 'couleur')->get();
-        $produitDist = Produit::select('nom')->where('nom', '=', $nom)->where('etat', '=', 'template')->first();
+        $produitDist = Produit::where('nom', '=', $nom)->where('etat', '=', 'template')->first();
         return View('produits.edit', compact('produits','produitDist','couleurs'));
     }
 
