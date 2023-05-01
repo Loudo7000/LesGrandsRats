@@ -15,7 +15,7 @@
                 <form method="POST" action="{{ route('users.login') }}">​
                 @csrf
                     <div class="container-fluid" style="background-color:lightgray; box-shadow: 5px 5px;">
-                        <div class="my-3 ">
+                        <div class="my-3">
                             <label for="emailInput" class="form-label" style="color:orange; font-weight: bold;">Adresse Email</label>
                             <input type="email" name="email" class="form-control" id="emailInput" placeholder="name@example.com">
                         </div>
