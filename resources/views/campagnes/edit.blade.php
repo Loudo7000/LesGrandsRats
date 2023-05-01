@@ -7,7 +7,7 @@
 <div class="container-fluid">
 
     <div class="row text-center">
-        <h1 class="my-5">Ajout de Campagne</h1>
+        <h1 class="my-5">{{ $campagne->nom }}</h1>
     </div>
 
     <div class="bor mx-5">
@@ -20,11 +20,18 @@
                     <div class="col-xl-6">
                         
                         <form method="POST" action="{{route('campagnes.update', [$campagne->id]) }}">
-
+                        @csrf
+                        @method('PATCH')
                         <div class="my-5 col-xl-5">
                             <label>Nom de la campagne</label>
                             <input type="text" class="form-control" value="{{ old('nom', $campagne->nom) }}" name="nom">
                         </div>
+                        <div class="my-5 col-xl-5">
+                            <label>Nombre d'items maximal</label>
+                            <input type="text" class="form-control" value="{{ old('nbmax', $campagne->nbmax) }}" name="nbmax">
+                        </div>
+                            <button type="submit" class="btn btn-primary">Modifier</button>
+                        </form>
                     </div>
 
                     <div class="col-xl-6">
@@ -48,10 +55,6 @@
                         
                         </div>
                     </div>
-                        <div class="d-flex justify-content-start m-3">
-                        <button type="submit" class="btn btn-primary">Modifier</button>
-                        </div>
-                    </form>
                 </div>
             @endif
         </div>
