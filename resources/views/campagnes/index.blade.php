@@ -25,19 +25,42 @@
                 @foreach($campagnes as $campagne)
 
                     @if ($campagne->etat != "Terminées")
-                        <div class="col-xl-6 ">
+                        <div class="col-xl-8 ">
                             <h1  class="ms-5">{{ $campagne->nom}}</h1>
                         </div>
                         @if ($campagne->etat == "Privé")
-                            <div class="col-xl-4 text-end align-self-center">
-                                <a class="btn btn-danger" href="{{ route('campagnes.edit', [$campagne->id]) }}"> Modifer</a>
-                                <a class="btn btn-danger" href=""> Publier</a>
+                        <div class="container-fluid col-xl-2 ">
+                            <div class="row text-center text-end align-self-center pt-4 mt-2">
+                            @if(is_null($campagnePublier))
+                                <div class="col-xl-4">
+                                    <form method="POST" action="{{route('campagnes.updateEtat', [$campagne->id]) }}">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-success">Publier</button>
+                                    </form>
+                                </div>
+                                <div class="col-xl-4">
+                                @else
+                                <div class="offset-xl-4 col-xl-4">
+                                @endif
+                                    <a class="btn btn-info" href="{{ route('campagnes.edit', [$campagne->id]) }}"> Modifer</a>
+                                </div>
+                                <div class="col-xl-4">
+                                    <form class="" method="POST" action="{{ route('campagnes.destroy', [$campagne->id]) }}">
+                                        @csrf
+                                        @method('DELETE')
+                                            
+                                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                                    </form>
+                                </div>
                             </div>
-                            <div class="col-xl-2 text-end">
+                        </div>
+                            
+                            <div class="col-xl-1 text-center pe-5">
                         @else 
-                            <div class="col-xl-2 offset-xl-4 text-center">
+                            <div class="col-xl-4 text-end pe-5">
                         @endif
-                            <h1 class="me-5">{{ $campagne->etat}}</h1>
+                            <h1 class="">{{ $campagne->etat}}</h1>
                         </div>
                     @endif
 

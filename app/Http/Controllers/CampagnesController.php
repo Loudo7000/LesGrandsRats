@@ -20,9 +20,10 @@ class CampagnesController extends Controller
     public function index()
     {
 
+        $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
         $campagnes = Campagne::all();
 
-        return View('campagnes.index', compact('campagnes'));
+        return View('campagnes.index', compact('campagnes','campagnePublier'));
 
     }
 
@@ -71,7 +72,7 @@ class CampagnesController extends Controller
     {
         try {
             $campagne = new Campagne($request->all());
-            $campagne->nom = "Campagnes  " . Carbon::now()->format('Y');
+            $campagne->nom = "Campagne  " . Carbon::now()->format('Y');
             $campagne->save();
         }
             
@@ -115,7 +116,42 @@ class CampagnesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        try{
+                $campagne = Campagne::findOrFail($id);
+                $campagne->nom = $request->nom;
+                $campagne->nbmax = $request->nbmax;
+                
+                $campagne->save();
+                return redirect()->route('campagnes.index')->with('message', "Modification de " . $campagne->nom . " réussi!");
+            }
+            catch(\Throwable $e){
+                //Gérer l'erreur
+                Log::debug($e);
+                return redirect()->route('campagnes.index')->withErrors(['la modification n\'a pas fonctionné']); 
+            }
+            return redirect()->route('campagnes.index');
+            
+    }
+
+    public function updateEtat(Request $request, $id)
+    {
+        try{
+            $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+            if(!($campagnePublier))
+            {
+                $campagne = Campagne::findOrFail($id);
+                $campagne->etat = "Périodes de sondage";
+                
+                $campagne->save();
+                return redirect()->route('campagnes.index')->with('message', "Publication de " . $campagne->nom . " réussi!");
+            }
+        }
+        catch(\Throwable $e){
+            //Gérer l'erreur
+            Log::debug($e);
+            return redirect()->route('campagnes.index')->withErrors(['la publication n\'a pas fonctionné']); 
+        }
+        return redirect()->route('campagnes.index');
     }
 
     /**
@@ -126,6 +162,19 @@ class CampagnesController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try{
+                  $campagne = Campagne::findOrFail($id);
+            //Si un film a des acteurs, on ne peut pas le supprimer.
+                        
+                  $campagne->delete();
+                    return redirect()->route('campagnes.index')->with('message', "Suppression de la campagne" . $campagne->nom . " réussi!");
+                }
+                catch(\Throwable $e){
+                   //Gérer l'erreur
+                   Log::debug($e);
+                   return redirect()->route('campagnes.index')->withErrors(['la suppression n\'a pas fonctionné']); 
+                 }
+                    return redirect()->route('campagnes.index');
+            
     }
 }

@@ -153,6 +153,9 @@ use Illuminate\Support\Facades\Auth;
         
         Route::patch('/campagnes/{id}/modifier/', 
         [CampagnesController::class, 'update'])->name('campagnes.update')->middleware('auth');
+
+        Route::patch('/campagnes/{id}/modifierEtat/', 
+        [CampagnesController::class, 'updateEtat'])->name('campagnes.updateEtat')->middleware('auth');
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
