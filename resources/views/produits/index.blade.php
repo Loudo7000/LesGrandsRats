@@ -12,6 +12,25 @@
         </div>
     </div>
 
+            <form class="form-group" method="POST" action="{{ route('produits.store') }}" enctype="multipart/form-data">
+            @csrf
+            
+                <div class="row">
+                    <div class="col-xl-3 offset-xl-2">
+                            <input class="my-3 form-control" placeholder="Nom du Produit" type="text" name="nom" value="{{ old('prenom') }}">
+                    </div>
+                    <div class="col-xl-1">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input  align-self-center mt-4" type="checkbox" name="tailleDispo" id="inlineCheckbox1" value=1>
+                            <label class="form-check-label" for="inlineCheckbox1">Taille Disponible ?</label>
+                        </div>
+                    </div>
+                    <div class="col-xl-1">
+                        <button type="submit" class="btn btn-danger mt-3 ">Ajouter</button>
+                    </div>
+                </div>
+            </form>
+
     <div class="row borT">
         @if (count($produitDists)) 
             @foreach($produitDists as $produitDist)

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Campagne;
 use App\Models\Produit;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
@@ -70,6 +71,7 @@ class CampagnesController extends Controller
     {
         try {
             $campagne = new Campagne($request->all());
+            $campagne->nom = "Campagnes  " . Carbon::now()->format('Y');
             $campagne->save();
         }
             

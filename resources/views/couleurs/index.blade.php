@@ -11,7 +11,7 @@
                 <div class="row my-3 ">
 
                     <div class="col-xl-4 col-md-5 ps-3">
-                            <input class=" form-control" placeholder="Nom de la couleur" type="text" name="nom_couleur" value="{{ old('nom_couleur') }}"> 
+                            <input class=" form-control" placeholder="Nom de la couleur" type="text" name="nom" value="{{ old('nom_couleur') }}"> 
                     </div>
                     <div class="col-xl-1 col-md-2">
                         <input type="color" class="form-control form-control-color" name="hex" value="{{ old('hex') }}" >
