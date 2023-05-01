@@ -17,7 +17,7 @@ return new class extends Migration
     {
         Schema::create('campagnes', function (Blueprint $table) {
             $table->id();
-            $table->string('nom', 200)->default('');
+            $table->string('nom', 200)->default('Campagne');
             $table->integer('nbmax')->default(1);
             $table->date('datePublication')->nullable();
             $table->date('dateSondage')->nullable();
