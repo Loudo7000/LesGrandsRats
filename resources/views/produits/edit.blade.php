@@ -11,12 +11,18 @@
         </div>
     </div>
 
+
     
-    <form class="form-group" method="POST" action="{{ route('produits.update') }}" enctype="multipart/form-data">
+    <form class="form-group" method="POST" action="{{ route('produits.update', [$produitDist->nom]) }}" enctype="multipart/form-data">
             @csrf
-            
+            @method('PATCH')
                 <div class="row">
-                    <div class="col-xl-3 offset-xl-2">
+                    <div class="col-xl-1  align-self-center">
+                        
+                    <a class="btn btn-info" href="http://127.0.0.1:8000/produits/index">Retour</a>
+                    </div>
+
+                    <div class="col-xl-3 offset-xl-1">
                             <input class="my-3 form-control" placeholder="Nom du Produit" type="text" name="nom" value="{{ old('nom', $produitDist->nom) }}">
                     </div>
                     <div class="col-xl-1">
