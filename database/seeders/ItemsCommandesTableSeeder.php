@@ -24,6 +24,14 @@ class ItemsCommandesTableSeeder extends Seeder
                 'campagne_id' => '3',
                 'user_id' => '7',
             ],
+            [
+                'taille' => 'XL',
+                'produit' => 'Kangourou',
+                'quantite' => '1',
+                'couleur' => 'Rouge',
+                'campagne_id' => '3',
+                'user_id' => '7',
+            ],
         ]);
     }
 }

@@ -25,23 +25,29 @@
         </form>
     </div>
     <div class="row mx-1">
-        @if (count($couleurs))
-            @foreach($couleurs as $couleur)
-                <div class="col-2 pe-5 g-0">
-                    <h4>{{ $couleur->nom_couleur}}</h4>
-                    <h4 style="background-color:{{ $couleur->hex}};"> rat</h4>
-                    <form class="m-0" method="POST" action="{{route('couleurs.destroy', [$couleur->id]) }}">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger">Supprimer</button>
-                    </form>
-                </div>
-            @endforeach @else
-            <p>Pas de couleur</p>
-        @endif 
-    </div>
- </div>
- 
-  
 
+
+
+    @foreach($couleurs as $couleur)
+            <div class="col-xl-2 mt-4">
+                
+                <div class="card px-1">
+                    <div class="box" style="background-color:{{ $couleur->hex}};"></div>
+                    <div class="card-body">
+                        <h3 class="text-center">{{$couleur->nom}}</h3>
+                        
+                    </div>
+                    
+                    <form class="mx-4" method="POST" action="{{route('couleurs.destroy', [$couleur->id]) }}">
+                            @csrf
+                            @method('DELETE')
+                            <div class="row">
+                                
+                                <button type="submit" class="btn btn-danger">Supprimer</button>
+                            </div>
+                        </form>
+                </div>
+            </div>
+        @endforeach
+ </div>
 @endsection

@@ -44,7 +44,7 @@ class CouleursController extends Controller
             $couleur = new Couleur($request->all());
             $couleur->save();
             
-            return redirect()->route('couleurs.index')->with('message', "Ajout de " . $couleur->nom_couleur . " réussi!");
+            return redirect()->route('couleurs.index')->with('message', "Ajout de " . $couleur->nom . " réussi!");
         }
         catch (\Throwable $e) {
         //Gérer l'erreur
@@ -99,7 +99,7 @@ class CouleursController extends Controller
             $couleur = Couleur::findOrFail($id);
 
             $couleur->delete();
-            return redirect()->route('couleurs.index')->with('message', "Suppression de " . $couleur->nom_couleur . " réussi!");
+            return redirect()->route('couleurs.index')->with('message', "Suppression de " . $couleur->nom . " réussi!");
         }
         catch (\Throwable $e) {
             Log::debug($e);

@@ -82,7 +82,7 @@ use Illuminate\Support\Facades\Auth;
 
 //produits
 
-        //afficher
+                //afficher
         Route::get('/produits/index',
         [produitsController::class, 'index'])->name('produits.index')->middleware('auth');
         
@@ -121,27 +121,23 @@ use Illuminate\Support\Facades\Auth;
 
 // ItemsCommandes
 
-//afficher campagne en cours pour users
-Route::get('/campagnes/enCours',
-[ItemsCommandesController::class, 'campagneEnCours'])->name('itemscommandes.userCampagne');
+                //afficher campagne en cours pour users
+        Route::get('/campagnes/enCours',
+        [ItemsCommandesController::class, 'campagneEnCours'])->name('itemscommandes.userCampagne');
 
-        //commander
-Route::post('/campagnes/enCours', 
-[ItemsCommandesController::class, 'commande'])->name('itemscommandes.commande');
+                //commander
+        Route::post('/campagnes/{nom}/enCours', 
+        [ItemsCommandesController::class, 'commande'])->name('itemscommandes.commande');
+
+                //suprimer
+        Route::delete('/Commandes/{id}/', 
+        [ItemsCommandesController::class, 'destroy'])->name('itemscommandes.destroy')->middleware('auth');
 
 //campagnes
 
                 //afficher
         Route::get('/campagnes/index',
         [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth');
-
-        //         //afficher campagne en cours pour users
-        // Route::get('/campagnes/enCours',
-        // [CampagnesController::class, 'campagneEnCours'])->name('campagnes.userCampagne');
-
-        //         //commander
-        // Route::post('/campagnes/enCours', 
-        // [CampagnesController::class, 'commande'])->name('campagnes.commande');
         
                 //zoom
         Route::get('/campagnes/{film}', 

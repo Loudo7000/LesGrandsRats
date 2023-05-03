@@ -9,6 +9,6 @@ class Itemscommande extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['produit','quantite','taille','produit','couleur','user_id','campagne_id', ];
+    protected $fillable = ['produit','quantite','taille','couleur','user_id','campagne_id', ];
 
 }

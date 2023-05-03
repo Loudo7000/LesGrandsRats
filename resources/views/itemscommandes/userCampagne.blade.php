@@ -10,11 +10,13 @@
     </div>
 </div>
 
+
+
 <div class="row">
     @if (count($produitDists)) 
         @foreach($produitDists as $produitDist)
             <div class="col-xl-4">
-                <form method="POST" action="{{ route('itemscommandes.commande') }}">​
+                <form method="POST" action="{{ route('itemscommandes.commande', [$produitDist->nom]) }}">​
                 @csrf
                     <div class="card m-5">
                         <div class="card-header">
@@ -23,7 +25,7 @@
                         <div class="card-body">
                             <div class="row mb-3">
                                 <div class="col-md-6">
-                                    <select class="form-select form-select-lg" aria-label="Default select example">
+                                    <select class="form-select form-select-lg" name="taille" aria-label="Default select example">
                                         <option value="0">Grandeur</option>
                                         <option value="XS">X-Small</option>
                                         <option value="S">Small</option>
@@ -40,11 +42,11 @@
                             <div class="row mb-3">
                                 <div class="col-md-6">
                                     @if (count($produits))
-                                    <select class="form-select form-select-lg" aria-label="Default select example">
+                                    <select class="form-select form-select-lg" name="couleur" aria-label="Default select example">
                                         <option value="0">Couleur</option>
                                         @foreach($produits as $produit)  
                                             @if ($produitDist->nom == $produit->nom) 
-                                            <option value="{{$produit->couleur}}" style="color:{{$produit->couleur->hex}};">{{$produit->couleur->nom}}</option>
+                                            <option value="{{$produit->couleur->nom}}" style="color:{{$produit->couleur->hex}};">{{$produit->couleur->nom}}</option>
                                             @endif
                                         @endforeach
                                     </select>

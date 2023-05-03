@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('taille', 20);
             $table->string('produit', 20);
             $table->integer('quantite');
-            $table->string('couleur', 20);
+            $table->string('couleur', 50);
             $table->foreignId('campagne_id')->constrained();
             $table->foreignId('user_id')->constrained();
             $table->timestamps();

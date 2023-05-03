@@ -37,7 +37,7 @@ class UsersController extends Controller
 
     public function profil()
     {
-        $itemscommandes = Itemscommande::where('user_id', '7')->get();
+        $itemscommandes = Itemscommande::where('user_id', Session::get('id'))->get();
         return View('users.profil', compact('itemscommandes'));
     }
 
@@ -45,6 +45,7 @@ class UsersController extends Controller
     {
         $user = User::where('email', $request->email)->first();
         if(isset($user)){
+            Session::put('user', $user);
             Session::put('email', $user->email);
             Session::put('id', $user->id);
         }
@@ -58,7 +59,17 @@ class UsersController extends Controller
             return redirect()->route('login')->withErrors(['Informations invalides']); 
         }
 
-        
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+    
+        $request->session()->invalidate();
+    
+        $request->session()->regenerateToken();
+    
+        return redirect('/');
     }
 
     public function mdpoubli()
