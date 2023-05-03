@@ -1,6 +1,6 @@
 @extends('layouts.app')
  
-@section('titre', 'UserCampagnes')
+@section('titre', 'UserCampagnes commandes')
  
 @section('contenu')
 
@@ -14,7 +14,7 @@
     @if (count($produitDists)) 
         @foreach($produitDists as $produitDist)
             <div class="col-xl-4">
-                <form method="POST" action="{{ route('campagnes.commande') }}">​
+                <form method="POST" action="{{ route('itemscommandes.commande') }}">​
                 @csrf
                     <div class="card m-5">
                         <div class="card-header">
@@ -33,12 +33,8 @@
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <select class="form-select form-select-lg" aria-label="Default select example">
-                                        <option value="0">Nombre</option>
-                                        @for ($i = 1; $i <= $campagneEnCours->nbmax; $i++)
-                                            <option value="{{$i}}">{{$i}}</option>
-                                        @endfor
-                                    </select>
+                                    <input type="number"  name="quantite" value="0" min="1" max="{{$campagneEnCours->nbmax}}">
+                                    <span>Nombre</span>
                                 </div>
                             </div>
                             <div class="row mb-3">

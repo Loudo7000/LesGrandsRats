@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\CommandesController;
 use App\Http\Controllers\CampagnesController;
-use App\Http\Controllers\ItemCommandesController;
+use App\Http\Controllers\ItemsCommandesController;
 use App\Http\Controllers\ProduitsController;
 use App\Http\Controllers\CouleursController;
 use Illuminate\Support\Facades\Auth;
@@ -78,6 +78,7 @@ use Illuminate\Support\Facades\Auth;
         Route::delete('/users/{id}', 
         [UsersController::class, 'destroy'])->name('users.destroy')->middleware('auth');
 
+        
 
 //produits
 
@@ -118,19 +119,29 @@ use Illuminate\Support\Facades\Auth;
         Route::get('/detachProduits/{nom}/{idC}', 
         [produitsController::class, 'detachCampagneProduit'])->name('produits.detachCampagneProduit')->middleware('auth');
 
+// ItemsCommandes
+
+//afficher campagne en cours pour users
+Route::get('/campagnes/enCours',
+[ItemsCommandesController::class, 'campagneEnCours'])->name('itemscommandes.userCampagne');
+
+        //commander
+Route::post('/campagnes/enCours', 
+[ItemsCommandesController::class, 'commande'])->name('itemscommandes.commande');
+
 //campagnes
 
                 //afficher
         Route::get('/campagnes/index',
         [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth');
 
-                //afficher campagne en cours pour users
-        Route::get('/campagnes/enCours',
-        [CampagnesController::class, 'campagneEnCours'])->name('campagnes.userCampagne');
+        //         //afficher campagne en cours pour users
+        // Route::get('/campagnes/enCours',
+        // [CampagnesController::class, 'campagneEnCours'])->name('campagnes.userCampagne');
 
-                //commander
-        Route::post('/campagnes/enCours', 
-        [CampagnesController::class, 'commande'])->name('campagnes.commande');
+        //         //commander
+        // Route::post('/campagnes/enCours', 
+        // [CampagnesController::class, 'commande'])->name('campagnes.commande');
         
                 //zoom
         Route::get('/campagnes/{film}', 
@@ -206,4 +217,6 @@ use Illuminate\Support\Facades\Auth;
                 //suprimer
         Route::delete('/couleurs/{id}', 
         [couleursController::class, 'destroy'])->name('couleurs.destroy')->middleware('auth');
+
+
                 
