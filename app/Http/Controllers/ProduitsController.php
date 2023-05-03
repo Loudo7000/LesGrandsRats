@@ -152,7 +152,6 @@ class ProduitsController extends Controller
     public function update(Request $request, $nom)
     {
         
-        Log::info($nom);
         try {
             $produitTemplate = Produit::where('nom', '=', $nom)->where('etat', '=', 'template')->first();
 
@@ -166,7 +165,6 @@ class ProduitsController extends Controller
             }
 
             $produits = Produit::where('nom', '=', $nom)->update(['nom' => $request->nom, 'tailleDispo' => $tailleDispo]);
-            Log::info($nom);
             return redirect()->route('produits.edit', [$request->nom])->with('message', "Modification de " . $request->nom . " réussi!");
         }
         catch (\Throwable $e) {
