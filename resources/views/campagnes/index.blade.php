@@ -25,7 +25,7 @@
                 @foreach($campagnes as $campagne)
 
                     @if ($campagne->etat != "Terminées")
-                        <div class="col-xl-8 ">
+                        <div class="col-xl-8">
                             <h1  class="ms-5">{{ $campagne->nom}}</h1>
                         </div>
                         @if ($campagne->etat == "Privé")
@@ -33,7 +33,7 @@
                             <div class="row text-center text-end align-self-center pt-4 mt-2">
                             @if(is_null($campagnePublier))
                                 <div class="col-xl-4">
-                                    <form method="POST" action="{{route('campagnes.updateEtat', [$campagne->id]) }}">
+                                    <form method="POST" action="{{route('campagnes.publication', [$campagne->id]) }}">
                                         @csrf
                                         @method('PATCH')
                                         <button type="submit" class="btn btn-success">Publier</button>
@@ -56,9 +56,21 @@
                             </div>
                         </div>
                             
-                            <div class="col-xl-1 text-center pe-5">
-                        @else 
-                            <div class="col-xl-4 text-end pe-5">
+                            <div class="col-xl-1 text-center pe-4">
+                        @else
+
+                            @if($date >= $campagne->dateFinSondage)
+                            <div class="col-xl-1 text-center pt-4 mt-2">
+                                <form method="POST" action="{{route('campagnes.termineeCampagne', [$campagne->id]) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="btn btn-secondary">Terminée</button>
+                                </form>
+                            </div>
+                                <div class="col-xl-3 text-end pe-5">
+                            @else
+                                <div class="col-xl-4 text-end pe-5">
+                            @endif 
                         @endif
                             <h1 class="">{{ $campagne->etat}}</h1>
                         </div>

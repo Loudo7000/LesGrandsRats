@@ -19,9 +19,9 @@ return new class extends Migration
             $table->id();
             $table->string('nom', 200)->default('Campagne');
             $table->integer('nbmax')->default(1);
-            $table->date('datePublication')->nullable();
-            $table->date('dateSondage')->nullable();
-            $table->date('dateFin')->nullable();
+            $table->date('dateDebutSondage')->nullable();
+            $table->date('dateFinSondage')->nullable();
+            $table->date('dateFinCampagne')->nullable();
             $table->string('etat', 20)->default('Privé');
             $table->timestamps();
         });

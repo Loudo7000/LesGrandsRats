@@ -21,9 +21,17 @@ class CampagnesController extends Controller
     {
 
         $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+        $date = date('Y-m-17');
+        if(isset($campagnePublier))
+        {
+            if($date == $campagnePublier->dateFinSondage)
+            {
+                $campagnePublier->update(['etat','En cours']);
+            }
+        }
         $campagnes = Campagne::all();
 
-        return View('campagnes.index', compact('campagnes','campagnePublier'));
+        return View('campagnes.index', compact('campagnes','campagnePublier','date'));
 
     }
 
@@ -133,7 +141,7 @@ class CampagnesController extends Controller
             
     }
 
-    public function updateEtat(Request $request, $id)
+    public function publication(Request $request, $id)
     {
         try{
             $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
@@ -141,6 +149,8 @@ class CampagnesController extends Controller
             {
                 $campagne = Campagne::findOrFail($id);
                 $campagne->etat = "Périodes de sondage";
+                $campagne->dateDebutSondage = Carbon::now();
+                $campagne->dateFinSondage = Carbon::now()->addDays(14);
                 
                 $campagne->save();
                 return redirect()->route('campagnes.index')->with('message', "Publication de " . $campagne->nom . " réussi!");
@@ -150,6 +160,23 @@ class CampagnesController extends Controller
             //Gérer l'erreur
             Log::debug($e);
             return redirect()->route('campagnes.index')->withErrors(['la publication n\'a pas fonctionné']); 
+        }
+        return redirect()->route('campagnes.index');
+    }
+
+    public function termineeCampagne(Request $request, $id)
+    {
+        try{
+            $campagne = Campagne::findOrFail($id);
+            $campagne->etat = "Terminées";
+            
+            $campagne->save();
+            return redirect()->route('campagnes.index')->with('message', "La campagne " . $campagne->nom . " est terminée");
+        }
+        catch(\Throwable $e){
+            //Gérer l'erreur
+            Log::debug($e);
+            return redirect()->route('campagnes.index')->withErrors(['Impossible de terminée la campagne']); 
         }
         return redirect()->route('campagnes.index');
     }

@@ -43,7 +43,7 @@
                     </li>
                     <hr>
                     <li>
-                        <a class="dis" href="http://127.0.0.1:8000/campagnes/index"><span style="margin-left:10px;">Campagnes</span></a>
+                        <a class="dis" href="{{ route('campagnes.index') }}"><span style="margin-left:10px;">Campagnes</span></a>
                     </li>
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/users/admin"><span style="margin-left:10px;">Admin</span></a>
