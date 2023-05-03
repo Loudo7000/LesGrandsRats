@@ -165,8 +165,11 @@ Route::post('/campagnes/enCours',
         Route::patch('/campagnes/{id}/modifier/', 
         [CampagnesController::class, 'update'])->name('campagnes.update')->middleware('auth');
 
-        Route::patch('/campagnes/{id}/modifierEtat/', 
-        [CampagnesController::class, 'updateEtat'])->name('campagnes.updateEtat')->middleware('auth');
+        Route::patch('/campagnes/{id}/publication/', 
+        [CampagnesController::class, 'publication'])->name('campagnes.publication')->middleware('auth');
+        
+        Route::patch('/campagnes/{id}/termineeCampagne/', 
+        [CampagnesController::class, 'termineeCampagne'])->name('campagnes.termineeCampagne')->middleware('auth');
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
