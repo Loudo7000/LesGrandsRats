@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('titre', 'Ajout de campagne')
+@section('titre', 'Modification de campagne')
  
 @section('contenu')
   
@@ -38,13 +38,13 @@
 
                         <div class="bor m-5">
 
-                            <div class="col-xl-5 m-5">
+                            <div class="col m-5">
                                 @foreach($produitDists as $produitDist)
                                 <div class="listItem p-4 row mt-3 align-self-center">
                                     <div class="col-xl-4">
                                         <h5><b>{{$produitDist->nom}}</b></h5>
                                     </div>
-                                    <div class="col-xl-4">
+                                    <div class="col-xl-4 offset-xl-4">
                                         <a class="btn btn-primary" href="{{ route('produits.editCampagneProduit', [$produitDist->nom, $campagne->id]) }}">Éditer les couleurs</a>
                                     </div>
                                 </div>
@@ -61,7 +61,7 @@
     </div>
 </div>
 
-<div class="container-fluid">
+<div class="container-fluid pb-5">
         <div class="row">
             <div class="text-center mb-5 mt-4">
                 <h1>Items disponibles</h1>
