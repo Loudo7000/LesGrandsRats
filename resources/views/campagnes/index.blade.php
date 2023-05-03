@@ -60,14 +60,14 @@
                         @else
 
                             @if($date >= $campagne->dateFinSondage)
-                            <div class="col-xl-1 text-center pt-4 mt-2">
+                            <div class="offset-xl-1 col-xl-1 text-center ps-5 pt-4 mt-2">
                                 <form method="POST" action="{{route('campagnes.termineeCampagne', [$campagne->id]) }}">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="btn btn-secondary">Terminée</button>
                                 </form>
                             </div>
-                                <div class="col-xl-3 text-end pe-5">
+                                <div class="col-xl-2 text-end pe-5">
                             @else
                                 <div class="col-xl-4 text-end pe-5">
                             @endif 

@@ -21,12 +21,14 @@ class CampagnesController extends Controller
     {
 
         $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
-        $date = date('Y-m-17');
+
+        $date = date('Y-m-16');
+
         if(isset($campagnePublier))
         {
-            if($date == $campagnePublier->dateFinSondage)
+            if($date >= $campagnePublier->dateFinSondage)
             {
-                $campagnePublier->update(['etat','En cours']);
+                $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
             }
         }
         $campagnes = Campagne::all();
