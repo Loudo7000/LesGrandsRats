@@ -11,6 +11,8 @@
         </div>
     </div>
 
+    <a class="btn btn-info mb-3" href="{{ route('campagnes.edit', [$campagne->id]) }}"> Retour </a>
+    
     <div class="row borT">
         @foreach($produits as $produit)
             @if ($produitDist->nom == $produit->nom)  
