@@ -48,6 +48,13 @@
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/users/admin"><span style="margin-left:10px;">Admin</span></a>
                     </li>
+                    <hr>
+                    <li>
+                      <form  method="POST" action="{{ route('users.logout') }}" >
+                        @csrf
+                        <input class="pe-5" type="submit" value="Se Déconnecter">
+                      </form>
+                    </li>
 
                 </ul>
             </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Campagne;
 use App\Models\Produit;
+use App\Models\Itemscommande;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
@@ -38,17 +39,22 @@ class ItemsCommandesController extends Controller
     {
 
         $campagneEnCours = Campagne::where('etat', '=', 'Périodes de sondage')->first();
-        $produits = Produit::all();
+        $produits = Produit::where('etat', '=', 'produit')->get();
         $produitDists = Produit::select('nom')->distinct()->get();
+        
 
         return View('itemscommandes.userCampagne', compact('campagneEnCours', 'produits', 'produitDists'));
 
     }
 
-    public function commande(Request $request)
+    public function commande(Request $request, $nom)
     {
         try {
-            $commande = new Itemcommande($request->all());
+            $idCampagne = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+            $commande = new Itemscommande($request->all());
+            $commande->produit = $nom;
+            $commande->campagne_id = $idCampagne->id;
+            $commande->user_id = Session::get('id');
             $commande->save();
         }
             
@@ -112,6 +118,13 @@ class ItemsCommandesController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try {
+            $itemscommande = Itemscommande::findOrFail($id);
+            $itemscommande->delete();
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+        }
+        return redirect()->route('users.profil');
     }
 }
