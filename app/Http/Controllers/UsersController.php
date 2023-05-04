@@ -46,7 +46,7 @@ class UsersController extends Controller
     public function login(Request $request)
     {
         $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
-
+        Session::put('publicCamp', $campagnePublier);
         $date = Carbon::now();
 
         if(isset($campagnePublier))
@@ -62,6 +62,7 @@ class UsersController extends Controller
             Session::put('user', $user);
             Session::put('email', $user->email);
             Session::put('id', $user->id);
+
         }
 
         $reussi = Auth::attempt(['email' => $request->email, 'password' => $request->password]);
