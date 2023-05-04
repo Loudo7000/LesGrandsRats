@@ -22,7 +22,7 @@ class CampagnesController extends Controller
 
         $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
 
-        $date = date('Y-m-16');
+        $date = Carbon::now();
 
         if(isset($campagnePublier))
         {
@@ -31,6 +31,7 @@ class CampagnesController extends Controller
                 $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
             }
         }
+        
         $campagnes = Campagne::all();
 
         return View('campagnes.index', compact('campagnes','campagnePublier','date'));
