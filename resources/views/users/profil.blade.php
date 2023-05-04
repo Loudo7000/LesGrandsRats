@@ -13,14 +13,16 @@
                         <i class="bi bi-pencil-square"></i>
                     </div>
                     <div class="col-md-4 align-items-center">
-                        <h1 style="color:orange; font-size: 3vw;">{{Session::get('user')->nom}}</h1>
-                        <h3 style="font-size: 1.5vw;">{{Session::get('user')->email}}</h3>
+                        @foreach($users as $user)
+                        <h1 style="color:orange; font-size: 3vw;">{{$user->nom}}</h1>
+                        <h3 style="font-size: 1.5vw;">{{$user->email}}</h3>
+                        @endforeach
                     </div>
                     <div class="col-md-3"></div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <button type="submit" class="btn btn-dark mb-3">Modifier le profil</button>
+                        <a href=" {{ route('users.edit', [Session::get('user')->id]) }} " class="btn btn-dark mb-3">Modifier le profil</a>
                     </div>
                     <div class="col-md-6"></div>
                 </div>
