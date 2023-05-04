@@ -24,7 +24,8 @@ class UsersController extends Controller
      */
     public function index()
     {
-        //
+        $users = User::where('droit','=', 'admin')->get();
+        return View('users.index', compact('users'));
     }
 
     public function admin()
@@ -40,7 +41,8 @@ class UsersController extends Controller
     public function profil()
     {
         $itemscommandes = Itemscommande::where('user_id', Session::get('id'))->get();
-        return View('users.profil', compact('itemscommandes'));
+        $users = User::where('id','=', session('id'))->get();
+        return View('users.profil', compact('itemscommandes','users'));
     }
 
     public function login(Request $request)
@@ -139,6 +141,13 @@ class UsersController extends Controller
         try{
             $user = new User($request->all());
             $user->password = Hash::make($request->password);
+            if(Session::get('user')->droit == 'su')
+            {
+                $user->droit = 'admin';
+                $user->save();
+
+                return redirect()->route('users.index'); 
+            }
             $user->save();
         }
         catch (\Throwable $e) {
@@ -154,7 +163,7 @@ class UsersController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(User $user)
     {
         //
     }
@@ -167,7 +176,8 @@ class UsersController extends Controller
      */
     public function edit($id)
     {
-        //
+        $user = User::findOrFail($id);
+        return View('users.edit', compact('user'));
     }
 
     /**
@@ -179,7 +189,19 @@ class UsersController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        try{
+            $user = User::findOrFail($id);
+            $user->nom = $request->nom;
+            $user->email = $request->email;
+
+            $user->save();
+            return redirect()->route('users.profil')->with('message', 'La modification a fonctionné');
+        }
+        catch(\Throwable $e){
+            Log::debug($e);
+            return redirect()->route('users.profil')->withErrors(['La modification n\'a pas fonctionné']); 
+        }
+        return redirect()->route('users.profil');
     }
 
     /**
@@ -190,6 +212,18 @@ class UsersController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try{
+            $user = User::findOrFail($id);
+    //Si un film a des acteurs, on ne peut pas le supprimer.
+                
+            $user->delete();
+            return redirect()->route('users.index')->with('message', "Suppression de l'utilisateur" . $user->nom . " réussi!");
+        }
+        catch(\Throwable $e){
+            //Gérer l'erreur
+            Log::debug($e);
+            return redirect()->route('users.index')->withErrors(['la suppression n\'a pas fonctionné']); 
+            }
+            return redirect()->route('users.index');
     }
 }

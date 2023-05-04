@@ -169,18 +169,18 @@ class CampagnesController extends Controller
     public function destroy($id)
     {
         try{
-                  $campagne = Campagne::findOrFail($id);
-            //Si un film a des acteurs, on ne peut pas le supprimer.
-                        
-                  $campagne->delete();
-                    return redirect()->route('campagnes.index')->with('message', "Suppression de la campagne" . $campagne->nom . " réussi!");
+                $campagne = Campagne::findOrFail($id);
+        //Si un film a des acteurs, on ne peut pas le supprimer.
+                    
+                $campagne->delete();
+                return redirect()->route('campagnes.index')->with('message', "Suppression de la campagne" . $campagne->nom . " réussi!");
+            }
+            catch(\Throwable $e){
+                //Gérer l'erreur
+                Log::debug($e);
+                return redirect()->route('campagnes.index')->withErrors(['la suppression n\'a pas fonctionné']); 
                 }
-                catch(\Throwable $e){
-                   //Gérer l'erreur
-                   Log::debug($e);
-                   return redirect()->route('campagnes.index')->withErrors(['la suppression n\'a pas fonctionné']); 
-                 }
-                    return redirect()->route('campagnes.index');
+                return redirect()->route('campagnes.index');
             
     }
 }

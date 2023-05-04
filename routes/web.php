@@ -48,6 +48,18 @@ use Illuminate\Support\Facades\Auth;
                 //Page Profil
         Route::get('/profil', 
         [UsersController::class, 'profil'])->name('users.profil')->middleware('auth');
+
+        Route::get('/profil/{id}/modifier', 
+        [UsersController::class, 'edit'])->name('users.edit')->middleware('auth');
+        
+        Route::patch('/profil/{id}/modifier', 
+        [UsersController::class, 'update'])->name('users.update')->middleware('auth');
+
+        Route::get('/profil/{user}', 
+        [UsersController::class, 'show'])->name('users.show')->middleware('auth');
+
+        Route::delete('/profil/{id}/suppression', 
+        [UsersController::class, 'destroy'])->name('users.destroy')->middleware('auth');
         
                 //Déconnexion
         Route::post('/logout',

@@ -20,7 +20,7 @@ class UsersTableSeeder extends Seeder
         DB::table('users')->insert([
             [
                 'nom' => 'Super Admin',
-                'email' => 'NULL',
+                'email' => 'superat@gmail.com',
                 'password' => Hash::make('superat'),
                 'droit' => 'su',
             ],
