@@ -88,6 +88,13 @@ input[type="submit"]:hover {
   height:2dvw;
 }
 
+.center {
+  position: relative;
+  top: 40%;
+  transform: translate(0, -50%);
+  padding: 3%;
+}
+
 /* Toggle Styles */
 
 #wrapper {

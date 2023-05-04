@@ -7,8 +7,10 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
+use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Itemscommande;
+use App\Models\Campagne;
 use App\Models\Couleur;
 use App\Models\Produit;
 use Illuminate\Support\Facades\Auth;
@@ -43,6 +45,18 @@ class UsersController extends Controller
 
     public function login(Request $request)
     {
+        $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+
+        $date = Carbon::now();
+
+        if(isset($campagnePublier))
+        {
+            if($date >= $campagnePublier->dateFinSondage)
+            {
+                $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
+            }
+        }
+
         $user = User::where('email', $request->email)->first();
         if(isset($user)){
             Session::put('user', $user);
