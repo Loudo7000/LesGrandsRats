@@ -4,7 +4,6 @@
  
 @section('contenu')
 
-@if(isset($campagneEnCours))
     <div class="container-fluid">
         <div class="row">
             <h1 class="text-center">{{$campagneEnCours->nom}}</h1>
@@ -65,9 +64,4 @@
             @endforeach
         @endif
     </div>
-@else
-<div class="text-center center" style="background-color: lightgray; font-size: 2vw;">
-    Aucune Campagne en cours
-</div>
-@endif
 @endsection

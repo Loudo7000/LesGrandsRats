@@ -34,6 +34,17 @@
                           <a class="dis" href="http://127.0.0.1:8000/profil"><span style="margin-left:10px;">Profil</span></a>
                         @endif
                     </li>
+                    @if(Session::get('publicCamp')== "Périodes de sondage")
+                        <hr>
+                        <li>
+                            <a class="dis" href="{{ route('itemscommandes.userCampagne') }}"><span style="margin-left:10px;">En cours</span></a>
+                        </li>
+                    @endif
+                    @if(Session::get('user')->droit!='client')
+                    <hr>
+                        <li>
+                            <a class="dis" href="{{ route('itemscommandes.rapportUser') }}"><span style="margin-left:10px;">Rapport</span></a>
+                        </li>
                     <hr>
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/produits/index"><span style="margin-left:10px;">Produits</span></a>
@@ -43,15 +54,12 @@
                     </li>
                     <hr>
                     <li>
-                        <a class="dis" href="http://127.0.0.1:8000/campagnes/enCours"><span style="margin-left:10px;">En cours</span></a>
-                    </li>
-                    <hr>
-                    <li>
                         <a class="dis" href="{{ route('campagnes.index') }}"><span style="margin-left:10px;">Campagnes</span></a>
                     </li>
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/users/admin"><span style="margin-left:10px;">Admin</span></a>
                     </li>
+                    @endif
                     <hr>
                     <li>
                       <form  method="POST" action="{{ route('users.logout') }}" >

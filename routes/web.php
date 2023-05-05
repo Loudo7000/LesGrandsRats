@@ -145,6 +145,14 @@ use Illuminate\Support\Facades\Auth;
         Route::delete('/Commandes/{id}/', 
         [ItemsCommandesController::class, 'destroy'])->name('itemscommandes.destroy')->middleware('auth');
 
+                //afficher rapports
+        Route::get('/rapport/usager',
+        [ItemsCommandesController::class, 'rapportUser'])->name('itemscommandes.rapportUser');
+
+                //afficher rapports
+        Route::get('/rapport/produit',
+        [ItemsCommandesController::class, 'rapportProduit'])->name('itemscommandes.rapportProduit');
+
 //campagnes
 
                 //afficher
