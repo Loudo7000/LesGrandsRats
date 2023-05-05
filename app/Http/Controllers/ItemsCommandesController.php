@@ -39,25 +39,19 @@ class ItemsCommandesController extends Controller
     {
 
         $campagneEnCours = Campagne::where('etat', '=', 'Périodes de sondage')->first();
-        
-        if(isset($campagneEnCours) && Session::get('user')->droit =='client')
-        {
+        Session::put('publicCamp', $campagneEnCours->etat);
+
         $produits = Produit::where('etat', '=', 'produit')->get();
         $produitDists = Produit::select('nom')->distinct()->get();
         return View('itemscommandes.userCampagne', compact('campagneEnCours', 'produits', 'produitDists'));
-        }
-        else
-        {
-
-            return redirect()->route('itemscommandes.rapportUser'); 
-
-        }
         
     }
 
     public function rapportUser()
     {
-        $itemscommandes = Itemscommande::where('campagne_id', '=', 'produit')->get();
+        $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
+
+        $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
         return View('itemscommandes.rapportUser', compact('itemscommandes'));
     }
 

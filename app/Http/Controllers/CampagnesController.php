@@ -124,6 +124,7 @@ class CampagnesController extends Controller
     {
         try{
             $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+
             if(!($campagnePublier))
             {
                 $campagne = Campagne::findOrFail($id);
@@ -132,6 +133,8 @@ class CampagnesController extends Controller
                 $campagne->dateFinSondage = Carbon::now()->addDays(14);
                 
                 $campagne->save();
+                
+                Session::put('publicCamp',  $campagne->etat);
                 return redirect()->route('campagnes.index')->with('message', "Publication de " . $campagne->nom . " réussi!");
             }
         }

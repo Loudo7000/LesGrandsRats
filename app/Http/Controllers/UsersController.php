@@ -45,17 +45,9 @@ class UsersController extends Controller
 
     public function login(Request $request)
     {
-        $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
-        Session::put('publicCamp', $campagnePublier);
-        $date = Carbon::now();
 
-        if(isset($campagnePublier))
-        {
-            if($date >= $campagnePublier->dateFinSondage)
-            {
-                $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
-            }
-        }
+
+
 
         $user = User::where('email', $request->email)->first();
         if(isset($user)){
@@ -68,7 +60,21 @@ class UsersController extends Controller
         $reussi = Auth::attempt(['email' => $request->email, 'password' => $request->password]);
         
         if($reussi){
-            return redirect()->route('campagnes.index')->with('message', "Connexion réussie");
+            $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+            if(isset($campagnePublier))
+            {
+                Session::put('publicCamp', $campagnePublier->etat);
+                $date = Carbon::now();
+                if($date >= $campagnePublier->dateFinSondage)
+                {
+                    $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
+                }
+                if($user->droit == 'client')
+                return redirect()->route('itemscommandes.userCampagne')->with('message', "Connexion réussie");
+                
+            }
+
+            return redirect()->route('users.profil')->with('message', "Connexion réussie");
          }
         else{
             return redirect()->route('login')->withErrors(['Informations invalides']); 
