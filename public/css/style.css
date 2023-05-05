@@ -88,6 +88,12 @@ input[type="submit"]:hover {
   height:2dvw;
 }
 
+.box2 {
+  display: grid;
+  grid-gap: 20px;
+  grid-template-columns: repeat(8, minmax(100px, 1fr));
+}
+
 .center {
   position: relative;
   top: 40%;
