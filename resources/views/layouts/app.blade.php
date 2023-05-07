@@ -29,7 +29,7 @@
                     </li>
                     <li>
                         @if(Session::get('user')->droit == 'su')
-                          <a class="dis" href="{{ route('users.index') }}"><span style="margin-left:10px;">Gestion Admins</span></a>
+                          <a class="dis" href="{{ route('users.index') }}"><span style="margin-left:10px;">Admin</span></a>
                         @else
                           <a class="dis" href="http://127.0.0.1:8000/profil"><span style="margin-left:10px;">Profil</span></a>
                         @endif
@@ -47,17 +47,13 @@
                         </li>
                     <hr>
                     <li>
+                        <a class="dis" href="{{ route('campagnes.index') }}"><span style="margin-left:10px;">Campagnes</span></a>
+                    </li>
+                    <li>
                         <a class="dis" href="http://127.0.0.1:8000/produits/index"><span style="margin-left:10px;">Produits</span></a>
                     </li>
                     <li>
                         <a class="dis" href="http://127.0.0.1:8000/couleurs/index"><span style="margin-left:10px;">Couleurs</span></a>
-                    </li>
-                    <hr>
-                    <li>
-                        <a class="dis" href="{{ route('campagnes.index') }}"><span style="margin-left:10px;">Campagnes</span></a>
-                    </li>
-                    <li>
-                        <a class="dis" href="http://127.0.0.1:8000/users/admin"><span style="margin-left:10px;">Admin</span></a>
                     </li>
                     @endif
                     <hr>

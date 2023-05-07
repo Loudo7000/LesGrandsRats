@@ -119,9 +119,18 @@ class ItemsCommandesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update($id, $paye)
     {
-        //
+        try {
+
+
+            
+            return redirect()->route('itemscommandes.rapportUser')->with('message', "Modification réussi!");
+        }
+        catch (\Throwable $e) {
+            Log::debug($e);
+            return redirect()->route('itemscommandes.rapportUser')->withErrors(['la Modification n\'a pas fonctionné']);
+        }
     }
 
     /**
