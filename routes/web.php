@@ -154,8 +154,8 @@ use Illuminate\Support\Facades\Auth;
         [ItemsCommandesController::class, 'rapportProduit'])->name('itemscommandes.rapportProduit');
 
                 //Payé
-        Route::patch('/Commandes/{id}/{paye}/', 
-        [CampagnesController::class, 'update'])->name('itemscommandes.update')->middleware('auth');
+        Route::patch('/Commandes/{id}/', 
+        [ItemsCommandesController::class, 'update'])->name('itemscommandes.update')->middleware('auth');
 
 //campagnes
 

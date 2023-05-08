@@ -52,11 +52,20 @@ class ItemsCommandesController extends Controller
         $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
 
         $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
-        return View('itemscommandes.rapportUser', compact('itemscommandes'));
+        $commandeUsers = Itemscommande::select('user_id')->distinct()->get();
+
+        return View('itemscommandes.rapportUser', compact('itemscommandes','commandeUsers'));
     }
 
     public function rapportPorduit()
     {
+
+        $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
+
+        $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
+        $commandeProduits = Itemscommande::select('produit')->distinct()->get();
+
+        return View('itemscommandes.rapportProduit', compact('itemscommandes','commandeProduits'));
 
     }
 
@@ -119,11 +128,15 @@ class ItemsCommandesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update($id, $paye)
+    public function update($id,)
     {
         try {
 
+            $itemscommande = Itemscommande::findOrFail($id);
+            
+            $itemscommande->paye = 'Payé';
 
+            $itemscommande->save();
             
             return redirect()->route('itemscommandes.rapportUser')->with('message', "Modification réussi!");
         }

@@ -69,7 +69,9 @@ class UsersController extends Controller
                 $date = Carbon::now();
                 if($date >= $campagnePublier->dateFinSondage)
                 {
+                    Session::put('publicCamp', "En cours");
                     $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
+
                 }
                 if($user->droit == 'client')
                 return redirect()->route('itemscommandes.userCampagne')->with('message', "Connexion réussie");

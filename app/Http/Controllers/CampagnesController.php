@@ -28,7 +28,9 @@ class CampagnesController extends Controller
         {
             if($date >= $campagnePublier->dateFinSondage)
             {
+                Session::put('publicCamp', "En cours");
                 $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
+
             }
         }
         
@@ -151,6 +153,7 @@ class CampagnesController extends Controller
         try{
             $campagne = Campagne::findOrFail($id);
             $campagne->etat = "Terminées";
+            Session::put('publicCamp', $campagne->etat);
             
             $campagne->save();
             return redirect()->route('campagnes.index')->with('message', "La campagne " . $campagne->nom . " est terminée");

@@ -5,47 +5,52 @@
 @section('contenu')
 
 <div class="container-fluid">
-    @foreach($itemscommandes as $itemscommande)
-    <div class="row ">
-        <div class="col-xl-3">
-            <h1>{{$itemscommande->user->nom}}</h1>
-            
-        </div>
-        <div class="col-xl-3">
-            <h1>{{$itemscommande->produit}}</h1>
-            
-        </div>
-        <div class="col-xl-2">
-            <h1>{{$itemscommande->couleur}}</h1>
-            
-        </div>
-        <div class="col-xl-2">
-            <h1>{{$itemscommande->taille}}</h1>
-            
-        </div>
-        <div class="col-xl-1">
-            <h3>{{$itemscommande->paye}}</h3>
-            
-        </div>
-        <div class="col-xl-1  align-self-center">
-            @if($itemscommande->paye == 'Non payé')
-                <form class="mx-4 " method="POST" action="{{route('itemscommandes.update', [$itemscommande->id, 'Payé']) }}">
-                    @csrf
-                    @method('PATCH')
+    <div class="row">
+<h1 class="text-center my-5">Rapport d'usager</h1>
+
+
+    @if (count($commandeUsers)) 
+        @foreach($commandeUsers as $commandeUser)
+            <div class="col-xl-4">
+                
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title text-center">{{$commandeUser->user->nom}}</h4>
+                            @foreach($itemscommandes as $itemscommande)  
+                                @if ($commandeUser->user->nom == $itemscommande->user->nom)
+                                    <div class="row">
+                                        <div class="col-xl-8">
+                                            <p class="card-text">{{$itemscommande->produit}} / {{$itemscommande->taille}} / x{{$itemscommande->quantite}} / </p>
+                                            
+                                        </div>
+                                        <div class="col-xl-4">
+                                            @if($itemscommande->paye == 'Non payé')
+                                                <form class="mx-4" method="POST" action="{{route('itemscommandes.update', [$itemscommande->id]) }}">
+                                                    @csrf
+                                                    @method('PATCH')
+                                                        
+                                                        <button type="submit" class="btn btn-danger mb-1">Payez</button>
+                                                </form>
+                                            @else
+                                                <p class="pb-2">Payé</p>
+                                            @endif
+                                        </div>
+                                    </div>
+                                @endif
+                            @endforeach
                         
-                        <button type="submit" class="btn btn-danger ">Payez</button>
-                </form>
-            @else
-                <form class="mx-4" method="POST" action="{{route('itemscommandes.update', [$itemscommande->id, 'Non Payé']) }}">
-                    @csrf
-                    @method('PATCH')
-                        <button type="submit" class="btn btn-danger">Non Payé</button>
-                </form>
-            @endif
-            
-        </div>
+                    </div>
+                </div>
+
+            </div>
+        @endforeach
+    @endif
+           
+
+<!-- 
+
+                         -->
     </div>
-    @endforeach
 </div>
 
 @endsection
