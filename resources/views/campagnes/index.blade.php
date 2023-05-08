@@ -21,6 +21,10 @@
 
     <div class="container-fluid ">
         <div class="row list  my-5 py-4 ">
+        @if (count($campagnes->where('etat','!=',"Terminées"))== 0)
+            <h1>Aucune campagne</h1>
+        @endif
+
             @if (count($campagnes))
                 @foreach($campagnes as $campagne)
 
@@ -43,7 +47,7 @@
                                 @else
                                 <div class="offset-xl-4 col-xl-4">
                                 @endif
-                                    <a class="btn btn-info" href="{{ route('campagnes.edit', [$campagne->id]) }}"> Modifer</a>
+                                    <a class="btn btn-info " href="{{ route('itemscommandes.rapportProduit', [$campagne->id]) }}"> Modifer</a>
                                 </div>
                                 <div class="col-xl-4">
                                     <form class="" method="POST" action="{{ route('campagnes.destroy', [$campagne->id]) }}">
@@ -59,14 +63,17 @@
                             <div class="col-xl-1 text-center pe-4">
                         @else
 
-                            @if($date >= $campagne->dateFinSondage)
-                            <div class="offset-xl-1 col-xl-1 text-center ps-5 pt-4 mt-2">
-                                <form method="POST" action="{{route('campagnes.termineeCampagne', [$campagne->id]) }}">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="btn btn-secondary">Terminée</button>
-                                </form>
-                            </div>
+                            @if($campagne->etat == 'En cours')
+                                    <div class="col-xl-1 align-self-center">
+                                        <a class="btn btn-info" href="{{ route('campagnes.edit', [$campagne->id]) }}"> Modifer</a>
+                                    </div>
+                                    <div class="col-xl-1 text-center ps-5 pt-4 mt-2">
+                                        <form method="POST" action="{{route('campagnes.termineeCampagne', [$campagne->id]) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-secondary">Terminée</button>
+                                        </form>
+                                    </div>
                                 <div class="col-xl-2 text-end pe-5">
                             @else
                                 <div class="col-xl-4 text-end pe-5">
@@ -76,7 +83,8 @@
                         </div>
                     @endif
 
-                @endforeach @else
+                @endforeach 
+                @else
                 <p>Pas de campagnes en cours</p>
             @endif
         </div>

@@ -37,13 +37,14 @@
                     @if(Session::get('publicCamp')== "Périodes de sondage")
                         <hr>
                         <li>
+                        {{Session::get('publicCamp')}}
                             <a class="dis" href="{{ route('itemscommandes.userCampagne') }}"><span style="margin-left:10px;">En cours</span></a>
                         </li>
                     @endif
                     @if(Session::get('user')->droit!='client')
                     <hr>
                         <li>
-                            <a class="dis" href="{{ route('itemscommandes.rapportUser') }}"><span style="margin-left:10px;">Rapport</span></a>
+                            <a class="dis" href="{{ route('itemscommandes.rapportUser') }}"><span style="margin-left:10px;">Rapport d'usager</span></a>
                         </li>
                     <hr>
                     <li>

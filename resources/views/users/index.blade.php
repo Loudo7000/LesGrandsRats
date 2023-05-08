@@ -16,8 +16,8 @@
         <div class="col-xl-3 mt-4">
                 
                 <div class="card px-1">
-                    <div>
-                      <img classe="img-fluid box pt-5" width="60%" src="{{asset('img/profile-logo-6.jpg')}}" alt="Image profil">
+                    <div class='mt-5'>
+                      <img classe="img-fluid mt-5" width="60%" src="{{asset('img/profile-logo-6.jpg')}}" alt="Image profil">
                     </div>
                     <div class="card-body">
                         <h3 class="text-center">{{$user->nom}}</h3>

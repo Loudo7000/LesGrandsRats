@@ -29,25 +29,25 @@
 
 
     @foreach($couleurs as $couleur)
-            <div class="col-xl-2 mt-4">
-                
-                <div class="card px-1">
-                    <div class="box" style="background-color:{{ $couleur->hex}};"></div>
-                    <div class="card-body">
-                        <h3 class="text-center">{{$couleur->nom}}</h3>
-                        
-                    </div>
+        <div class="col-xl-2 mt-4">
+            
+            <div class="card px-1">
+                <div class="box" style="background-color:{{ $couleur->hex}};"></div>
+                <div class="card-body">
+                    <h3 class="text-center">{{$couleur->nom}}</h3>
                     
-                    <form class="mx-4" method="POST" action="{{route('couleurs.destroy', [$couleur->id]) }}">
-                            @csrf
-                            @method('DELETE')
-                            <div class="row">
-                                
-                                <button type="submit" class="btn btn-danger">Supprimer</button>
-                            </div>
-                        </form>
                 </div>
+                
+                <form class="mx-4" method="POST" action="{{route('couleurs.destroy', [$couleur->id]) }}">
+                    @csrf
+                    @method('DELETE')
+                    <div class="row">
+                        
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </div>
+                </form>
             </div>
-        @endforeach
+        </div>
+    @endforeach
  </div>
 @endsection
