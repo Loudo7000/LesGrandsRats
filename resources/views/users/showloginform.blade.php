@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="{{asset('css\login.css')}}">
 </head>
 <body>
+
     <div class="container-fluid h-100" style="background-color:lightblue">
         <div class="row h-100  d-flex align-items-center">
             <div class=" col-md-4 offset-4" style="background-color:lightblue">
