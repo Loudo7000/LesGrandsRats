@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\UserRequest;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Itemscommande;
@@ -143,11 +144,13 @@ class UsersController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(UserRequest $request)
     {
         try{
             $user = new User($request->all());
             $user->password = Hash::make($request->password);
+            $user->droit = 'client';
+            $user->save();
             if(Session::get('user')->droit == 'su')
             {
                 $user->droit = 'admin';
@@ -155,7 +158,7 @@ class UsersController extends Controller
 
                 return redirect()->route('users.index'); 
             }
-            $user->save();
+            
         }
         catch (\Throwable $e) {
             Log::debug($e);

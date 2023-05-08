@@ -8,6 +8,13 @@
             <div class="col-md-4 offset-4" style="background-color:lightblue">
                 <form method="POST" action="{{ route('users.store') }}">​
                 @csrf
+                @if(isset($errors) && $errors->any())
+                    <div class="alert alert-danger">
+                        @foreach($errors->all() as $error)
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
                     <div class="container-fluid" style="background-color:lightgray; box-shadow: 5px 5px;">
                         <div class="my-3 ">
                             <label for="emailInput" class="form-label" style="color:orange; font-weight: bold;">Nom complet</label>
@@ -24,7 +31,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="pswInput" class="form-label" style="color:orange; font-weight: bold;">Confirmer le mot de passe</label>
-                            <input class="form-control" type="confirmPassword" name="password_confirmation">
+                            <input class="form-control" type="password" name="password_confirmation">
                         </div>
                         <hr>
                         <br>
