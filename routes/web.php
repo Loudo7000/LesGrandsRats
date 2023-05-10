@@ -55,9 +55,6 @@ use Illuminate\Support\Facades\Auth;
         Route::patch('/profil/{id}/modifier', 
         [UsersController::class, 'update'])->name('users.update')->middleware('auth');
 
-        Route::get('/profil/{user}', 
-        [UsersController::class, 'show'])->name('users.show')->middleware('auth');
-
         Route::delete('/profil/{id}/suppression', 
         [UsersController::class, 'destroy'])->name('users.destroy')->middleware('auth');
         
@@ -149,13 +146,13 @@ use Illuminate\Support\Facades\Auth;
         Route::get('/rapport/usager',
         [ItemsCommandesController::class, 'rapportUser'])->name('itemscommandes.rapportUser');
 
-        Route::get('/rapport/usager/final',
+        Route::get('/rapport/usager/final/{id}/',
         [ItemsCommandesController::class, 'rapportUserFin'])->name('itemscommandes.rapportUserFin');
 
         Route::get('/rapport/produit',
         [ItemsCommandesController::class, 'rapportProduit'])->name('itemscommandes.rapportProduit');
 
-        Route::get('/rapport/produit/final',
+        Route::get('/rapport/produit/final{id}/',
         [ItemsCommandesController::class, 'rapportProduitFin'])->name('itemscommandes.rapportProduitFin');
 
                 //Payé
@@ -178,10 +175,6 @@ use Illuminate\Support\Facades\Auth;
         
         Route::post('/campagnes', 
         [CampagnesController::class, 'store'])->name('campagnes.store')->middleware('auth');
-        
-                //zoom
-        Route::get('/campagnes/{film}', 
-        [CampagnesController::class, 'show'])->name('campagnes.show')->middleware('auth');
         
                 //modifier
         Route::get('/campagnes/{id}/modifier/', 
@@ -216,17 +209,6 @@ use Illuminate\Support\Facades\Auth;
         Route::post('/couleurs', 
         [couleursController::class, 'store'])->name('couleurs.store')->middleware('auth');
         
-                //zoom
-        Route::get('/couleurs/{film}', 
-        [couleursController::class, 'show'])->name('couleurs.show')->middleware('auth');
-        
-                //modifier
-        Route::get('/couleurs/{id}/modifier/', 
-        [couleursController::class, 'edit'])->name('couleurs.edit')->middleware('auth');
-        
-        Route::patch('/couleurs/{id}/modifier/', 
-        [couleursController::class, 'update'])->name('couleurs.update')->middleware('auth');
-        
                 //suprimer
         Route::delete('/couleurs/{id}', 
         [couleursController::class, 'destroy'])->name('couleurs.destroy')->middleware('auth');
@@ -238,12 +220,6 @@ use Illuminate\Support\Facades\Auth;
         Route::post('/couleurs', 
         [couleursController::class, 'store'])->name('couleurs.store')->middleware('auth');
         
-                //modifier
-        Route::get('/couleurs/{id}/modifier/', 
-        [couleursController::class, 'edit'])->name('couleurs.edit')->middleware('auth');
-        
-        Route::patch('/couleurs/{id}/modifier/', 
-        [couleursController::class, 'update'])->name('couleurs.update')->middleware('auth');
         
                 //suprimer
         Route::delete('/couleurs/{id}', 

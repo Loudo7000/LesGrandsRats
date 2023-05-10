@@ -79,7 +79,7 @@
                         <!-- Paiement -->
                         @if ($campagne->etat == "Paiement")
                         
-                            <div class="col-xl-1 offset-xl-4 align-self-center">
+                            <div class="col-xl-2 offset-xl-3 align-self-center">
                                 <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport d'usager</a>
                                 
                             </div>
@@ -101,7 +101,7 @@
                         <!-- Ramassage -->
                         @if ($campagne->etat == "Ramassage")
                         
-                            <div class="col-xl-1 offset-xl-4 align-self-center">
+                            <div class="col-xl-2 offset-xl-3 align-self-center">
                                 <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport d'usager</a>
                                 
                             </div>
@@ -139,25 +139,26 @@
 
 
 
-
+        <!-- Terminées -->
         <div class="row bor d-flex aligns-items-center">
             <div class="container-fuild">
                 @if (count($campagnes))
-                    @foreach($campagnes as $campagne)
+                    @foreach($campagnes->sortKeysDesc() as $campagne)
                         @if ($campagne->etat == "Terminées")
                             <div class="row list py-4 m-3">
                                 <div class="col-xl-6 ">
                                     <h4 class="ms-5">{{ $campagne->nom}}</h4>
                                 </div>
-                                <div class="col-xl-1 offset-xl-4 align-self-center">
-                                    <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport d'usager</a>
+                                
+                                <div class="col-xl-2 align-self-center">
+                                    <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUserFin',[$campagne->id]) }}">Rapport d'usager</a>
                                     
                                 </div>
-                                <div class="col-xl-1 offset-xl-4 align-self-center">
-                                    <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport d'usager</a>
+                                <div class="col-xl-2 align-self-center">
+                                    <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportProduit') }}">Rapport de produit</a>
                                     
                                 </div>
-                                <div class="col-xl-4 text-end">
+                                <div class="col-xl-2 text-end">
                                     <h4 class="me-5">{{ $campagne->etat}}</h4>
                                 </div>
                             </div>
@@ -167,7 +168,7 @@
                 @endif
             </div>
         </div>
-
+        <!-- Terminées -->
 
         
     </div>
