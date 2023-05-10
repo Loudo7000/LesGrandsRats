@@ -37,15 +37,17 @@
                     @if(Session::get('publicCamp')== "Périodes de sondage")
                         <hr>
                         <li>
-                        {{Session::get('publicCamp')}}
                             <a class="dis" href="{{ route('itemscommandes.userCampagne') }}"><span style="margin-left:10px;">En cours</span></a>
                         </li>
                     @endif
                     @if(Session::get('user')->droit!='client')
-                    <hr>
+                      @if(Session::get('publicCamp')== "Paiement" || Session::get('publicCamp')== "Ramassage")
+
+                        <hr>
                         <li>
                             <a class="dis" href="{{ route('itemscommandes.rapportUser') }}"><span style="margin-left:10px;">Rapport d'usager</span></a>
                         </li>
+                      @endif
                     <hr>
                     <li>
                         <a class="dis" href="{{ route('campagnes.index') }}"><span style="margin-left:10px;">Campagnes</span></a>
@@ -63,6 +65,9 @@
                         @csrf
                         <input class="pe-5" type="submit" value="Se Déconnecter">
                       </form>
+                    </li>
+                    <li>
+                    {{Session::get('publicCamp')}}
                     </li>
 
                 </ul>

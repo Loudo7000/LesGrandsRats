@@ -149,9 +149,14 @@ use Illuminate\Support\Facades\Auth;
         Route::get('/rapport/usager',
         [ItemsCommandesController::class, 'rapportUser'])->name('itemscommandes.rapportUser');
 
-                //afficher rapports
+        Route::get('/rapport/usager/final',
+        [ItemsCommandesController::class, 'rapportUserFin'])->name('itemscommandes.rapportUserFin');
+
         Route::get('/rapport/produit',
         [ItemsCommandesController::class, 'rapportProduit'])->name('itemscommandes.rapportProduit');
+
+        Route::get('/rapport/produit/final',
+        [ItemsCommandesController::class, 'rapportProduitFin'])->name('itemscommandes.rapportProduitFin');
 
                 //Payé
         Route::patch('/Commandes/{id}/', 
@@ -190,6 +195,9 @@ use Illuminate\Support\Facades\Auth;
         
         Route::patch('/campagnes/{id}/termineeCampagne/', 
         [CampagnesController::class, 'termineeCampagne'])->name('campagnes.termineeCampagne')->middleware('auth');
+
+        Route::patch('/campagnes/{id}/ramassage/', 
+        [CampagnesController::class, 'ramassage'])->name('campagnes.ramassage')->middleware('auth');
         
                 //suprimer
         Route::delete('/campagnes/{id}', 

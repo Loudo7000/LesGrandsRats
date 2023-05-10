@@ -51,13 +51,21 @@ class ItemsCommandesController extends Controller
     {
         $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
 
-        $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
-        $commandeUsers = Itemscommande::select('user_id')->distinct()->get();
-
+        if(Session::get('publicCamp') == "Paiement")
+        {
+            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
+            $commandeUsers = Itemscommande::select('user_id')->distinct()->where('campagne_id', '=', $campagnePublier->id)->get();
+        }
+        else if(Session::get('publicCamp') == "Ramassage")
+        {
+            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
+            $commandeUsers = Itemscommande::select('user_id')->distinct()->where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
+        }
+        
         return View('itemscommandes.rapportUser', compact('itemscommandes','commandeUsers'));
     }
 
-    public function rapportPorduit()
+    public function rapportProduit()
     {
 
         $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
@@ -134,7 +142,10 @@ class ItemsCommandesController extends Controller
 
             $itemscommande = Itemscommande::findOrFail($id);
             
-            $itemscommande->paye = 'Payé';
+            if($itemscommande->etat == "Non payé")
+            $itemscommande->etat = 'Payé';
+            else if($itemscommande->etat == "Payé")
+            $itemscommande->etat = 'Ramassé';
 
             $itemscommande->save();
             

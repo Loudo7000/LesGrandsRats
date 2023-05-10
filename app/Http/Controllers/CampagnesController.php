@@ -10,6 +10,14 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
+
+    //  États :
+    //      Privé
+    //      Périodes de sondage
+    //      Paiement
+    //      Ramassage
+    //      Terminées
+
 class CampagnesController extends Controller
 {
     /**
@@ -21,6 +29,7 @@ class CampagnesController extends Controller
     {
 
         $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+        $campagneEncours = Campagne::where('etat', '!=', 'Privé')->where('etat', '!=', 'Terminées')->first();
 
         $date = Carbon::now();
 
@@ -28,15 +37,15 @@ class CampagnesController extends Controller
         {
             if($date >= $campagnePublier->dateFinSondage)
             {
-                Session::put('publicCamp', "En cours");
-                $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
+                Session::put('publicCamp', "Paiement");
+                $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "Paiement"]);
 
             }
         }
         
         $campagnes = Campagne::all();
 
-        return View('campagnes.index', compact('campagnes','campagnePublier','date'));
+        return View('campagnes.index', compact('campagnes','campagneEncours','date'));
 
     }
 
@@ -144,6 +153,24 @@ class CampagnesController extends Controller
             //Gérer l'erreur
             Log::debug($e);
             return redirect()->route('campagnes.index')->withErrors(['la publication n\'a pas fonctionné']); 
+        }
+        return redirect()->route('campagnes.index');
+    }
+
+    public function ramassage(Request $request, $id)
+    {
+        try{
+            $campagne = Campagne::findOrFail($id);
+            $campagne->etat = "Ramassage";
+            Session::put('publicCamp', $campagne->etat);
+            
+            $campagne->save();
+            return redirect()->route('campagnes.index')->with('message', "La campagne " . $campagne->nom . " est en période de ramassage");
+        }
+        catch(\Throwable $e){
+            //Gérer l'erreur
+            Log::debug($e);
+            return redirect()->route('campagnes.index')->withErrors(['Impossible de changer l\'état de la campagne']); 
         }
         return redirect()->route('campagnes.index');
     }

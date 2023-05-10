@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('produit', 20);
             $table->integer('quantite');
             $table->string('couleur', 50);
-            $table->string('paye', 20)->default("Non payé");
+            $table->string('etat', 20)->default("Non payé");
             $table->foreignId('campagne_id')->constrained();
             $table->foreignId('user_id')->constrained();
             $table->timestamps();
