@@ -70,8 +70,8 @@ class UsersController extends Controller
                 $date = Carbon::now();
                 if($date >= $campagnePublier->dateFinSondage)
                 {
-                    Session::put('publicCamp', "En cours");
-                    $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "En cours"]);
+                    Session::put('publicCamp', "Paiement");
+                    $campagnePublier = Campagne::where('id', $campagnePublier->id)->update(['etat' => "Paiement"]);
 
                 }
                 if($user->droit == 'client')

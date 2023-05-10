@@ -19,7 +19,8 @@ class CampagnesTableSeeder extends Seeder
     //  États :
     //      Privé
     //      Périodes de sondage
-    //      En cours
+    //      Paiement
+    //      Ramassage
     //      Terminées
 
     public function run()
@@ -42,7 +43,7 @@ class CampagnesTableSeeder extends Seeder
                 'etat' => 'Terminées',
             ],
             [
-                'nom' => 'Rat',
+                'nom' => 'Campagne 2023',
                 'nbmax' => 2,
                 'dateDebutSondage' => '2077-07-07',
                 'dateFinSondage' => '2077-07-021',
