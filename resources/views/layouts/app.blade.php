@@ -47,6 +47,9 @@
                         <li>
                             <a class="dis" href="{{ route('itemscommandes.rapportUser') }}"><span style="margin-left:10px;">Rapport d'usager</span></a>
                         </li>
+                        <li>
+                            <a class="dis" href="{{ route('itemscommandes.rapportProduit') }}"><span style="margin-left:10px;">Rapport Produit</span></a>
+                        </li>
                       @endif
                     <hr>
                     <li>

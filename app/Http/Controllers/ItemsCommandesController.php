@@ -65,13 +65,30 @@ class ItemsCommandesController extends Controller
         return View('itemscommandes.rapportUser', compact('itemscommandes','commandeUsers'));
     }
 
+    public function rapportUserFin($id)
+    {
+        $campagne = Campagne::findOrFail($id);
+        $itemscommandes = Itemscommande::where('campagne_id', '=', $campagne->id)->where('etat', '=', "Ramassé")->get();
+        $commandeUsers = Itemscommande::select('user_id')->distinct()->where('campagne_id', '=', $campagne->id)->where('etat', '=', "Ramassé")->get();
+        
+        return View('itemscommandes.rapportUserFin', compact('itemscommandes','commandeUsers'));
+    }
+
     public function rapportProduit()
     {
-
         $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
 
-        $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
-        $commandeProduits = Itemscommande::select('produit')->distinct()->get();
+        if(Session::get('publicCamp') == "Paiement")
+        {
+            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
+            $commandeProduits = Itemscommande::select('produit')->distinct()->where('campagne_id', '=', $campagnePublier->id)->get();
+        }
+        else if(Session::get('publicCamp') == "Ramassage")
+        {
+            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
+            $commandeProduits = Itemscommande::select('produit')->distinct()->where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
+        }
+        
 
         return View('itemscommandes.rapportProduit', compact('itemscommandes','commandeProduits'));
 

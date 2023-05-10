@@ -5,7 +5,15 @@
 @section('contenu')
 
  <div class="container-fluid">
+    
     <div class="row">
+        <div class="text-center mb-5">
+            <h1>Gestion de couleur</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        
         <form class="" method="POST" action="{{ route('couleurs.store') }}" enctype="multipart/form-data">
             @csrf
                 <div class="row my-3 ">

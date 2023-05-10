@@ -21,7 +21,7 @@
                                 @if ($commandeUser->user->nom == $itemscommande->user->nom)
                                     <div class="row">
                                         <div class="col-xl-8">
-                                            <p class="card-text">{{$itemscommande->produit}} / {{$itemscommande->taille}} / x{{$itemscommande->quantite}} / </p>
+                                            <p class="card-text">{{$itemscommande->produit}} / {{$itemscommande->couleur}} / {{$itemscommande->taille}} / x{{$itemscommande->quantite}}  </p>
                                             
                                         </div>
                                         <div class="col-xl-4">
