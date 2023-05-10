@@ -32,6 +32,7 @@
                     @foreach($itemscommandes as $itemscommande) 
                     <div class="row panierList m-2 align-items-center" style="background-color:white;">
 
+<<<<<<< Updated upstream
                         <div class="col-md-3">
                                 <p style="font-size: 1.3vw;">{{$itemscommande->produit->nom}}</p>
                         </div>
@@ -55,6 +56,39 @@
                 @endif
                 <hr>
             </div>
+=======
+        <div class="row" style="background-color: lightgray;">
+            <h3 class="m-2" style="font-size: 2vw;">Mon panier</h3>
+            <hr>
+            @if (count($itemscommandes)) 
+                @foreach($itemscommandes as $itemscommande) 
+                <div class="row panierList m-2 align-items-center" style="background-color:white;">
+                    <div class="col-md-4">
+                        <p style="font-size: 1.3vw;">{{$itemscommande->produit}}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <span style="font-size: 1.3vw;">{{$itemscommande->couleur}}</span>
+                        <span style="font-size: 1.3vw;"> / {{$itemscommande->taille}}</span>
+                    </div>
+                    <div class="col-md-2">
+                        <p style="font-size: 1.3vw; float:right;">x {{$itemscommande->quantite}}</p>
+                    </div>
+                    <div class="col-md-2">                        
+                        <form class="mx-4" method="POST" action="{{ route('itemscommandes.destroy', [$itemscommande->id]) }}">
+                            @csrf
+                            @method('DELETE')
+                            <div class="row">
+                                <button type="submit" class="btn btn-danger">Supprimer</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                @endforeach
+            @else
+            <p>Vous n'avez aucun items de commandé.</p>
+            @endif
+            <hr>
+>>>>>>> Stashed changes
         </div>
     </div>
 
