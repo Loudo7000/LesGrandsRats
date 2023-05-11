@@ -209,6 +209,18 @@ class ProduitsController extends Controller
             }
     }
 
+    public function destroyProduit($nom)
+    {
+        try{
+            $produit = Produit::where('nom', '=', $nom)->delete();
+            return redirect()->route('produits.edit' ,[$produit->nom]);
+            }
+            catch(\Throwable $e){
+                Log::debug($e);
+                return redirect()->route('produits.index')->withErrors(['La suppression n\'a pas fonctionné']); 
+            }
+    }
+
     public function detachCampagneProduit($nom, $idC)
     {
         try {

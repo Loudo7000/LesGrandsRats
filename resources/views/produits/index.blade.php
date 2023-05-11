@@ -36,7 +36,23 @@
             @foreach($produitDists as $produitDist)
                 <div class="col-lg-2 borB text-center">
                     <h3>{{$produitDist->nom}}</h3>
-                        <a class="btn btn-danger mb-3" href="{{ route('produits.edit', [$produitDist->nom]) }}">Modifer</a>
+                    <div class="row text-center">
+                        <div class="col-lg-3 col-md-3 offset-xl-2 offset-md-3">
+                            <a class="btn btn-danger mb-3" href="{{ route('produits.edit', [$produitDist->nom]) }}">Modifer</a>
+
+                        </div>
+                        <div class="col-lg-5 col-md-3">
+                            <form class="mx-4" method="POST" action="{{ route('produits.destroyProduit', [$produitDist->nom]) }}">
+                                @csrf
+                                @method('DELETE')
+                                <div class="row">
+                                    
+                                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
                 </div>
                 <div class="col-lg-10 borB borL py-2">
                     <div class="container-fluid">
