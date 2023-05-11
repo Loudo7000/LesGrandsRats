@@ -29,6 +29,7 @@ class CampagnesController extends Controller
     public function index()
     {
 
+
         $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
         $campagneEncours = Campagne::where('etat', '!=', 'Privé')->where('etat', '!=', 'Terminées')->first();
         // ->addDays(30)
@@ -43,8 +44,13 @@ class CampagnesController extends Controller
 
             }
         }
+        else
+        {
+            $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
+            Session::put('publicCamp', $campagnePublier->etat);
+        }
         
-        $campagnes = Campagne::all();
+        $campagnes = Campagne::orderBy('id', 'DESC')->limit(10)->get();
 
         return View('campagnes.index', compact('campagnes','campagneEncours','date'));
 

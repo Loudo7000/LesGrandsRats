@@ -78,8 +78,11 @@
                         
                         <!-- Sondage -->
                         @if ($campagne->etat == "Périodes de sondage")
+                        <div class="col-md-4 col-lg-3  offset-lg-3 align-self-center text-end">
+                                <h2 class=""> Fin : {{ $campagne->dateFinSondage}}</h2>
+                            </div>
 
-                            <div class="col-md-6 col-lg-2 offset-md-2 offset-lg-6 align-self-center text-end">
+                            <div class="col-md-4 col-lg-2 align-self-center text-end">
                                 <h2 class="">{{ $campagne->etat}}</h2>
                             </div>
                         @endif        
