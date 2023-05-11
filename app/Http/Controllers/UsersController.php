@@ -83,7 +83,7 @@ class UsersController extends Controller
 
                 }
                 if($user->droit == 'client')
-                return redirect()->route('itemscommandes.userCampagne')->with('message', "Connexion réussie");
+                return redirect()->route('itemscommandes.userCampagne');
                 
             }
             else{

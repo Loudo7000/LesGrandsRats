@@ -130,7 +130,7 @@ class ItemsCommandesController extends Controller
             $commande->campagne_id = $idCampagne->id;
             $commande->user_id = Session::get('id');
             $commande->save();
-            return redirect()->route('users.profil');
+            return redirect()->route('itemscommandes.userCampagne');
         }
             
         catch (\Throwable $e) {

@@ -33,7 +33,7 @@ class CampagnesController extends Controller
         $campagnePublier = Campagne::where('etat', '=', 'Périodes de sondage')->first();
         $campagneEncours = Campagne::where('etat', '!=', 'Privé')->where('etat', '!=', 'Terminées')->first();
         // ->addDays(30)
-        $date = Carbon::now()->addDays(30);
+        $date = Carbon::now();
 
         if(isset($campagnePublier))
         {
