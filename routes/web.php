@@ -116,6 +116,9 @@ use Illuminate\Support\Facades\Auth;
         Route::get('/detachProduits/{nom}/{idC}', 
         [produitsController::class, 'detachCampagneProduit'])->name('produits.detachCampagneProduit')->middleware('auth', 'admin');
 
+        Route::get('/produits/{idC}/{idP}/detachCampagneProduitCouleur/', 
+        [produitsController::class, 'detachCampagneProduitCouleur'])->name('produits.detachCampagneProduitCouleur')->middleware('auth');
+
 // ItemsCommandes
 
                 //afficher campagne en cours pour users
@@ -154,9 +157,11 @@ use Illuminate\Support\Facades\Auth;
         [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth', 'admin');
         
                 //ajouter
+
         Route::get('/campagnes/creation',
         [CampagnesController::class, 'create'])->name('campagnes.create')->middleware('auth', 'admin');
         
+
         Route::post('/campagnes', 
         [CampagnesController::class, 'store'])->name('campagnes.store')->middleware('auth', 'admin');
         

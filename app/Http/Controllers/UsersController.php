@@ -38,9 +38,11 @@ class UsersController extends Controller
 
     public function profil()
     {
-        $itemscommandes = Itemscommande::where('user_id', Session::get('id'))->get();
-        $users = User::where('id','=', session('id'))->get();
-        return View('users.profil', compact('itemscommandes','users'));
+        $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
+
+        $itemscommandes = Itemscommande::where('user_id', Session::get('id'))->where('campagne_id', '=', $campagnePublier->id)->get();
+        $user = User::findOrFail(session('id'));
+        return View('users.profil', compact('itemscommandes','user'));
     }
 
     public function login(Request $request)

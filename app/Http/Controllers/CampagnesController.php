@@ -58,7 +58,7 @@ class CampagnesController extends Controller
      */
     public function create()
     {
-        return View('campagnes.create');    
+         
     }
 
     /**
@@ -182,6 +182,9 @@ class CampagnesController extends Controller
             $campagne = Campagne::findOrFail($id);
             $campagne->etat = "Terminées";
             Session::put('publicCamp', $campagne->etat);
+
+            $produit = Produit::all();
+            $campagne->produits()->detach($produit);
             
             $campagne->save();
             return redirect()->route('campagnes.index')->with('message', "La campagne " . $campagne->nom . " est terminée");

@@ -25,18 +25,18 @@
             <div class="col-lg-3 col-md-6 offset-lg-2">
                     <input class="my-3 form-control" placeholder="Nom du Produit" type="text" name="nom" value="{{ old('nom', $produitDist->nom) }}">
             </div>
-            <div class="col-lg-1">
+            <div class="col-lg-2 col-md-4 align-self-center">
                 <div class="form-check form-check-inline">
                     @if($produitDist->tailleDispo)
-                        <input class="form-check-input  align-self-center mt-4" type="checkbox" name="tailleDispo" id="inlineCheckbox1" value=0 >
-                        <label class="form-check-label" for="inlineCheckbox1">Enlever les tailles ?</label>
+                        <input class="form-check-input  align-self-center mt-2" type="checkbox" name="tailleDispo" id="inlineCheckbox1" value=0 >
+                        <label class="form-check-label" for="inlineCheckbox1">Enlever tailles ?</label>
                     @else
-                        <input class="form-check-input  align-self-center mt-4" type="checkbox" name="tailleDispo" id="inlineCheckbox1" value=1 >
-                        <label class="form-check-label" for="inlineCheckbox1">Ajouter les tailles ?</label>
+                        <input class="form-check-input  align-self-center mt-2" type="checkbox" name="tailleDispo" id="inlineCheckbox1" value=1 >
+                        <label class="form-check-label" for="inlineCheckbox1">Ajouter tailles ?</label>
                     @endif
                 </div>
             </div>
-            <div class="col-lg-1">
+            <div class="col-lg-1 col-md-2">
                 <button type="submit" class="btn btn-danger mt-3 ">Modifier</button>
             </div>
         </div>
@@ -44,7 +44,7 @@
 
     <div class="row borT">
         @foreach($couleurs as $couleur)
-            <div class="col-lg-2 mt-4">
+            <div class="col-lg-2 col-md-6 mt-4">
                 
                 <div class="card px-1">
                     <div class="box" style="background-color:{{ $couleur->hex}};"></div>

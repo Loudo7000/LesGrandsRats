@@ -1,12 +1,12 @@
 
 @extends('layouts.appLogin')
 
-@section('titre', 'ChangementMDP')
+@section('titre', 'Changer Mot de passe')
     
 @section('contenu')    
     <div class="container-fluid h-100" style="background-color:lightblue">
         <div class="row h-100 ">
-            <div class="col-md-4 d-flex align-items-center offset-4" style="background-color:lightblue">
+            <div class="col-lg-4 col-md-8 offset-lg-4 offset-md-2 align-self-center " style="background-color:lightblue">
                 <div class="container-fluid" style="background-color:lightgray; box-shadow: 5px 5px;">
 
                     <form class="" method="POST" action="{{ route('users.mdpUpdate', [$user->id]) }}" enctype="multipart/form-data">

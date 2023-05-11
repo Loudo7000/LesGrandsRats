@@ -1,6 +1,6 @@
 @extends('layouts.app')
  
-@section('titre', 'Produits')
+@section('titre', 'Gestion Admin')
  
 @section('contenu')
     
@@ -13,15 +13,15 @@
       @if (count($users))
         @foreach($users as $user)
 
-        <div class="col-xl-3 mt-4">
+        <div class="col-lg-3 col-md-6 mt-4">
                 
-                <div class="card px-1">
+                <div class="card px-1 h-100">
                     <div class='mt-5'>
                       <img classe="img-fluid mt-5" width="60%" src="{{asset('img/profile-logo-6.jpg')}}" alt="Image profil">
                     </div>
                     <div class="card-body">
-                        <h3 class="text-center">{{$user->nom}}</h3>
-                        <h3 class="text-center">{{$user->email}}</h3>
+                        <h2 class="text-center">{{$user->nom}}</h2>
+                        <h2 class="text-center">{{$user->email}}</h2>
                     </div>
 
                     <form class="mx-4" method="POST" action="{{route('users.destroy', [$user->id]) }}">
