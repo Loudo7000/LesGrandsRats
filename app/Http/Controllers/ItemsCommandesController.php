@@ -113,7 +113,7 @@ class ItemsCommandesController extends Controller
             $quantite = DB::table('itemscommandes')->where('user_id','=', Session::get('id'))->where('produit','=', $nom)->sum('quantite');
             if($request->quantite + $quantite > $idCampagne->nbmax)
             {
-                return redirect()->route('itemscommandes.userCampagne')->with('message','Vous avez sélectionner la quantité maximal de cette item');
+                return redirect()->route('itemscommandes.userCampagne')->with('message','Vous ne pouvez commander plus que le maximum de cette item');
             }
             
             if($request->quantite > $idCampagne->nbmax || $request->quantite <= 0)
