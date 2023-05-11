@@ -4,6 +4,13 @@
  
 @section('contenu')
 
+@if (\Session::has('message'))
+    <div class="alert alert-danger" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <p>{!! \Session::get('message') !!}</p>
+    </div>
+@endif
+
     <div class="container-fluid">
         <div class="row">
             <h1 class="text-center">{{$campagneEnCours->nom}}</h1>
@@ -30,6 +37,7 @@
                                         <option value="L">Large</option>
                                         <option value="lg">X-Large</option>
                                     </select>
+
                                 </div>
                                 <div class="col-md-6">
                                     <input type="number"  name="quantite" value="0" min="1" max="{{$campagneEnCours->nbmax}}">
@@ -58,4 +66,14 @@
             </div>
         @endforeach
     </div>
+
+@error('name')
+<span class="text-danger">{{ $message }}</span>
+@enderror
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+<script src="{{asset('js/jsvalidation.js')}}"></script>
+
+{!! JsValidator::formRequest('App\Http\Requests\ItemsCommandeRequest')!!}
 @endsection

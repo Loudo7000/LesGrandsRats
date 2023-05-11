@@ -28,15 +28,12 @@
                             <a href="#menu-toggle"  id="menu-toggle" style="margin-top:20px;float:right;" > <i class="fa fa-bars " style="font-size:20px !Important;" aria-hidden="true" aria-hidden="true"></i> 
                     </li>
                     <li>
-                      <a class="dis" href="http://127.0.0.1:8000/profil"><span style="margin-left:10px;">Profil</span></a>
-                    </li>
-                    @if(Session::get('user')->droit == 'su')
-                      <hr>
-                      <li>
+                        @if(Session::get('user')->droit == 'su')
                           <a class="dis" href="{{ route('users.index') }}"><span style="margin-left:10px;">Admin</span></a>
-                      </li>
-                    @endif
-
+                        @else
+                          <a class="dis" href="http://127.0.0.1:8000/profil"><span style="margin-left:10px;">Profil</span></a>
+                        @endif
+                    </li>
                     @if(Session::get('publicCamp')== "Périodes de sondage")
                         <hr>
                         <li>
@@ -71,9 +68,6 @@
                         @csrf
                         <input class="pe-5" type="submit" value="Se Déconnecter">
                       </form>
-                    </li>
-                    <li>
-                    {{Session::get('publicCamp')}}
                     </li>
 
                 </ul>
