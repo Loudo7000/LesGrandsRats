@@ -78,21 +78,6 @@
             <!-- /#sidebar-wrapper -->
             <!-- Page Content -->
             <div id="page-content-wrapper" class="g-0 h-100">
-            @if(isset($errors) && $errors->any())
-                <div class="alert alert-danger" role="alert">
-                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                  @foreach($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                  @endforeach
-                </div>
-              @endif
-
-              @if (\Session::has('message'))
-                <div class="alert alert-success" role="alert">
-                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                  <p>{!! \Session::get('message') !!}</p>
-              </div>
-            @endif
               @yield('contenu')
             </div>
             <!-- /#page-content-wrapper -->

@@ -8,10 +8,12 @@
         <div class="row m-5">
             <div class="col-md-6">
                 <div class="row align-items-center mb-5">
+                    @if(Session::get('user')->droit != 'su')
                     <div class="col-md-5 align-items-center">
                         <img classe="img-fluid" width="100%" src="{{asset('img/profile-logo-6.jpg')}}" alt="Image profil">
                         <i class="bi bi-pencil-square"></i>
                     </div>
+                    @endif
                     <div class="col-md-4 align-items-center">
                         @foreach($users as $user)
                         <h1 style="color:orange; font-size: 3vw;">{{$user->nom}}</h1>
@@ -20,12 +22,14 @@
                     </div>
                     <div class="col-md-3"></div>
                 </div>
+                @if(Session::get('user')->droit != 'su')
                 <div class="row">
                     <div class="col-md-6">
                         <a href=" {{ route('users.edit', [Session::get('user')->id]) }} " class="btn btn-dark mb-3">Modifier le profil</a>
                     </div>
                     <div class="col-md-6"></div>
                 </div>
+                @endif
             </div>
         </div>
 

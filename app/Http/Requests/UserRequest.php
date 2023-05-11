@@ -25,8 +25,8 @@ class UserRequest extends FormRequest
     {
         return [
             'nom' => 'required|regex:/^([^0-9]*)$/',
-            'email' => 'required|email',
-            'password' => 'required|confirmed'
+            'email' => 'required|email|unique:App\Models\User,email',
+            'password' => 'required|confirmed',
         ];
     }
 
@@ -37,6 +37,7 @@ class UserRequest extends FormRequest
         'nom.regex' => "Le nom ne peut contenir de chiffre",
         'email.required' => "Un email est requis",
         'email.email' => "Un email valique est requis",
+        'email.unique' => "Cette email est déjà utilisé",
         'password.required' => "Un mot de passe est requis",
         'password.confirmed' => "Les mots de passes ne correspond pas",
     ];

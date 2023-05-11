@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use App\Models\Couleur;
+use App\Http\Requests\CouleurRequest;
 
 
 class CouleursController extends Controller
@@ -38,7 +39,7 @@ class CouleursController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CouleurRequest $request)
     {
         try {
             $couleur = new Couleur($request->all());

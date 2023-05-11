@@ -13,6 +13,11 @@
                             <label for="emailInput" class="form-label" style="color:orange; font-weight: bold;"><h3>Veuillez entrer votre adresse email</h3></label>
                             <input type="email" class="form-control" name="email" placeholder="name@example.com">
                         </div>
+                        @if(isset($errors) && $errors->any())
+                            @foreach($errors->all() as $error)
+                                <p>{{ $error }}</p>
+                            @endforeach
+                        @endif
                         <hr>
                         <div class="mt-2">
                             <button type="submit" class="btn btn-dark mb-3">Confirmer</button>

@@ -43,7 +43,7 @@ use Illuminate\Support\Facades\Auth;
         [UsersController::class, 'mdpchange'])->name('users.mdpchange');
 
         Route::patch('/mdp/{id}/modification', 
-        [UsersController::class, 'mdpUpdate'])->name('users.mdpUpdate')->middleware('auth');
+        [UsersController::class, 'mdpUpdate'])->name('users.mdpUpdate');
 
                 //Page Profil
         Route::get('/profil', 

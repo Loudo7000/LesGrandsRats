@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Session;
 use App\Models\Produit;
 use App\Models\Couleur;
 use App\Models\Campagne;
+use App\Http\Requests\ProduitRequest;
 
 class ProduitsController extends Controller
 {
@@ -44,7 +45,7 @@ class ProduitsController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(ProduitRequest $request)
     {
         try {
                 $produit = new Produit($request->all());
@@ -149,7 +150,7 @@ class ProduitsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $nom)
+    public function update(ProduitRequest $request, $nom)
     {
         
         try {
