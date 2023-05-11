@@ -109,6 +109,21 @@ class ProduitsController extends Controller
 
     }
 
+    public function detachCampagneProduitCouleur($idC, $idP)
+    {
+        try{
+            $campagne = Campagne::findOrFail($idC);
+            $produit = Produit::findOrFail($idP);
+                    $campagne->produits()->detach($produit);
+        }
+        catch(\Throwable $e){
+            Log::debug($e);            
+            return redirect()->route('produits.editCampagneProduit',[$produit->nom, $campagne->id])->withErrors(['Relation invalide']); 
+        }
+        return redirect()->route('produits.editCampagneProduit',[$produit->nom, $campagne->id])->with('message',"Relation créé: " . $campagne->nom . " -> " . $produit->nom);
+
+    }
+
     /**
      * Display the specified resource.
      *

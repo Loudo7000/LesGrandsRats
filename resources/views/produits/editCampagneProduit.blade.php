@@ -16,7 +16,7 @@
     <div class="row borT">
         @foreach($produits as $produit)
             @if ($produitDist->nom == $produit->nom)  
-                <div class="col-xl-2 mt-4">
+                <div class="col-lg-2 col-md-6 mt-4">
                     <div class="card px-1">
                         <div class="box" style="background-color:{{ $produit->couleur->hex}};"></div>
                         <div class="card-body">
@@ -38,7 +38,7 @@
                         @endforeach
 
                         @if($contain)
-                            <a class="btn btn-danger" href="">Supprimer</a>
+                            <a class="btn btn-danger"href="{{ route('produits.detachCampagneProduitCouleur', [$campagne->id , $produit->id]) }}">Supprimer</a>
                         @else
                             <a class="btn btn-primary" href="{{ route('produits.storeCampagneProduit', [$campagne->id , $produit->id]) }}">Ajouter</a>
                         @endif

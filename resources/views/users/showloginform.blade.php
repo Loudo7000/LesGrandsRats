@@ -12,7 +12,7 @@
 
     <div class="container-fluid h-100" style="background-color:lightblue">
         <div class="row h-100  d-flex align-items-center">
-            <div class=" col-md-6 col-xl-4 offset-md-3 offset-xl-4" style="background-color:lightblue">
+            <div class=" col-md-8 col-lg-4 offset-md-2 offset-lg-4" style="background-color:lightblue">
                 <form method="POST" action="{{ route('users.login') }}">​
                 @csrf
                 @if(isset($errors) && $errors->any())
