@@ -48,15 +48,6 @@ use Illuminate\Support\Facades\Auth;
                 //Page Profil
         Route::get('/profil', 
         [UsersController::class, 'profil'])->name('users.profil')->middleware('auth');
-
-        Route::get('/profil/{id}/modifier', 
-        [UsersController::class, 'edit'])->name('users.edit')->middleware('auth');
-        
-        Route::patch('/profil/{id}/modifier', 
-        [UsersController::class, 'update'])->name('users.update')->middleware('auth');
-
-        Route::delete('/profil/{id}/suppression', 
-        [UsersController::class, 'destroy'])->name('users.destroy')->middleware('auth');
         
                 //Déconnexion
         Route::post('/logout',
@@ -64,10 +55,7 @@ use Illuminate\Support\Facades\Auth;
         
                 //afficher
         Route::get('/users/index',
-        [UsersController::class, 'index'])->name('users.index')->middleware('auth');
-
-        Route::get('/users/admin',
-        [UsersController::class, 'admin'])->name('users.admin')->middleware('auth');
+        [UsersController::class, 'index'])->name('users.index')->middleware('auth', 'su');
         
                 //ajouter
         Route::get('/users/creation',
@@ -85,7 +73,7 @@ use Illuminate\Support\Facades\Auth;
         
                 //suprimer
         Route::delete('/users/{id}', 
-        [UsersController::class, 'destroy'])->name('users.destroy')->middleware('auth');
+        [UsersController::class, 'destroy'])->name('users.destroy')->middleware('auth', 'su');
 
         
 
@@ -93,50 +81,50 @@ use Illuminate\Support\Facades\Auth;
 
                 //afficher
         Route::get('/produits/index',
-        [produitsController::class, 'index'])->name('produits.index')->middleware('auth');
+        [produitsController::class, 'index'])->name('produits.index')->middleware('auth', 'admin');
         
                 //ajouter
         Route::get('/produits/creation',
-        [produitsController::class, 'create'])->name('produits.create')->middleware('auth');
+        [produitsController::class, 'create'])->name('produits.create')->middleware('auth', 'admin');
         
         Route::post('/produits', 
-        [produitsController::class, 'store'])->name('produits.store')->middleware('auth');
+        [produitsController::class, 'store'])->name('produits.store')->middleware('auth', 'admin');
         
                 //modifier
         Route::get('/produits/{nom}/modifier/', 
-        [produitsController::class, 'edit'])->name('produits.edit')->middleware('auth');
+        [produitsController::class, 'edit'])->name('produits.edit')->middleware('auth', 'admin');
 
         Route::patch('/produits/{nom}/modifier/', 
-        [produitsController::class, 'update'])->name('produits.update')->middleware('auth');
+        [produitsController::class, 'update'])->name('produits.update')->middleware('auth', 'admin');
 
                 //Ajout Campagnes_produit
         Route::get('/produits/{nom}/{id}/editer/', 
-        [produitsController::class, 'editCampagneProduit'])->name('produits.editCampagneProduit')->middleware('auth');
+        [produitsController::class, 'editCampagneProduit'])->name('produits.editCampagneProduit')->middleware('auth', 'admin');
 
         Route::get('/produits/{idC}/{idP}/storeCampagneProduit/', 
-        [produitsController::class, 'storeCampagneProduit'])->name('produits.storeCampagneProduit')->middleware('auth');
+        [produitsController::class, 'storeCampagneProduit'])->name('produits.storeCampagneProduit')->middleware('auth', 'admin');
 
                 //Ajout Couleur_produit
         Route::get('/produits/{produit}/{id}/storeCouleurProduit/', 
-        [produitsController::class, 'storeCouleurProduit'])->name('produits.storeCouleurProduit')->middleware('auth');
+        [produitsController::class, 'storeCouleurProduit'])->name('produits.storeCouleurProduit')->middleware('auth', 'admin');
         
                 //suprimer
         Route::delete('/produits/{nom}/{id}/', 
-        [produitsController::class, 'destroy'])->name('produits.destroy')->middleware('auth');
+        [produitsController::class, 'destroy'])->name('produits.destroy')->middleware('auth', 'admin');
 
         
         Route::get('/detachProduits/{nom}/{idC}', 
-        [produitsController::class, 'detachCampagneProduit'])->name('produits.detachCampagneProduit')->middleware('auth');
+        [produitsController::class, 'detachCampagneProduit'])->name('produits.detachCampagneProduit')->middleware('auth', 'admin');
 
 // ItemsCommandes
 
                 //afficher campagne en cours pour users
         Route::get('/campagnes/enCours',
-        [ItemsCommandesController::class, 'campagneEnCours'])->name('itemscommandes.userCampagne');
+        [ItemsCommandesController::class, 'campagneEnCours'])->name('itemscommandes.userCampagne')->middleware('auth');
 
                 //commander
         Route::post('/campagnes/{nom}/enCours', 
-        [ItemsCommandesController::class, 'commande'])->name('itemscommandes.commande');
+        [ItemsCommandesController::class, 'commande'])->name('itemscommandes.commande')->middleware('auth');
 
                 //suprimer
         Route::delete('/Commandes/{id}/', 
@@ -144,86 +132,70 @@ use Illuminate\Support\Facades\Auth;
 
                 //afficher rapports
         Route::get('/rapport/usager',
-        [ItemsCommandesController::class, 'rapportUser'])->name('itemscommandes.rapportUser');
+        [ItemsCommandesController::class, 'rapportUser'])->name('itemscommandes.rapportUser')->middleware('auth', 'admin');
 
         Route::get('/rapport/usager/final/{id}/',
-        [ItemsCommandesController::class, 'rapportUserFin'])->name('itemscommandes.rapportUserFin');
+        [ItemsCommandesController::class, 'rapportUserFin'])->name('itemscommandes.rapportUserFin')->middleware('auth', 'admin');
 
         Route::get('/rapport/produit',
-        [ItemsCommandesController::class, 'rapportProduit'])->name('itemscommandes.rapportProduit');
+        [ItemsCommandesController::class, 'rapportProduit'])->name('itemscommandes.rapportProduit')->middleware('auth', 'admin');
 
         Route::get('/rapport/produit/final{id}/',
-        [ItemsCommandesController::class, 'rapportProduitFin'])->name('itemscommandes.rapportProduitFin');
+        [ItemsCommandesController::class, 'rapportProduitFin'])->name('itemscommandes.rapportProduitFin')->middleware('auth', 'admin');
 
                 //Payé
         Route::patch('/Commandes/{id}/', 
-        [ItemsCommandesController::class, 'update'])->name('itemscommandes.update')->middleware('auth');
+        [ItemsCommandesController::class, 'update'])->name('itemscommandes.update')->middleware('auth', 'admin');
 
 //campagnes
 
                 //afficher
         Route::get('/campagnes/index',
-        [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth');
-        
-                //zoom
-        Route::get('/campagnes/{film}', 
-        [CampagnesController::class, 'show'])->name('campagnes.show');
+        [CampagnesController::class, 'index'])->name('campagnes.index')->middleware('auth', 'admin');
         
                 //ajouter
         Route::get('/campagnes/creation',
-        [CampagnesController::class, 'create'])->name('campagnes.create')->middleware('auth');
+        [CampagnesController::class, 'create'])->name('campagnes.create')->middleware('auth', 'admin');
         
         Route::post('/campagnes', 
-        [CampagnesController::class, 'store'])->name('campagnes.store')->middleware('auth');
+        [CampagnesController::class, 'store'])->name('campagnes.store')->middleware('auth', 'admin');
         
                 //modifier
         Route::get('/campagnes/{id}/modifier/', 
-        [CampagnesController::class, 'edit'])->name('campagnes.edit')->middleware('auth');
+        [CampagnesController::class, 'edit'])->name('campagnes.edit')->middleware('auth', 'admin');
         
         Route::patch('/campagnes/{id}/modifier/', 
-        [CampagnesController::class, 'update'])->name('campagnes.update')->middleware('auth');
+        [CampagnesController::class, 'update'])->name('campagnes.update')->middleware('auth', 'admin');
 
         Route::patch('/campagnes/{id}/publication/', 
-        [CampagnesController::class, 'publication'])->name('campagnes.publication')->middleware('auth');
+        [CampagnesController::class, 'publication'])->name('campagnes.publication')->middleware('auth', 'admin');
         
         Route::patch('/campagnes/{id}/termineeCampagne/', 
-        [CampagnesController::class, 'termineeCampagne'])->name('campagnes.termineeCampagne')->middleware('auth');
+        [CampagnesController::class, 'termineeCampagne'])->name('campagnes.termineeCampagne')->middleware('auth', 'admin');
 
         Route::patch('/campagnes/{id}/ramassage/', 
-        [CampagnesController::class, 'ramassage'])->name('campagnes.ramassage')->middleware('auth');
+        [CampagnesController::class, 'ramassage'])->name('campagnes.ramassage')->middleware('auth', 'admin');
         
                 //suprimer
         Route::delete('/campagnes/{id}', 
-        [CampagnesController::class, 'destroy'])->name('campagnes.destroy')->middleware('auth');
+        [CampagnesController::class, 'destroy'])->name('campagnes.destroy')->middleware('auth', 'admin');
 
 //couleurs
 
         //afficher
         Route::get('/couleurs/index',
-        [couleursController::class, 'index'])->name('couleurs.index')->middleware('auth');
+        [couleursController::class, 'index'])->name('couleurs.index')->middleware('auth', 'admin');
         
                 //ajouter
         Route::get('/couleurs/creation',
-        [couleursController::class, 'create'])->name('couleurs.create')->middleware('auth');
+        [couleursController::class, 'create'])->name('couleurs.create')->middleware('auth', 'admin');
         
         Route::post('/couleurs', 
-        [couleursController::class, 'store'])->name('couleurs.store')->middleware('auth');
+        [couleursController::class, 'store'])->name('couleurs.store')->middleware('auth', 'admin');
         
                 //suprimer
         Route::delete('/couleurs/{id}', 
-        [couleursController::class, 'destroy'])->name('couleurs.destroy')->middleware('auth');
-        
-                //ajouter
-        Route::get('/couleurs/creation',
-        [couleursController::class, 'create'])->name('couleurs.create')->middleware('auth');
-
-        Route::post('/couleurs', 
-        [couleursController::class, 'store'])->name('couleurs.store')->middleware('auth');
-        
-        
-                //suprimer
-        Route::delete('/couleurs/{id}', 
-        [couleursController::class, 'destroy'])->name('couleurs.destroy')->middleware('auth');
+        [couleursController::class, 'destroy'])->name('couleurs.destroy')->middleware('auth', 'admin');
 
 
                 

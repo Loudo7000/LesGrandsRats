@@ -16,7 +16,7 @@ class AdminAccess
      */
     public function handle(Request $request, Closure $next)
     {
-        if($request->user()->droit != 'admin')
+        if($request->user()->droit == 'client')
         {
             return redirect()->route('users.profil');
         }

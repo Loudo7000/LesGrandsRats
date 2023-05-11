@@ -31,11 +31,6 @@ class UsersController extends Controller
         return View('users.index', compact('users'));
     }
 
-    public function admin()
-    {
-        return View('users.admin');
-    }
-
     public function showLoginForm()
     {
         return View('users.showloginform');
@@ -114,6 +109,10 @@ class UsersController extends Controller
     public function mdpchange(Request $request)
     {
         $user = User::where('email', $request->email)->first();
+        if($user->droit == 'admin')
+        {
+            return redirect()->route('login')->withErrors(['Accès refuser']);
+        }
         if(isset($user)){
         return View('users.editMDP', compact('user'));
         }
@@ -202,7 +201,15 @@ class UsersController extends Controller
     public function edit($id)
     {
         $user = User::findOrFail($id);
-        return View('users.edit', compact('user'));
+        if(Session::get('user')->id == $user->id)
+        {
+            return View('users.edit', compact('user'));
+        }
+        else
+        {
+            return redirect()->route('users.profil');
+        }
+        
     }
 
     /**

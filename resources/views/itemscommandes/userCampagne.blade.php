@@ -4,12 +4,19 @@
  
 @section('contenu')
 
+@if (\Session::has('message'))
+    <div class="alert alert-danger" role="alert">
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <p>{!! \Session::get('message') !!}</p>
+    </div>
+@endif
+
     <div class="container-fluid">
         <div class="row">
             <h1 class="text-center">{{$campagneEnCours->nom}}</h1>
         </div>
     </div>
-
+    
 
 
     <div class="row">
@@ -35,8 +42,13 @@
                                         </select>
                                     </div>
                                     <div class="col-md-6">
-                                        <input type="number"  name="quantite" value="0" min="1" max="{{$campagneEnCours->nbmax}}">
-                                        <span>Nombre</span>
+                                        <input type="number" name="quantite" value="0" min="1" max="{{$campagneEnCours->nbmax}}">
+                                        <span>Quantité</span>
+                                        @if(isset($errors) && $errors->any())
+                                            @foreach($errors->all() as $error)
+                                                <p>Minimum 1 et maximum {{$campagneEnCours->nbmax}}</p>
+                                            @endforeach
+                                        @endif
                                     </div>
                                 </div>
                                 <div class="row mb-3">
@@ -64,4 +76,14 @@
             @endforeach
         @endif
     </div>
+
+@error('name')
+<span class="text-danger">{{ $message }}</span>
+@enderror
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+<script src="{{asset('js/jsvalidation.js')}}"></script>
+
+{!! JsValidator::formRequest('App\Http\Requests\ItemsCommandeRequest')!!}
 @endsection

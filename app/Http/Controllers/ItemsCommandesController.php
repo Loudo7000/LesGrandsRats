@@ -6,10 +6,12 @@ use Illuminate\Http\Request;
 use App\Models\Campagne;
 use App\Models\Produit;
 use App\Models\Itemscommande;
+use App\Http\Requests\ItemsCommandeRequest;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+use DB;
 
 class ItemsCommandesController extends Controller
 {
@@ -104,22 +106,34 @@ class ItemsCommandesController extends Controller
     }
 
 
-    public function commande(Request $request, $nom)
+    public function commande(ItemsCommandeRequest $request, $nom)
     {
         try {
             $idCampagne = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+            $quantite = DB::table('itemscommandes')->where('user_id','=', Session::get('id'))->where('produit','=', $nom)->sum('quantite');
+            if($request->quantite + $quantite > $idCampagne->nbmax)
+            {
+                return redirect()->route('itemscommandes.userCampagne')->with('message','Vous avez sélectionner la quantité maximal de cette item');
+            }
+            
+            if($request->quantite > $idCampagne->nbmax || $request->quantite <= 0)
+            {
+                return redirect()->route('itemscommandes.userCampagne')->withErrors(['la Modification n\'a pas fonctionné']);
+            }
             $commande = new Itemscommande($request->all());
             $commande->produit = $nom;
             $commande->campagne_id = $idCampagne->id;
             $commande->user_id = Session::get('id');
             $commande->save();
+            return redirect()->route('users.profil');
         }
             
         catch (\Throwable $e) {
             //Gérer l'erreur
             Log::debug($e);
+            return redirect()->route('itemscommandes.userCampagne');
         }
-        return redirect()->route('users.profil'); 
+         
     }
 
     /**
