@@ -80,6 +80,11 @@ class UsersController extends Controller
                 return redirect()->route('itemscommandes.userCampagne')->with('message', "Connexion réussie");
                 
             }
+            else{
+                $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
+                Session::put('publicCamp', $campagnePublier->etat);
+
+            }
 
             return redirect()->route('users.profil')->with('message', "Connexion réussie");
          }

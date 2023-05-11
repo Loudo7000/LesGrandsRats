@@ -51,12 +51,12 @@ class ItemsCommandesController extends Controller
     {
         $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
 
-        if(Session::get('publicCamp') == "Paiement")
+        if($campagnePublier->etat == "Paiement")
         {
             $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
             $commandeUsers = Itemscommande::select('user_id')->distinct()->where('campagne_id', '=', $campagnePublier->id)->get();
         }
-        else if(Session::get('publicCamp') == "Ramassage")
+        else if($campagnePublier->etat == "Ramassage")
         {
             $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
             $commandeUsers = Itemscommande::select('user_id')->distinct()->where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
@@ -78,20 +78,29 @@ class ItemsCommandesController extends Controller
     {
         $campagnePublier = Campagne::where('etat', '!=', 'Privé')->orderBy('dateDebutSondage','DESC')->first();
 
-        if(Session::get('publicCamp') == "Paiement")
+        if($campagnePublier->etat == "Paiement")
         {
-            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->get();
+            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->orderBy('couleur')->orderBy('taille')->get();
             $commandeProduits = Itemscommande::select('produit')->distinct()->where('campagne_id', '=', $campagnePublier->id)->get();
         }
-        else if(Session::get('publicCamp') == "Ramassage")
+        else if($campagnePublier->etat == "Ramassage")
         {
-            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
+            $itemscommandes = Itemscommande::where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->orderBy('couleur')->orderBy('taille')->get();
             $commandeProduits = Itemscommande::select('produit')->distinct()->where('campagne_id', '=', $campagnePublier->id)->where('etat', '!=', "Non payé")->get();
         }
         
 
         return View('itemscommandes.rapportProduit', compact('itemscommandes','commandeProduits'));
 
+    }
+
+    public function rapportProduitFin($id)
+    {
+        $campagne = Campagne::findOrFail($id);
+        $itemscommandes = Itemscommande::where('campagne_id', '=', $campagne->id)->where('etat', '=', "Ramassé")->orderBy('couleur')->orderBy('taille')->get();
+        $commandeProduits = Itemscommande::select('produit')->distinct()->where('campagne_id', '=', $campagne->id)->where('etat', '=', "Ramassé")->get();
+        
+        return View('itemscommandes.rapportProduitFin', compact('itemscommandes','commandeProduits'));
     }
 
 
@@ -153,7 +162,7 @@ class ItemsCommandesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update($id,)
+    public function update($id)
     {
         try {
 

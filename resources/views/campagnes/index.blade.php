@@ -32,36 +32,45 @@
 
                     @if ($campagne->etat != "Terminées")
 
-                        <div class="col-xl-4">
+                        <div class="col-md-4 col-lg-4">
                             <h2>{{ $campagne->nom}}</h2>
                         </div>
 
                         <!-- Privé -->
                         @if ($campagne->etat == "Privé")
-                            @if(is_null($campagneEncours))
-                                <div class="col-xl-1 offset-xl-4 align-self-center  text-center">
-                                    <form method="POST" action="{{route('campagnes.publication', [$campagne->id]) }}">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="btn btn-success">Publier</button>
-                                    </form>
-                                </div>
+                        <div class="col-md-6 col-lg-6 align-self-center">
+                            <div class="row text-end">
+                                @if(is_null($campagneEncours))
+                                        <div class="col-md-4 col-lg-2 offset-lg-6 align-self-center  text-end">
+                                            <form method="POST" action="{{route('campagnes.publication', [$campagne->id]) }}">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="btn btn-success">Publier</button>
+                                            </form>
+                                        </div>
 
-                                <div class="col-xl-1 align-self-center  text-center">
-                            @else
-                                <div class="col-xl-1 offset-xl-5 align-self-center  text-center">
-                            @endif
+                                        <div class="col-md-4 col-lg-2 align-self-center  text-end">
+                                    @else
+                                        <div class="col-md-4 col-lg-2  offset-md-1 offset-lg-8 align-self-center  text-end">
+                                    @endif
+                                        <a class="btn btn-primary" href="{{ route('campagnes.edit', [$campagne->id]) }}">Modifier</a>
 
-                                <form class="" method="POST" action="{{ route('campagnes.destroy', [$campagne->id]) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                        
-                                    <button type="submit" class="btn btn-danger">Supprimer</button>
-                                </form>
+                                    </div>
+
+                                    <div class="col-md-4 col-lg-2 align-self-center  text-end">
+                                        <form class="" method="POST" action="{{ route('campagnes.destroy', [$campagne->id]) }}">
+                                            @csrf
+                                            @method('DELETE')
+                                                
+                                            <button type="submit" class="btn btn-danger">Supprimer</button>
+                                        </form>
+                                    </div>
                             </div>
+                        </div>
 
-                            <div class="col-xl-2 align-self-center text-end">
-                                <h1 class="">{{ $campagne->etat}}</h1>
+
+                            <div class="col-md-2 col-lg-2 align-self-center text-end">
+                                <h2 class="">{{ $campagne->etat}}</h2>
                             </div>
 
                         @endif    
@@ -70,8 +79,8 @@
                         <!-- Sondage -->
                         @if ($campagne->etat == "Périodes de sondage")
 
-                            <div class="col-xl-3 offset-xl-5 align-self-center text-end">
-                                <h1 class="">{{ $campagne->etat}}</h1>
+                            <div class="col-md-6 col-lg-2 offset-md-2 offset-lg-6 align-self-center text-end">
+                                <h2 class="">{{ $campagne->etat}}</h2>
                             </div>
                         @endif        
                         <!-- Sondage -->
@@ -79,54 +88,52 @@
                         <!-- Paiement -->
                         @if ($campagne->etat == "Paiement")
                         
-                            <div class="col-xl-2 offset-xl-3 align-self-center">
-                                <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport d'usager</a>
-                                
-                            </div>
-                            <div class="col-xl-1 align-self-center text-center">
-                                <form method="POST" action="{{route('campagnes.ramassage', [$campagne->id]) }}">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="btn btn-secondary">Ramassage</button>
-                                </form>
-                                
+                            <div class="col-md-6  col-lg-6 align-self-center">
+                                <div class="row text-end">
+                                    <div class="col-md-6 col-lg-2 offset-lg-8 align-self-center text-end">
+                                        <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport usager</a>
+                                    </div>
+                                    <div class="col-md-6 col-lg-2 align-self-center text-end">
+                                        <form method="POST" action="{{route('campagnes.ramassage', [$campagne->id]) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-info">Ramassage</button>
+                                        </form>
+                                        
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="col-xl-2 align-self-center text-end">
-                                <h1 class="">{{ $campagne->etat}}</h1>
+                            <div class="col-md-2 col-lg-2 align-self-center text-end">
+                                <h2 class="">{{ $campagne->etat}}</h2>
                             </div>
                         @endif        
                         <!-- Paiement -->
 
                         <!-- Ramassage -->
                         @if ($campagne->etat == "Ramassage")
-                        
-                            <div class="col-xl-2 offset-xl-3 align-self-center">
-                                <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport d'usager</a>
-                                
-                            </div>
-                            <div class="col-xl-1 align-self-center text-center">
-                                <form method="POST" action="{{route('campagnes.termineeCampagne', [$campagne->id]) }}">
-                                    @csrf
-                                    @method('PATCH')
-                                    <button type="submit" class="btn btn-secondary">Terminées</button>
-                                </form>
-                                
+                            <div class="col-md-6 col-lg-6 align-self-center">
+                                <div class="row text-end">
+                                    <div class="col-md-6 col-lg-2 offset-xl-8 align-self-center">
+                                        <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUser') }}">Rapport usager</a>
+                                        
+                                    </div>
+                                    <div class="col-md-6 col-lg-2 align-self-center text-end">
+                                        <form method="POST" action="{{route('campagnes.termineeCampagne', [$campagne->id]) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-info">Terminées</button>
+                                        </form>
+                                        
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="col-xl-2 align-self-center text-end">
-                                <h1 class="">{{ $campagne->etat}}</h1>
+                            <div class="col-md-2 col-lg-2 align-self-center text-end">
+                                <h2 class="">{{ $campagne->etat}}</h2>
                             </div>
                         @endif        
                         <!-- Ramassage -->
-
-
-
-
-
-
-
-
     
                     @endif
                 </div>
@@ -141,24 +148,29 @@
 
         <!-- Terminées -->
         <div class="row bor d-flex aligns-items-center">
-            <div class="container-fuild">
+            <div class="container-fluid g-0 p-0">
                 @if (count($campagnes))
                     @foreach($campagnes->sortKeysDesc() as $campagne)
                         @if ($campagne->etat == "Terminées")
                             <div class="row list py-4 m-3">
-                                <div class="col-xl-6 ">
-                                    <h4 class="ms-5">{{ $campagne->nom}}</h4>
+                                <div class="col-md-4 col-lg-4">
+                                    <h4 class="">{{ $campagne->nom}}</h4>
                                 </div>
                                 
-                                <div class="col-xl-2 align-self-center">
-                                    <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUserFin',[$campagne->id]) }}">Rapport d'usager</a>
-                                    
+                                <div class="col-md-6 col-lg-6 align-self-center p-0">
+                                    <div class="row">
+                                        <div class="col-md-6 col-lg-2 offset-lg-8 col-lg-2">
+                                            <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportUserFin',[$campagne->id]) }}">Rapport usager</a>
+                                            
+                                        </div>
+                                        <div class="col-md-6 col-lg-2 col-lg-2">
+                                            <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportProduitFin',[$campagne->id]) }}">Rapport produit</a>
+                                            
+                                        </div>
+                                    </div>
+
                                 </div>
-                                <div class="col-xl-2 align-self-center">
-                                    <a class="btn btn-secondary" href="{{ route('itemscommandes.rapportProduit') }}">Rapport de produit</a>
-                                    
-                                </div>
-                                <div class="col-xl-2 text-end">
+                                <div class="col-md-2 col-lg-2 align-self-center text-end">
                                     <h4 class="me-5">{{ $campagne->etat}}</h4>
                                 </div>
                             </div>

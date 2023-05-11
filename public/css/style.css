@@ -6,6 +6,14 @@ body,html {
   background-size: cover;
 }
 
+h2{
+  font-size: 1.2vw;
+}
+
+h4{
+  font-size: 1vw;
+}
+
 body {
   overflow-x: hidden;
 }
@@ -196,60 +204,79 @@ input[type="submit"]:hover {
   background: none;
 }
 
-@media(min-width:768px) {
+@media(max-width:1200px) {
+
+  .sidebar-nav li {
+    text-indent: 20px;
+    line-height: 40px;
+    font-size: 2vw;
+  }
+
+  h2{
+    font-size: 2vw;
+  }
+
+  h4{
+    font-size: 1.6vw;
+  }
+}
+
+@media(min-width:700px) {
+
+
+  
   #wrapper {
-      padding-left: 200px;
+    padding-left: 200px;
   }
 
   #wrapper.toggled {
-      padding-left: 60px;
+    padding-left: 60px;
   }
 
   #sidebar-wrapper {
-      width: 200px;
+    width: 200px;
   }
 
   #wrapper.toggled #sidebar-wrapper {
-      width: 60px;
-      
-      
+    width: 60px;
   }
 
   #wrapper.toggled span {
     visibility:hidden;
     
-}
+  }
 
-#wrapper.toggled   i {
-float:right;
-} 
+  #wrapper.toggled   i {
+  float:right;
+  } 
 
-#wrapper.toggled   hr {
-  visibility: hidden !important;
-  opacity: 0;
-  transition: visibility 0.1s, opacity 0.5s linear;
-} 
+  #wrapper.toggled   hr {
+    visibility: hidden !important;
+    opacity: 0;
+    transition: visibility 0.1s, opacity 0.5s linear;
+  } 
 
   #wrapper.toggled   .dis {
     pointer-events: none;
-    } 
+  } 
 
   #wrapper.toggled input[type="submit"] {
     visibility: hidden !important;
     opacity: 0;
     transition: visibility 0.1s, opacity 0.5s linear;
-    }
+  }
 
   #page-content-wrapper {
-      position: relative;
-      margin-left: 0px;
+    position: relative;
+    margin-left: 0px;
   }
 
   #wrapper.toggled #page-content-wrapper {
-      position: relative;
-      margin-right: 0;
+    position: relative;
+    margin-right: 0;
   }
 }
+
 
 
 @media(max-width:414px) {

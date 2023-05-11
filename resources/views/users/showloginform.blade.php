@@ -12,7 +12,7 @@
 
     <div class="container-fluid h-100" style="background-color:lightblue">
         <div class="row h-100  d-flex align-items-center">
-            <div class=" col-md-4 offset-4" style="background-color:lightblue">
+            <div class=" col-md-6 col-xl-4 offset-md-3 offset-xl-4" style="background-color:lightblue">
                 <form method="POST" action="{{ route('users.login') }}">​
                 @csrf
                 @if(isset($errors) && $errors->any())
@@ -31,10 +31,12 @@
                             <label for="pswInput" class="form-label" style="color:orange; font-weight: bold;">Mot de passe</label>
                             <input type="password" name="password" class="form-control" id="pswInput">
                         </div>
-                        <a href="http://127.0.0.1:8000/users/creation" style="">Se créer un compte</a>
-                        <a href="http://127.0.0.1:8000/mdp/oublie" style="float: right;">J'ai oublié mon mot de passe</a>
-                        <br>
-                        <br>
+                        <div class="row text-end">
+                            <a href="http://127.0.0.1:8000/users/creation" style="">Se créer un compte</a>
+                        </div>
+                        <div class="row text-end">
+                            <a href="http://127.0.0.1:8000/mdp/oublie" style="float: right;">J'ai oublié mon mot de passe</a>
+                        </div>
                         <div class="mt-2">
                             <button type="submit" class="btn btn-dark btn-lg mb-3">Connecter</button>
                         </div>
