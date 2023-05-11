@@ -18,13 +18,13 @@
             @csrf
                 <div class="row my-3 ">
 
-                    <div class="col-xl-4 col-md-5 ps-3">
+                    <div class="col-lg-4 col-md-5 ps-3">
                             <input class=" form-control" placeholder="Nom de la couleur" type="text" name="nom" value="{{ old('nom_couleur') }}"> 
                     </div>
-                    <div class="col-xl-1 col-md-2">
+                    <div class="col-lg-1 col-md-2">
                         <input type="color" class="form-control form-control-color" name="hex" value="{{ old('hex') }}" >
                     </div>
-                    <div class="col-xl-1 col-md-3">
+                    <div class="col-lg-1 col-md-3">
                         <button type="submit" class="btn btn-primary">Ajouter</button>
                     </div>
 
@@ -37,7 +37,7 @@
 
 
     @foreach($couleurs as $couleur)
-        <div class="col-xl-2 mt-4">
+        <div class="col-lg-2 col-md-6 mt-4">
             
             <div class="card px-1">
                 <div class="box" style="background-color:{{ $couleur->hex}};"></div>
