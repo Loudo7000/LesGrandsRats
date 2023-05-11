@@ -32,7 +32,7 @@
         <div class="row" style="background-color: lightgray;">
             <h2 class="m-2" style="font-size: 2vw;">Mon panier</h3>
             <hr>
-            @if (count($itemscommandes)) 
+            @if (isset($itemscommandes)) 
                 @foreach($itemscommandes as $itemscommande) 
                 <div class="col-lg-6">
 

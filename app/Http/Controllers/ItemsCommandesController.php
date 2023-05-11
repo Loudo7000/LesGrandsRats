@@ -39,14 +39,19 @@ class ItemsCommandesController extends Controller
 
     public function campagneEnCours()
     {
+        try{
+            $campagneEnCours = Campagne::where('etat', '=', 'Périodes de sondage')->first();
+            Session::put('publicCamp', $campagneEnCours->etat);
 
-        $campagneEnCours = Campagne::where('etat', '=', 'Périodes de sondage')->first();
-        Session::put('publicCamp', $campagneEnCours->etat);
-
-        $produits = Produit::where('etat', '=', 'produit')->get();
-        $produitDists = Produit::select('nom')->distinct()->get();
-        return View('itemscommandes.userCampagne', compact('campagneEnCours', 'produits', 'produitDists'));
-        
+            $produits = Produit::where('etat', '=', 'produit')->get();
+            $produitDists = Produit::select('nom')->distinct()->get();
+            return View('itemscommandes.userCampagne', compact('campagneEnCours', 'produits', 'produitDists'));
+        }
+        catch (\Throwable $e) {
+            //Gérer l'erreur
+            Log::debug($e);
+            return redirect()->route('users.profil');
+        }
     }
 
     public function rapportUser()
@@ -110,7 +115,7 @@ class ItemsCommandesController extends Controller
     {
         try {
             $idCampagne = Campagne::where('etat', '=', 'Périodes de sondage')->first();
-            $quantite = DB::table('itemscommandes')->where('user_id','=', Session::get('id'))->where('produit','=', $nom)->sum('quantite');
+            $quantite = DB::table('itemscommandes')->where('user_id','=', Session::get('id'))->where('produit','=', $nom)->where('campagne_id','=', $idCampagne->id)->sum('quantite');
             if($request->quantite + $quantite > $idCampagne->nbmax)
             {
                 return redirect()->route('itemscommandes.userCampagne')->with('message','Vous ne pouvez commander plus que le maximum de cette item');

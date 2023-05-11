@@ -153,7 +153,7 @@
         <div class="row bor d-flex aligns-items-center">
             <div class="container-fluid g-0 p-0">
                 @if (count($campagnes))
-                    @foreach($campagnes->sortKeysDesc() as $campagne)
+                    @foreach($campagnes as $campagne)
                         @if ($campagne->etat == "Terminées")
                             <div class="row list py-4 m-3">
                                 <div class="col-md-4 col-lg-4">
