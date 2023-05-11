@@ -217,7 +217,7 @@ class ProduitsController extends Controller
             }
             catch(\Throwable $e){
                 Log::debug($e);
-                return redirect()->route('produits.index')->withErrors(['La suppression n\'a pas fonctionné']); 
+                return redirect()->route('produits.index')->withErrors(['Vous ne pouvez supprimer un produit présent sur une campagne']); 
             }
     }
 

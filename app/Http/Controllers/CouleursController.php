@@ -104,7 +104,7 @@ class CouleursController extends Controller
         }
         catch (\Throwable $e) {
             Log::debug($e);
-            return redirect()->route('couleurs.index')->withErrors(['la suppression n\'a pas fonctionné']);
+            return redirect()->route('couleurs.index')->withErrors(['Vous ne pouvez supprimer une couleur présente sur une campagne']);
         }
     }
 }

@@ -16,6 +16,14 @@
         
         <form class="" method="POST" action="{{ route('couleurs.store') }}" enctype="multipart/form-data">
             @csrf
+            @if(isset($errors) && $errors->any())
+                    <div class="alert alert-danger">
+                        @foreach($errors->all() as $error)
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
                 <div class="row my-3 ">
 
                     <div class="col-lg-4 col-md-5 ps-3">

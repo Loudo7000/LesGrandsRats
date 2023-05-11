@@ -120,7 +120,7 @@ class UsersController extends Controller
     public function mdpchange(Request $request)
     {
         $user = User::where('email', $request->email)->first();
-        if($user->droit == 'admin')
+        if($user->droit == 'admin' || $user->droit == 'su')
         {
             return redirect()->route('login')->withErrors(['Accès refuser']);
         }

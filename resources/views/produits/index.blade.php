@@ -14,7 +14,14 @@
 
             <form class="form-group" method="POST" action="{{ route('produits.store') }}" enctype="multipart/form-data">
             @csrf
-            
+            @if(isset($errors) && $errors->any())
+                    <div class="alert alert-danger">
+                        @foreach($errors->all() as $error)
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
                 <div class="row">
                     <div class="col-md-6 col-lg-3 offset-lg-2">
                             <input class="my-3 form-control" placeholder="Nom du Produit" type="text" name="nom" value="{{ old('prenom') }}">
@@ -37,7 +44,7 @@
                 <div class="col-lg-2 borB text-center">
                     <h3>{{$produitDist->nom}}</h3>
                     <div class="row text-center">
-                        <div class="col-lg-3 col-md-3 offset-xl-2 offset-md-3">
+                        <div class="col-lg-4 col-md-3 offset-xl-2 offset-md-3">
                             <a class="btn btn-danger mb-3" href="{{ route('produits.edit', [$produitDist->nom]) }}">Modifer</a>
 
                         </div>
