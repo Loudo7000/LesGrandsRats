@@ -5,9 +5,17 @@
 @section('contenu')
 
 @if (\Session::has('message'))
-    <div class="alert alert-danger" role="alert">
+    <div class="alert alert-success" role="alert">
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         <p>{!! \Session::get('message') !!}</p>
+    </div>
+@endif
+@if(isset($errors) && $errors->any())
+    <div class="alert alert-danger">
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
     </div>
 @endif
 

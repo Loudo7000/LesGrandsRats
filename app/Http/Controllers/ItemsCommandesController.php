@@ -118,19 +118,19 @@ class ItemsCommandesController extends Controller
             $quantite = DB::table('itemscommandes')->where('user_id','=', Session::get('id'))->where('produit','=', $nom)->where('campagne_id','=', $idCampagne->id)->sum('quantite');
             if($request->quantite + $quantite > $idCampagne->nbmax)
             {
-                return redirect()->route('itemscommandes.userCampagne')->with('message','Vous ne pouvez commander plus que le maximum de cette item');
+                return redirect()->route('itemscommandes.userCampagne')->withErrors(['Vous ne pouvez commander plus que le maximum de cette item']);
             }
             
             if($request->quantite > $idCampagne->nbmax || $request->quantite <= 0)
             {
-                return redirect()->route('itemscommandes.userCampagne')->withErrors(['la Modification n\'a pas fonctionné']);
+                return redirect()->route('itemscommandes.userCampagne')->withErrors(['La quantité doit être supérieur à zero']);
             }
             $commande = new Itemscommande($request->all());
             $commande->produit = $nom;
             $commande->campagne_id = $idCampagne->id;
             $commande->user_id = Session::get('id');
             $commande->save();
-            return redirect()->route('itemscommandes.userCampagne');
+            return redirect()->route('itemscommandes.userCampagne')->with('message','Ajout réussi!!');
         }
             
         catch (\Throwable $e) {

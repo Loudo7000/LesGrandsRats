@@ -4,7 +4,14 @@
  
 @section('contenu')
 
-
+@if(isset($errors) && $errors->any())
+                    <div class="alert alert-danger">
+                        @foreach($errors->all() as $error)
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
 <div class="container-fluid">
     <div class="row">
         <div class="text-center mb-5">
@@ -14,14 +21,6 @@
 
             <form class="form-group" method="POST" action="{{ route('produits.store') }}" enctype="multipart/form-data">
             @csrf
-            @if(isset($errors) && $errors->any())
-                    <div class="alert alert-danger">
-                        @foreach($errors->all() as $error)
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                            <p>{{ $error }}</p>
-                        @endforeach
-                    </div>
-                @endif
                 <div class="row">
                     <div class="col-md-6 col-lg-3 offset-lg-2">
                             <input class="my-3 form-control" placeholder="Nom du Produit" type="text" name="nom" value="{{ old('prenom') }}">
