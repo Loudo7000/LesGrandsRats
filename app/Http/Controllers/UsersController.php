@@ -7,7 +7,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\UserPasswordRequest;
 use App\Http\Requests\UserRequest;
+use App\Http\Requests\UserEditRequest;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Itemscommande;
@@ -110,10 +112,10 @@ class UsersController extends Controller
         if(isset($user)){
         return View('users.editMDP', compact('user'));
         }
-        return View('users.MDPOublie');
+        return View('users.MDPOublie')->withErrors(['Informations invalides']);
     }
 
-    public function mdpUpdate(Request $request, $id)
+    public function mdpUpdate(UserPasswordRequest $request, $id)
     {
         try {
             $user = User::findOrFail($id);
@@ -125,7 +127,7 @@ class UsersController extends Controller
         }
         catch (\Throwable $e) {
             Log::debug($e);
-            return redirect()->route('users.login');
+            return redirect()->route('users.editMDP');
         }
 
     }
@@ -155,10 +157,16 @@ class UsersController extends Controller
             $user->save();
             if(Session::get('user')->droit == 'su')
             {
+                try{
                 $user->droit = 'admin';
+                $user->password = Hash::make($request->password);
                 $user->save();
-
                 return redirect()->route('users.index'); 
+                }
+                catch (\Throwable $e) {
+                    Log::debug($e);
+                return redirect()->route('users.create'); 
+                }
             }
             
         }
@@ -199,7 +207,7 @@ class UsersController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(UserEditRequest $request, $id)
     {
         try{
             $user = User::findOrFail($id);

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Campagne;
 use App\Models\Produit;
 use Carbon\Carbon;
+use App\Http\Requests\CampagneRequest;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
@@ -112,7 +113,7 @@ class CampagnesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(CampagneRequest $request, $id)
     {
         try{
                 $campagne = Campagne::findOrFail($id);

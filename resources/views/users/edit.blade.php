@@ -12,13 +12,6 @@
         <form method="post" action="{{ route('users.update', [$user->id]) }}" enctype="multipart/form-data">
 
         @csrf
-        @if(isset($errors) && $errors->any())
-            <div class="alert alert-danger">
-                @foreach($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
-            </div>
-        @endif
 
         @method('PATCH')
         <div class="form-group">
@@ -34,5 +27,13 @@
     </div>
 </div>
 
+@error('name')
+<span class="text-danger">{{ $message }}</span>
+@enderror
 
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+<script src="{{asset('js/jsvalidation.js')}}"></script>
+
+{!! JsValidator::formRequest('App\Http\Requests\UserEditRequest')!!}
 @endsection

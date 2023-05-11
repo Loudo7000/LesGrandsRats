@@ -8,13 +8,6 @@
             <div class="col-md-4 offset-4" style="background-color:lightblue">
                 <form method="POST" action="{{ route('users.store') }}">​
                 @csrf
-                @if(isset($errors) && $errors->any())
-                    <div class="alert alert-danger">
-                        @foreach($errors->all() as $error)
-                            <p>{{ $error }}</p>
-                        @endforeach
-                    </div>
-                @endif
                     <div class="container-fluid" style="background-color:lightgray; box-shadow: 5px 5px;">
                         <div class="my-3 ">
                             <label for="emailInput" class="form-label" style="color:orange; font-weight: bold;">Nom complet</label>
@@ -43,4 +36,14 @@
             </div>
         </div>
     </div>
+
+@error('name')
+<span class="text-danger">{{ $message }}</span>
+@enderror
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+<script src="{{asset('js/jsvalidation.js')}}"></script>
+
+{!! JsValidator::formRequest('App\Http\Requests\UserRequest')!!}
 @endsection
