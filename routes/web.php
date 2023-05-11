@@ -112,6 +112,9 @@ use Illuminate\Support\Facades\Auth;
         Route::delete('/produits/{nom}/{id}/', 
         [produitsController::class, 'destroy'])->name('produits.destroy')->middleware('auth', 'admin');
 
+        Route::delete('/produits/{nom}/', 
+        [produitsController::class, 'destroyProduit'])->name('produits.destroyProduit')->middleware('auth', 'admin');
+
         
         Route::get('/detachProduits/{nom}/{idC}', 
         [produitsController::class, 'detachCampagneProduit'])->name('produits.detachCampagneProduit')->middleware('auth', 'admin');

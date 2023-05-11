@@ -18,20 +18,24 @@
                 @if (isset($campagne))
 
                     <div class="col-lg-6">
-                        
-                        <form method="POST" action="{{route('campagnes.update', [$campagne->id]) }}">
-                        @csrf
-                        @method('PATCH')
-                        <div class="my-5 col-lg-5">
-                            <label>Nom de la campagne</label>
-                            <input type="text" class="form-control" value="{{ old('nom', $campagne->nom) }}" name="nom">
+                        <div class="row">
+                            <form method="POST" action="{{route('campagnes.update', [$campagne->id]) }}">
+                                @csrf
+                                @method('PATCH')
+                                <div class=" my-5 col-lg-12">
+                                    <label>Nom de la campagne</label>
+                                    <input type="text" class="form-control" value="{{ old('nom', $campagne->nom) }}" name="nom">
+                                </div>
+                                <div class="my-5 col-lg-12">
+                                    <label>Nombre d'items maximal</label>
+                                    <input type="text" class="form-control" value="{{ old('nbmax', $campagne->nbmax) }}" name="nbmax">
+                                </div>
+                                <div class="mb-5 col-lg-2 ">
+                                    <button type="submit" class="btn btn-primary">Modifier</button>
+                                </div>
+                            </form>
+
                         </div>
-                        <div class="my-5 col-lg-5">
-                            <label>Nombre d'items maximal</label>
-                            <input type="text" class="form-control" value="{{ old('nbmax', $campagne->nbmax) }}" name="nbmax">
-                        </div>
-                            <button type="submit" class="btn btn-primary">Modifier</button>
-                        </form>
                     </div>
 
                     <div class="col-lg-6">
