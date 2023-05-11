@@ -1,11 +1,11 @@
 @extends('layouts.appLogin')
  
-@section('titre', 'Create Client')
+@section('titre', 'Création de compte')
  
 @section('contenu')
     <div class="container-fluid h-100" style="background-color:lightblue">
         <div class="row d-flex align-items-center h-100 ">
-            <div class="col-md-4 offset-4" style="background-color:lightblue">
+            <div class="col-lg-4 col-md-8 offset-lg-4 offset-md-2" style="background-color:lightblue">
                 <form method="POST" action="{{ route('users.store') }}">​
                 @csrf
                     <div class="container-fluid" style="background-color:lightgray; box-shadow: 5px 5px;">

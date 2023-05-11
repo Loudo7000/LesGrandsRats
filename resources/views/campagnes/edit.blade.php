@@ -17,16 +17,16 @@
             <div class="row">
                 @if (isset($campagne))
 
-                    <div class="col-xl-6">
+                    <div class="col-lg-6">
                         
                         <form method="POST" action="{{route('campagnes.update', [$campagne->id]) }}">
                         @csrf
                         @method('PATCH')
-                        <div class="my-5 col-xl-5">
+                        <div class="my-5 col-lg-5">
                             <label>Nom de la campagne</label>
                             <input type="text" class="form-control" value="{{ old('nom', $campagne->nom) }}" name="nom">
                         </div>
-                        <div class="my-5 col-xl-5">
+                        <div class="my-5 col-lg-5">
                             <label>Nombre d'items maximal</label>
                             <input type="text" class="form-control" value="{{ old('nbmax', $campagne->nbmax) }}" name="nbmax">
                         </div>
@@ -34,17 +34,17 @@
                         </form>
                     </div>
 
-                    <div class="col-xl-6">
+                    <div class="col-lg-6">
 
                         <div class="bor m-5">
 
                             <div class="col m-5">
                                 @foreach($produitDists as $produitDist)
                                 <div class="listItem p-4 row mt-3 align-self-center">
-                                    <div class="col-xl-4">
+                                    <div class="col-lg-4">
                                         <h5><b>{{$produitDist->nom}}</b></h5>
                                     </div>
-                                    <div class="col-xl-4 offset-xl-4">
+                                    <div class="col-lg-4 offset-lg-4">
                                         <a class="btn btn-primary" href="{{ route('produits.editCampagneProduit', [$produitDist->nom, $campagne->id]) }}">Éditer les couleurs</a>
                                     </div>
                                 </div>
@@ -71,19 +71,19 @@
         <div class="row borT">
             @if(count($campagne->produits))
             @foreach($campagne->produits->unique('nom') as $campagneProduitDist)
-                <div class="col-xl-2 borB text-center">
+                <div class="col-lg-2 borB text-center">
                     <h3>{{$campagneProduitDist->nom}}</h3>
                     <a href="{{ route('produits.detachCampagneProduit', [$campagneProduitDist->nom, $campagne->id]) }}" class="btn btn-danger mb-2">Supprimer</a>
                 </div>
-                <div class="col-xl-10 borB borL py-2">
+                <div class="col-lg-10 borB borL py-2">
                     <div class="container-fluid">
                         <div class="row">
                             @foreach($campagne->produits as $campagneProduit)  
                                 @if ($campagneProduitDist->nom == $campagneProduit->nom)
-                                    <div class="col-xl-1 my-1" style="background-color:{{ $campagneProduit->couleur->hex}};">
+                                    <div class="col-lg-1 col-md-1 my-1" style="background-color:{{ $campagneProduit->couleur->hex}};">
                                         <div class="box "></div>
                                     </div>
-                                    <div class="col-xl-1">
+                                    <div class="col-lg-1 col-md-2">
                                         <p class="">{{$campagneProduit->couleur->nom}}</p>
                                     </div>
                                 @endif

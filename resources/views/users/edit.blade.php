@@ -14,11 +14,11 @@
         @csrf
 
         @method('PATCH')
-        <div class="form-group">
+        <div class="col-lg-6">
                 <label>Nom d'utilisateur</label>
                 <input type="text" class="form-control" name="nom" value="{{ old('nom', $user->nom) }}">
         </div>
-        <div class="form-group">
+        <div class="col-lg-6">
                 <label>Email</label>
                 <input type="email" class="form-control" name="email" value="{{ old('email', $user->email) }}">
         </div>
